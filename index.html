@@ -387,6 +387,100 @@
       cursor: pointer;
     }
 
+    /* Period Summary (Yearly / Monthly) */
+    .summary-tabs {
+      display: inline-flex;
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .summary-tab-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .summary-tab-btn.active {
+      background: rgba(56, 189, 248, 0.25);
+      color: #f8fafc;
+    }
+    .year-filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .year-select {
+      background: rgba(2, 6, 23, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+    }
+    .period-highlight {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      background: rgba(52, 211, 153, 0.09);
+      border: 1px solid rgba(52, 211, 153, 0.24);
+      border-radius: 11px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+    }
+    .period-highlight-label {
+      font-size: 12px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    .period-highlight-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: #34d399;
+    }
+    .period-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 230px;
+      overflow-y: auto;
+    }
+    .period-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .period-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+    .period-bar-bg {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.09);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .period-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #34d399, #38bdf8);
+      border-radius: 999px;
+    }
+
     /* Contribution Bar */
     .contrib-item {
       margin-bottom: 9px;
@@ -765,6 +859,26 @@
         <button type="button" class="primary-btn" onclick="recordDividend()">🌱 配当を記録して樹を育てる</button>
       </div>
 
+      <!-- Monthly & Yearly Dividend Summary -->
+      <div id="periodSummaryCard" class="card hidden">
+        <h3 class="card-title">
+          <span>📅 月別・年別の配当集計</span>
+          <div class="summary-tabs">
+            <button type="button" id="summaryTabMonth" class="summary-tab-btn active" onclick="setSummaryPeriod('month')">月別</button>
+            <button type="button" id="summaryTabYear" class="summary-tab-btn" onclick="setSummaryPeriod('year')">年別</button>
+          </div>
+        </h3>
+        <div id="monthFilterRow" class="year-filter-row">
+          <span>表示する年</span>
+          <select id="summaryYearSelect" class="year-select" onchange="onChangeSummaryYear(this.value)"></select>
+        </div>
+        <div id="periodHighlightBox" class="period-highlight">
+          <span id="periodHighlightLabel" class="period-highlight-label">合計</span>
+          <span id="periodHighlightVal" class="period-highlight-val">¥0</span>
+        </div>
+        <div id="periodSummaryList" class="period-list"></div>
+      </div>
+
       <!-- Stock Contribution -->
       <div id="contribCard" class="card hidden">
         <h3 class="card-title">📊 銘柄別の貢献度</h3>
@@ -1094,7 +1208,7 @@
           p.style.width = `${w}px`;
           p.style.height = `${h}px`;
           p.style.borderRadius = '60% 40%';
-          p.style.background = (i % 3 === 0) ? '#f9a8d4' : '#fbcfe8';
+          p.style.background = (i % 3 === 0) ? '#fbcfe8' : '#fce7f3';
           p.style.opacity = String(Math.min(0.95, 0.55 + lvFactor * 0.4));
           p.style.animationDuration = `${4.2 + Math.random() * 4.2}s`;
           p.style.animationDelay = `${Math.random() * 4.5}s`;
@@ -1191,7 +1305,7 @@
     }
 
     function getFoliageColors(season) {
-      if (season === 'spring') return { main: '#f472b6', light: '#fbcfe8', dark: '#db2777' };
+      if (season === 'spring') return { main: '#f9a8d4', light: '#fce7f3', dark: '#f472b6' };
       if (season === 'autumn') return { main: '#ea580c', light: '#fbbf24', dark: '#b91c1c' };
       if (season === 'winter') return { main: '#475569', light: '#f8fafc', dark: '#334155' };
       return { main: '#16a34a', light: '#4ade80', dark: '#15803d' };
@@ -1308,6 +1422,9 @@
         `<button type="button" class="chip-btn" onclick="selectPreset('${p.replace(/'/g, "\'")}')">${p}</button>`
       ).join('');
 
+      // Monthly & Yearly Dividend Summary
+      renderPeriodSummary();
+
       // Stock Contributions
       const contribCard = document.getElementById('contribCard');
       const contribList = document.getElementById('contribList');
@@ -1391,6 +1508,124 @@
           <span onclick="removePreset(${idx})" style="color:#fca5a5; cursor:pointer; font-weight:800;">×</span>
         </span>`
       ).join('');
+    }
+
+    let summaryPeriodMode = 'month';
+    let selectedSummaryYear = null;
+
+    function parseRecordYearMonth(dateStr) {
+      if (!dateStr) return null;
+      const parts = String(dateStr).trim().split(/[\/\-\.]/);
+      if (parts.length < 2) return null;
+      const y = parts[0].padStart(4, '0');
+      const m = parts[1].padStart(2, '0');
+      if (!/^\d{4}$/.test(y) || !/^\d{2}$/.test(m)) return null;
+      return { year: y, month: m, ym: `${y}/${m}` };
+    }
+
+    function setSummaryPeriod(mode) {
+      summaryPeriodMode = mode;
+      renderPeriodSummary();
+    }
+
+    function onChangeSummaryYear(yearVal) {
+      selectedSummaryYear = yearVal;
+      renderPeriodSummary();
+    }
+
+    function renderPeriodSummary() {
+      const card = document.getElementById('periodSummaryCard');
+      if (!card) return;
+
+      const validItems = [];
+      state.records.forEach(r => {
+        const amt = Number(r.amount || 0);
+        const ym = parseRecordYearMonth(r.date);
+        if (amt > 0 && ym) {
+          validItems.push({ ...ym, amount: amt });
+        }
+      });
+
+      if (validItems.length === 0) {
+        card.classList.add('hidden');
+        return;
+      }
+      card.classList.remove('hidden');
+
+      document.getElementById('summaryTabMonth').classList.toggle('active', summaryPeriodMode === 'month');
+      document.getElementById('summaryTabYear').classList.toggle('active', summaryPeriodMode === 'year');
+
+      const yearTotals = {};
+      validItems.forEach(item => {
+        yearTotals[item.year] = (yearTotals[item.year] || 0) + item.amount;
+      });
+      const yearsDesc = Object.keys(yearTotals).sort((a, b) => b.localeCompare(a));
+
+      const monthFilterRow = document.getElementById('monthFilterRow');
+      const yearSelect = document.getElementById('summaryYearSelect');
+      const highlightLabel = document.getElementById('periodHighlightLabel');
+      const highlightVal = document.getElementById('periodHighlightVal');
+      const listEl = document.getElementById('periodSummaryList');
+
+      if (summaryPeriodMode === 'month') {
+        monthFilterRow.classList.remove('hidden');
+        if (!selectedSummaryYear || !yearsDesc.includes(selectedSummaryYear)) {
+          selectedSummaryYear = yearsDesc[0];
+        }
+        yearSelect.innerHTML = yearsDesc.map(y =>
+          `<option value="${y}" ${y === selectedSummaryYear ? 'selected' : ''}>${y}年（¥${yearTotals[y].toLocaleString()}）</option>`
+        ).join('');
+
+        const monthTotals = {};
+        validItems.filter(it => it.year === selectedSummaryYear).forEach(it => {
+          monthTotals[it.month] = (monthTotals[it.month] || 0) + it.amount;
+        });
+
+        const selectedYearSum = yearTotals[selectedSummaryYear] || 0;
+        highlightLabel.textContent = `${selectedSummaryYear}年の受取合計`;
+        highlightVal.textContent = `¥${selectedYearSum.toLocaleString()}`;
+
+        const monthsDesc = Object.keys(monthTotals).sort((a, b) => b.localeCompare(a));
+        const maxMonthVal = Math.max(...Object.values(monthTotals), 1);
+
+        listEl.innerHTML = monthsDesc.map(m => {
+          const val = monthTotals[m];
+          const pct = Math.round((val / maxMonthVal) * 100);
+          return `
+            <div class="period-row">
+              <div class="period-row-top">
+                <span>${selectedSummaryYear}年${Number(m)}月</span>
+                <span style="font-weight:700; color:#f8fafc;">¥${val.toLocaleString()}</span>
+              </div>
+              <div class="period-bar-bg">
+                <div class="period-bar-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        monthFilterRow.classList.add('hidden');
+        const allSum = Object.values(yearTotals).reduce((a, b) => a + b, 0);
+        highlightLabel.textContent = `全期間（${yearsDesc.length}年分）の合計`;
+        highlightVal.textContent = `¥${allSum.toLocaleString()}`;
+
+        const maxYearVal = Math.max(...Object.values(yearTotals), 1);
+        listEl.innerHTML = yearsDesc.map(y => {
+          const val = yearTotals[y];
+          const pct = Math.round((val / maxYearVal) * 100);
+          return `
+            <div class="period-row">
+              <div class="period-row-top">
+                <span>${y}年</span>
+                <span style="font-weight:700; color:#f8fafc;">¥${val.toLocaleString()}</span>
+              </div>
+              <div class="period-bar-bg">
+                <div class="period-bar-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
     }
 
     function switchTab(tabName) {
