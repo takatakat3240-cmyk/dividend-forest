@@ -770,6 +770,40 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 10px;
       padding: 7px 10px;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+    .preset-manage-row.longpress-armed {
+      touch-action: none;
+      transform: scale(1.03) translateY(-2px);
+      background: rgba(30, 41, 59, 0.96);
+      border-color: rgba(56, 189, 248, 0.75);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(56, 189, 248, 0.45);
+      z-index: 25;
+      position: relative;
+    }
+    .preset-manage-row.drag-placeholder {
+      opacity: 0.35;
+      border-style: dashed;
+    }
+    .preset-drag-handle {
+      color: #94a3b8;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 0 2px;
+      cursor: grab;
+      flex-shrink: 0;
+    }
+    .preset-color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
     }
     .preset-manage-name {
       font-size: 13px;
@@ -780,6 +814,43 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+    }
+    .preset-color-picker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      background: rgba(2, 6, 23, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 11px;
+      padding: 8px 10px;
+    }
+    .preset-color-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    .preset-color-swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .preset-swatch-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .preset-swatch-btn.active {
+      border-color: #ffffff;
+      transform: scale(1.15);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.65);
     }
     .preset-manage-actions {
       display: flex;
@@ -800,6 +871,16 @@
     .preset-move-btn:disabled {
       opacity: 0.3;
       cursor: default;
+    }
+    .preset-edit-btn {
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      color: #6ee7b7;
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
     }
     .preset-del-btn {
       background: rgba(248, 113, 113, 0.16);
@@ -1357,8 +1438,12 @@
 
       <div class="card">
         <h3 class="card-title">🏷️ マイ銘柄プリセット管理</h3>
-        <p class="helper-text" style="margin-top:0;">↑↓で順番を変えられ、水やり画面のチップ順にもすぐ反映されるぜ。</p>
+        <p class="helper-text" style="margin-top:0;">長押しで浮き上がらせてスライド並べ替えもできるし、↑↓ボタンでも変えられるぜ。色丸ポチや「修正」で色・名前も変更可能だ。</p>
         <div id="settingsPresetList" class="preset-manage-list"></div>
+        <div class="preset-color-picker">
+          <span class="preset-color-label">追加時の色</span>
+          <div id="newPresetColorSwatches" class="preset-color-swatches"></div>
+        </div>
         <div class="input-row" style="grid-template-columns: 2fr 1fr; margin-bottom:0;">
           <input id="newPresetInput" type="text" class="field" placeholder="追加する銘柄名" />
           <button type="button" class="secondary-btn" onclick="addPreset()">＋ 追加</button>
@@ -1482,6 +1567,39 @@
       }
     };
 
+    const PRESET_COLOR_PALETTE = [
+      { id: 'sky',     label: '株・青',     hex: '#38bdf8' },
+      { id: 'emerald', label: '投信・緑',   hex: '#34d399' },
+      { id: 'amber',   label: '高配当・金', hex: '#fbbf24' },
+      { id: 'rose',    label: '赤・桃',     hex: '#fb7185' },
+      { id: 'violet',  label: '紫',         hex: '#a78bfa' },
+      { id: 'orange',  label: '橙',         hex: '#fb923c' }
+    ];
+    let selectedNewPresetColor = '#38bdf8';
+
+    function normalizePresetItem(item) {
+      if (typeof item === 'string') {
+        const lower = item.toLowerCase();
+        const isFund = item.includes('オルカン') || item.includes('投信') || item.includes('ファンド') || item.includes('インデックス') || lower.includes('emaxis') || lower.includes('schd');
+        return { name: item, color: isFund ? '#34d399' : '#38bdf8' };
+      }
+      if (item && typeof item === 'object') {
+        return {
+          name: String(item.name || '').trim(),
+          color: item.color || '#38bdf8'
+        };
+      }
+      return null;
+    }
+
+    function getPresetColorMap() {
+      const map = {};
+      (state.presets || []).forEach(p => {
+        if (p && p.name) map[p.name] = p.color || '#38bdf8';
+      });
+      return map;
+    }
+
     let state = {
       goal: 120000,
       timeMode: 'auto',
@@ -1490,7 +1608,14 @@
       showTopHud: true,
       showConversion: true,
       conversionDisplayMode: 'both',
-      presets: ['NTT', '三菱HCキャピタル', 'JT', 'アサヒGHD', 'オルカン', '楽天SCHD'],
+      presets: [
+        { name: 'NTT', color: '#38bdf8' },
+        { name: '三菱HCキャピタル', color: '#38bdf8' },
+        { name: 'JT', color: '#38bdf8' },
+        { name: 'アサヒGHD', color: '#38bdf8' },
+        { name: 'オルカン', color: '#34d399' },
+        { name: '楽天SCHD', color: '#34d399' }
+      ],
       records: []
     };
 
@@ -1500,6 +1625,9 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           state = { ...state, ...parsed };
+          state.presets = (Array.isArray(state.presets) ? state.presets : [])
+            .map(normalizePresetItem)
+            .filter(p => p && p.name);
           if (typeof state.showCreatures !== 'boolean') {
             state.showCreatures = true;
           }
@@ -1877,9 +2005,10 @@
       document.getElementById('goalPercentLabel').textContent = `目標達成率: ${goalPct}%`;
 
       const presetChips = document.getElementById('presetChips');
-      presetChips.innerHTML = state.presets.map(p =>
-        `<button type="button" class="chip-btn" onclick="selectPreset('${p.replace(/'/g, "\\'")}')">${p}</button>`
-      ).join('');
+      presetChips.innerHTML = state.presets.map(p => {
+        const c = p.color || '#38bdf8';
+        return `<button type="button" class="chip-btn" style="border-color:${c}88; box-shadow: inset 3px 0 0 ${c};" onclick="selectPreset('${p.name.replace(/'/g, "\\'")}')">${p.name}</button>`;
+      }).join('');
 
       renderPeriodSummary();
 
@@ -1892,17 +2021,19 @@
           const name = r.stock || 'その他';
           map[name] = (map[name] || 0) + Number(r.amount);
         });
+        const colorMap = getPresetColorMap();
         const sorted = Object.entries(map).sort((a, b) => b[1] - a[1]);
         contribList.innerHTML = sorted.map(([name, val]) => {
           const pct = Math.round((val / total) * 100);
+          const barColor = colorMap[name] || '#38bdf8';
           return `
             <div class="contrib-item">
               <div class="contrib-header">
-                <span>${name}</span>
+                <span style="display:inline-flex; align-items:center; gap:6px;"><span class="preset-color-dot" style="background:${barColor}; width:9px; height:9px; cursor:default;"></span>${name}</span>
                 <span>¥${val.toLocaleString()} (${pct}%)</span>
               </div>
               <div class="contrib-bar-bg">
-                <div class="contrib-bar-fill" style="width:${pct}%"></div>
+                <div class="contrib-bar-fill" style="width:${pct}%; background:${barColor};"></div>
               </div>
             </div>
           `;
@@ -1985,6 +2116,12 @@
       document.querySelectorAll('#seasonButtons .chip-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.val === state.seasonMode);
       });
+      const swatchesEl = document.getElementById('newPresetColorSwatches');
+      if (swatchesEl) {
+        swatchesEl.innerHTML = PRESET_COLOR_PALETTE.map(c =>
+          `<button type="button" class="preset-swatch-btn ${selectedNewPresetColor === c.hex ? 'active' : ''}" style="background:${c.hex};" onclick="selectNewPresetColor('${c.hex}')" title="${c.label}"></button>`
+        ).join('');
+      }
       const presetListEl = document.getElementById('settingsPresetList');
       if (state.presets.length === 0) {
         presetListEl.innerHTML = `<div class="helper-text" style="margin:0 0 8px 0;">プリセットはまだないぞ。下から追加してくれや。</div>`;
@@ -1992,10 +2129,14 @@
         presetListEl.innerHTML = state.presets.map((p, idx) => {
           const isFirst = idx === 0;
           const isLast = idx === state.presets.length - 1;
+          const pColor = p.color || '#38bdf8';
           return `
-            <div class="preset-manage-row">
-              <span class="preset-manage-name">${idx + 1}. ${p}</span>
+            <div class="preset-manage-row" data-preset-idx="${idx}">
+              <span class="preset-drag-handle" title="長押しでスライド並べ替え">⋮⋮</span>
+              <span class="preset-color-dot" style="background:${pColor};" onclick="cyclePresetColor(${idx})" title="タップで色変更"></span>
+              <span class="preset-manage-name">${idx + 1}. ${p.name}</span>
               <div class="preset-manage-actions">
+                <button type="button" class="preset-edit-btn" onclick="editPreset(${idx})" title="名前・色を修正">修正</button>
                 <button type="button" class="preset-move-btn" onclick="movePreset(${idx}, -1)" ${isFirst ? 'disabled' : ''} title="上へ移動">↑</button>
                 <button type="button" class="preset-move-btn" onclick="movePreset(${idx}, 1)" ${isLast ? 'disabled' : ''} title="下へ移動">↓</button>
                 <button type="button" class="preset-del-btn" onclick="removePreset(${idx})" title="削除">×</button>
@@ -2003,6 +2144,7 @@
             </div>
           `;
         }).join('');
+        attachPresetLongPressSort(presetListEl);
       }
     }
 
@@ -2357,17 +2499,210 @@
       renderAll();
     }
 
+    function selectNewPresetColor(hex) {
+      selectedNewPresetColor = hex;
+      renderAll();
+    }
+
+    function cyclePresetColor(idx) {
+      if (idx < 0 || idx >= state.presets.length) return;
+      const curHex = state.presets[idx].color || '#38bdf8';
+      const curPos = PRESET_COLOR_PALETTE.findIndex(c => c.hex === curHex);
+      const nextColor = PRESET_COLOR_PALETTE[(curPos + 1) % PRESET_COLOR_PALETTE.length];
+      state.presets[idx].color = nextColor.hex;
+      saveState();
+      renderAll();
+      showToast(`🎨 「${state.presets[idx].name}」を${nextColor.label}にしたぜ`);
+    }
+
     function addPreset() {
       const input = document.getElementById('newPresetInput');
       const val = input.value.trim();
       if (!val) return;
-      if (!state.presets.includes(val)) {
-        state.presets.push(val);
+      const exists = state.presets.some(p => p.name === val);
+      if (!exists) {
+        state.presets.push({ name: val, color: selectedNewPresetColor || '#38bdf8' });
         saveState();
         renderAll();
         showToast(`🏷️ 「${val}」を追加しました`);
+      } else {
+        showToast('⚠️ すでに同じ銘柄名があるぜ');
       }
       input.value = '';
+    }
+
+    function editPreset(idx) {
+      if (idx < 0 || idx >= state.presets.length) return;
+      const currentItem = state.presets[idx];
+      const nextRaw = prompt('銘柄名を修正してくれや（末尾に 緑 / 青 / 金 / 赤 / 紫 / 橙 をつけると色も変えられるぞ）', currentItem.name);
+      if (nextRaw === null) return;
+      let trimmed = nextRaw.trim();
+      if (!trimmed) {
+        showToast('⚠️ 空っぽの名前にはできねえぞ');
+        return;
+      }
+      let nextColor = currentItem.color || '#38bdf8';
+      const colorKeywords = [
+        { keys: ['緑', '投信', 'みどり'], hex: '#34d399' },
+        { keys: ['青', '株', 'あお'], hex: '#38bdf8' },
+        { keys: ['金', '黄', 'きん'], hex: '#fbbf24' },
+        { keys: ['赤', '桃', 'あか'], hex: '#fb7185' },
+        { keys: ['紫', 'むらさき'], hex: '#a78bfa' },
+        { keys: ['橙', 'オレンジ'], hex: '#fb923c' }
+      ];
+      for (const kw of colorKeywords) {
+        for (const k of kw.keys) {
+          if (trimmed.endsWith(' ' + k) || trimmed.endsWith('　' + k)) {
+            nextColor = kw.hex;
+            trimmed = trimmed.slice(0, -(k.length + 1)).trim();
+            break;
+          }
+        }
+      }
+      if (!trimmed) {
+        showToast('⚠️ 空っぽの名前にはできねえぞ');
+        return;
+      }
+      const duplicate = state.presets.some((item, i) => i !== idx && item.name === trimmed);
+      if (duplicate) {
+        showToast('⚠️ すでに同じ銘柄名があるぜ');
+        return;
+      }
+      state.presets[idx] = { name: trimmed, color: nextColor };
+      saveState();
+      renderAll();
+      showToast(`✏️ 「${trimmed}」に修正したよ！`);
+    }
+
+    let presetDragCleanup = null;
+
+    function attachPresetLongPressSort(container) {
+      if (typeof presetDragCleanup === 'function') {
+        presetDragCleanup();
+        presetDragCleanup = null;
+      }
+
+      let timerId = null;
+      let activeRow = null;
+      let startIdx = -1;
+      let currentIdx = -1;
+      let startY = 0;
+      let isDragging = false;
+
+      const clearTimer = () => {
+        if (timerId !== null) {
+          clearTimeout(timerId);
+          timerId = null;
+        }
+      };
+
+      const resetVisuals = () => {
+        container.querySelectorAll('.preset-manage-row').forEach(r => {
+          r.classList.remove('longpress-armed', 'drag-placeholder');
+          r.style.transform = '';
+        });
+      };
+
+      const finishDrag = (commit) => {
+        clearTimer();
+        const wasDragging = isDragging;
+        const fromIdx = startIdx;
+        const toIdx = currentIdx;
+        activeRow = null;
+        startIdx = -1;
+        currentIdx = -1;
+        startY = 0;
+        isDragging = false;
+        resetVisuals();
+
+        if (commit && wasDragging && fromIdx >= 0 && toIdx >= 0 && fromIdx !== toIdx) {
+          const [moved] = state.presets.splice(fromIdx, 1);
+          state.presets.splice(toIdx, 0, moved);
+          saveState();
+          renderAll();
+          showToast(`↕️ 「${moved.name}」を${toIdx + 1}番目に移動したぜ`);
+        }
+      };
+
+      const onPointerDown = (e) => {
+        if (e.target.closest('button, .preset-color-dot')) return;
+        const row = e.target.closest('.preset-manage-row');
+        if (!row) return;
+        const idx = Number(row.dataset.presetIdx);
+        if (Number.isNaN(idx)) return;
+
+        startY = e.clientY;
+        startIdx = idx;
+        currentIdx = idx;
+        activeRow = row;
+        isDragging = false;
+
+        clearTimer();
+        timerId = setTimeout(() => {
+          if (!activeRow) return;
+          isDragging = true;
+          activeRow.classList.add('longpress-armed');
+          if (navigator.vibrate) {
+            try { navigator.vibrate(20); } catch (_) {}
+          }
+          showToast('↕️ 指を上下にスライドして並べ替えられるぜ');
+        }, 320);
+      };
+
+      const onPointerMove = (e) => {
+        if (!activeRow) return;
+        const dy = e.clientY - startY;
+
+        if (!isDragging) {
+          if (Math.abs(dy) > 10) {
+            clearTimer();
+            activeRow = null;
+          }
+          return;
+        }
+
+        e.preventDefault();
+        activeRow.style.transform = `scale(1.03) translateY(${dy}px)`;
+
+        const rows = Array.from(container.querySelectorAll('.preset-manage-row'));
+        const rowHeight = Math.max(40, activeRow.getBoundingClientRect().height + 6);
+        const stepShift = Math.round(dy / rowHeight);
+        const nextIdx = Math.max(0, Math.min(rows.length - 1, startIdx + stepShift));
+
+        rows.forEach((r, rIdx) => {
+          if (r === activeRow) return;
+          r.classList.remove('drag-placeholder');
+          if (startIdx < nextIdx && rIdx > startIdx && rIdx <= nextIdx) {
+            r.style.transform = `translateY(${-rowHeight}px)`;
+          } else if (startIdx > nextIdx && rIdx >= nextIdx && rIdx < startIdx) {
+            r.style.transform = `translateY(${rowHeight}px)`;
+          } else {
+            r.style.transform = '';
+          }
+        });
+        currentIdx = nextIdx;
+      };
+
+      const onPointerUp = () => {
+        finishDrag(true);
+      };
+
+      const onPointerCancel = () => {
+        finishDrag(false);
+      };
+
+      container.addEventListener('pointerdown', onPointerDown);
+      window.addEventListener('pointermove', onPointerMove, { passive: false });
+      window.addEventListener('pointerup', onPointerUp);
+      window.addEventListener('pointercancel', onPointerCancel);
+
+      presetDragCleanup = () => {
+        clearTimer();
+        container.removeEventListener('pointerdown', onPointerDown);
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+        window.removeEventListener('pointercancel', onPointerCancel);
+      };
     }
 
     function movePreset(idx, delta) {
