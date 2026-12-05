@@ -58,6 +58,8 @@
       width: 100%;
       height: 310px;
       overflow: hidden;
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
       border-bottom-left-radius: 26px;
       border-bottom-right-radius: 26px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
@@ -955,12 +957,13 @@
       height: 100%;
       display: block;
       object-fit: contain;
-      object-position: center 36%;
-      padding-bottom: 42px;
-      transition: padding-bottom 0.25s ease;
+      object-position: center 46%;
+      padding-bottom: 6px;
+      transition: padding-bottom 0.25s ease, object-position 0.25s ease;
     }
     .stage-wrapper.hud-bottom-hidden #forestSvg {
       padding-bottom: 6px;
+      object-position: center 46%;
     }
 
     @keyframes celebrateBurst {
@@ -1153,6 +1156,34 @@
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .preset-modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
+    }
+    .preset-trigger-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .preset-trigger-row:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(30, 41, 59, 0.72);
     }
 
   </style>
@@ -1493,7 +1524,7 @@
     </div>
 
     <div id="tab-record" class="content-area">
-      <div class="card water-trigger-card" onclick="openWaterRecordModal()" role="button" tabindex="0" aria-label="配当金で水やりする窓を開く" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWaterRecordModal();}">
+      <div class="card water-trigger-card" style="margin:0;" onclick="openWaterRecordModal()" role="button" tabindex="0" aria-label="配当金で水やりする窓を開く" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWaterRecordModal();}">
         <h3 class="card-title" style="margin-bottom:4px;">
           <span>💧 配当金で水やりする</span>
           <span id="todayDateLabel" style="font-size:11px; color:#94a3b8; font-weight:500;"></span>
@@ -1540,6 +1571,8 @@
           <div class="helper-text" style="text-align:center; padding:16px 0;">まだ記録がありません。最初の配当を記録しよう！</div>
         </div>
       </div>
+
+
     </div>
 
     <div id="tab-dex" class="content-area hidden">
@@ -1626,23 +1659,12 @@
 
       <div class="card">
         <h3 class="card-title">🏷️ マイ銘柄プリセット管理</h3>
-        <p class="helper-text" style="margin-top:0;">色タブで絞り込みながら管理できるぜ。タブの名前は任意で自由につけられ、未入力の色は自動で隠れるぞ。</p>
-        <div id="settingsPresetColorTabs" class="preset-filter-tabs"></div>
-
-        <div class="preset-tab-title-row">
-          <span style="font-size:11px; font-weight:700; color:#cbd5e1;">🎨 色タブのタイトル設定（任意・空欄なら非表示）</span>
-          <button type="button" class="preset-tab-title-edit-btn" onclick="toggleColorTitleEditor()">タイトル編集</button>
-        </div>
-        <div id="presetColorTitleEditor" class="preset-color-title-grid hidden"></div>
-
-        <div id="settingsPresetList" class="preset-manage-list"></div>
-        <div class="preset-color-picker">
-          <span class="preset-color-label">追加時の色</span>
-          <div id="newPresetColorSwatches" class="preset-color-swatches"></div>
-        </div>
-        <div class="input-row" style="grid-template-columns: 2fr 1fr; margin-bottom:0;">
-          <input id="newPresetInput" type="text" class="field" placeholder="追加する銘柄名" />
-          <button type="button" class="secondary-btn" onclick="addPreset()">＋ 追加</button>
+        <p class="helper-text" style="margin-top:0;">普段はたたんでスッキリさせてあるぜ。色タイトルをタップすると管理窓が開くぞ。</p>
+        <div class="preset-tab-title-row" style="margin-bottom:0;">
+          <span id="settingsColorTitleTrigger" class="preset-trigger-row" style="flex:1;" role="button" tabindex="0" onclick="openPresetManagerModal('all')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPresetManagerModal('all');}">
+            <span style="font-size:12px; font-weight:700; color:#e2e8f0;">🎨 色タイトル（タップで窓を開く）</span>
+            <span id="presetSummaryBadge" class="badge-pill" style="opacity:1; background:rgba(56,189,248,0.16); border-color:rgba(56,189,248,0.4); color:#7dd3fc;">開く ＋</span>
+          </span>
         </div>
       </div>
 
@@ -1717,6 +1739,33 @@
         </div>
 
         <button type="button" class="primary-btn" onclick="recordDividend()">🌱 配当を記録して樹を育てる</button>
+      </div>
+    </div>
+
+    <div id="presetManagerModal" class="modal-backdrop hidden" onclick="closePresetManagerModal(event)">
+      <div class="preset-modal-card" onclick="event.stopPropagation()">
+        <h3 class="card-title" style="margin-bottom:10px;">
+          <span>🏷️ マイ銘柄プリセット管理</span>
+          <button type="button" class="del-btn" onclick="closePresetManagerModal()">✕</button>
+        </h3>
+        <p class="helper-text" style="margin-top:0;">色タブで絞り込みながら並べ替え・修正・追加ができるぜ。</p>
+        <div id="settingsPresetColorTabs" class="preset-filter-tabs"></div>
+
+        <div class="preset-tab-title-row">
+          <span style="font-size:11px; font-weight:700; color:#cbd5e1;">🎨 色タブのタイトル設定（任意・空欄なら非表示）</span>
+          <button type="button" class="preset-tab-title-edit-btn" onclick="toggleColorTitleEditor()">タイトル編集</button>
+        </div>
+        <div id="presetColorTitleEditor" class="preset-color-title-grid hidden"></div>
+
+        <div id="settingsPresetList" class="preset-manage-list"></div>
+        <div class="preset-color-picker">
+          <span class="preset-color-label">追加時の色</span>
+          <div id="newPresetColorSwatches" class="preset-color-swatches"></div>
+        </div>
+        <div class="input-row" style="grid-template-columns: 2fr 1fr; margin-bottom:0;">
+          <input id="newPresetInput" type="text" class="field" placeholder="追加する銘柄名" />
+          <button type="button" class="secondary-btn" onclick="addPreset()">＋ 追加</button>
+        </div>
       </div>
     </div>
 
@@ -2482,6 +2531,13 @@
       document.querySelectorAll('#seasonButtons .chip-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.val === state.seasonMode);
       });
+      const presetSummaryBadge = document.getElementById('presetSummaryBadge');
+      if (presetSummaryBadge) {
+        const namedColors = PRESET_COLOR_PALETTE.filter(c => getColorTabDisplayTitle(c.hex, '')).map(c => getColorTabDisplayTitle(c.hex, ''));
+        presetSummaryBadge.textContent = namedColors.length > 0
+          ? `${namedColors.join('・')} (${state.presets.length}件)`
+          : `${state.presets.length}件・開く ＋`;
+      }
       const swatchesEl = document.getElementById('newPresetColorSwatches');
       if (swatchesEl) {
         swatchesEl.innerHTML = PRESET_COLOR_PALETTE.map(c =>
@@ -3018,6 +3074,23 @@
       saveState();
       renderAll();
       showToast(`🎨 「${state.presets[idx].name}」を${nextColor.label}にしたぜ`);
+    }
+
+
+    function openPresetManagerModal(filterHex = 'all') {
+      if (filterHex) {
+        settingsPresetFilterColor = filterHex;
+        if (filterHex !== 'all') selectedNewPresetColor = filterHex;
+      }
+      renderAll();
+      const modal = document.getElementById('presetManagerModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closePresetManagerModal(event) {
+      if (event && event.target && event.target.id !== 'presetManagerModal') return;
+      const modal = document.getElementById('presetManagerModal');
+      if (modal) modal.classList.add('hidden');
     }
 
     function addPreset() {
