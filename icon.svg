@@ -1,42 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <radialGradient id="sunHalo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
-      <stop offset="55%" stop-color="#fde047" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0284c7"/>
-      <stop offset="100%" stop-color="#0ea5e9"/>
-    </linearGradient>
-    <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0369a1"/>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="65%" stop-color="#1e293b"/>
       <stop offset="100%" stop-color="#0c4a6e"/>
     </linearGradient>
+    <linearGradient id="canopy" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
   </defs>
-  <rect width="512" height="333" fill="url(#skyGrad)"/>
-  <rect y="333" width="512" height="179" fill="url(#seaGrad)"/>
-  <line x1="0" y1="333" x2="512" y2="333" stroke="#38bdf8" stroke-width="2" opacity="0.6"/>
-  <circle cx="388" cy="126" r="82" fill="url(#sunHalo)"/>
-  <circle cx="388" cy="126" r="34" fill="#fef08a"/>
-  <path d="M16 352 Q42 342 68 352 T120 352 T172 352" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.45"/>
-  <path d="M332 354 Q362 344 392 354 T452 354 T496 354" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.45"/>
-  <path d="M22 396 Q64 384 106 396 T190 396 T274 396" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.35"/>
-  <path d="M250 404 Q296 392 342 404 T434 404 T490 404" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.35"/>
-  <path d="M56 452 Q112 438 168 452 T280 452 T392 452 T462 452" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.3"/>
-  <ellipse cx="256" cy="368" rx="174" ry="26" fill="#38bdf8" opacity="0.22"/>
-  <ellipse cx="256" cy="362" rx="168" ry="28" fill="#dec08a"/>
-  <path d="M88 362 C104 382 180 390 256 390 C332 390 408 382 424 362 C384 374 320 378 256 378 C192 378 128 374 88 362 Z" fill="#c49d62"/>
-  <ellipse cx="256" cy="352" rx="146" ry="22" fill="#16a34a"/>
-  <path d="M242 350 L246 226 L266 226 L270 350 Z" fill="#78350f"/>
-  <circle cx="204" cy="204" r="46" fill="#15803d"/>
-  <circle cx="308" cy="204" r="46" fill="#15803d"/>
-  <circle cx="256" cy="164" r="66" fill="#16a34a"/>
-  <circle cx="238" cy="148" r="38" fill="#4ade80" opacity="0.55"/>
-  <circle cx="256" cy="146" r="16" fill="#4ade80" opacity="0.45"/>
-  <circle cx="256" cy="146" r="10" fill="#fbbf24"/>
-  <circle cx="222" cy="196" r="16" fill="#4ade80" opacity="0.45"/>
-  <circle cx="222" cy="196" r="10" fill="#fbbf24"/>
-  <circle cx="290" cy="194" r="16" fill="#4ade80" opacity="0.45"/>
-  <circle cx="290" cy="194" r="10" fill="#fbbf24"/>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <ellipse cx="256" cy="396" rx="138" ry="34" fill="#14532d" opacity="0.85"/>
+  <path d="M244 388 Q250 305 248 225 L264 225 Q262 305 268 388 Z" fill="#78350f"/>
+  <circle cx="256" cy="184" r="88" fill="url(#canopy)"/>
+  <circle cx="198" cy="216" r="62" fill="#6ee7b7" opacity="0.9"/>
+  <circle cx="314" cy="214" r="62" fill="#10b981" opacity="0.92"/>
+  <circle cx="222" cy="164" r="52" fill="#fde047" opacity="0.9"/>
+  <circle cx="294" cy="172" r="14" fill="#fde047"/>
+  <circle cx="212" cy="212" r="12" fill="#fde047"/>
+  <circle cx="262" cy="144" r="12" fill="#fef08a"/>
 </svg>

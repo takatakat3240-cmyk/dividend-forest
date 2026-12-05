@@ -7,6 +7,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="配当の樹" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
@@ -1201,6 +1203,42 @@
       max-height: 62vh;
     }
 
+    /* Android-first touch & layout optimizations */
+    .android-mode {
+      overscroll-behavior-y: contain;
+    }
+    .android-mode .app-shell {
+      max-width: 100%;
+      width: 100%;
+      padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    }
+    .android-mode .bottom-nav {
+      max-width: 100%;
+      width: 100%;
+      height: calc(68px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .android-mode .chip-btn,
+    .android-mode .quick-btn,
+    .android-mode .preset-filter-tab,
+    .android-mode .summary-tab-btn {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .android-mode .field {
+      font-size: 16px;
+      min-height: 44px;
+    }
+    .android-mode .primary-btn {
+      min-height: 48px;
+    }
+    .android-mode .secondary-btn,
+    .android-mode .danger-btn {
+      min-height: 44px;
+    }
+
   </style>
 </head>
 <body>
@@ -1693,6 +1731,22 @@
       </div>
 
       <div class="card">
+        <h3 class="card-title">📦 TWA / 公開チェック</h3>
+        <p class="helper-text" style="margin-top:0;">HTTPS配信・Service Worker・Manifest・アイコンの存在をブラウザ上で簡易チェックするぜ。</p>
+        <div id="twaCheckResult" class="backup-status-box" style="margin-bottom:8px;">未チェック（ボタンを押して確認）</div>
+        <button type="button" class="secondary-btn" onclick="runTwaReadinessCheck()">🔍 TWA前提条件をチェックする</button>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">🤖 Androidスマホ最適化</h3>
+        <p class="helper-text" style="margin-top:0;">Androidブラウザ向けに画面幅フィット、押しやすいタップ領域、誤スクロール抑止、保存時の軽い振動フィードバックを最適化するぜ。</p>
+        <div id="androidOptButtons" class="preset-grid" style="margin-bottom:0;">
+          <button type="button" class="chip-btn" data-val="on" onclick="setAndroidOptimized(true)">🤖 Android特化 ON</button>
+          <button type="button" class="chip-btn" data-val="off" onclick="setAndroidOptimized(false)">💻 標準幅表示</button>
+        </div>
+      </div>
+
+      <div class="card">
         <h3 class="card-title">💾 データ管理・アプリ保存</h3>
         <p class="helper-text" style="margin-top:0;">機種変更やキャッシュ消去に備えてバックアップファイルを保存・復元できます。</p>
         <div id="backupStatusBox" class="backup-status-box">
@@ -1803,7 +1857,7 @@
         <nav class="bottom-nav">
       <button type="button" id="nav-record" class="nav-btn active" onclick="switchTab('record')">
         <span class="nav-icon">🌳</span>
-        <span>森の記録</span>
+        <span>木の記録</span>
       </button>
       <button type="button" id="nav-dex" class="nav-btn" onclick="switchTab('dex')">
         <span class="nav-icon">📖</span>
@@ -1923,6 +1977,7 @@
       conversionDisplayMode: 'both',
       lastBackupAt: null,
       lastBackupRecordCount: 0,
+      androidOptimized: true,
       presetColorTitles: {
         '#38bdf8': '',
         '#34d399': '',
@@ -1959,6 +2014,9 @@
           }
           if (typeof state.showConversion !== 'boolean') {
             state.showConversion = true;
+          }
+          if (typeof state.androidOptimized !== 'boolean') {
+            state.androidOptimized = true;
           }
           if (!['both', 'hourly', 'daily', 'monthly'].includes(state.conversionDisplayMode)) {
             state.conversionDisplayMode = 'both';
@@ -2542,6 +2600,12 @@
         quickBtnEl.textContent = visible ? '非表示' : '表示';
         quickBtnEl.style.opacity = visible ? '0.78' : '0.95';
       }
+      const isAndroidOpt = Boolean(state.androidOptimized);
+      document.documentElement.classList.toggle('android-mode', isAndroidOpt);
+      document.body.classList.toggle('android-mode', isAndroidOpt);
+      document.querySelectorAll('#androidOptButtons .chip-btn').forEach(b => {
+        b.classList.toggle('active', (b.dataset.val === 'on') === isAndroidOpt);
+      });
       document.querySelectorAll('#topHudButtons .chip-btn').forEach(b => {
         const isOn = b.dataset.val === 'on';
         b.classList.toggle('active', isOn === Boolean(state.showTopHud));
@@ -2868,6 +2932,9 @@
       renderAll();
       playWaterAnimation();
 
+      if (state.androidOptimized && navigator.vibrate) {
+        try { navigator.vibrate(18); } catch (_) {}
+      }
       showToast(`💧 ${stock} +¥${amount.toLocaleString()} を記録したよ！`);
     }
 
@@ -2940,6 +3007,49 @@
       saveState();
       renderAll();
       showToast('🗑️ 1件削除しました');
+    }
+
+    async function runTwaReadinessCheck() {
+      const box = document.getElementById('twaCheckResult');
+      if (!box) return;
+      const isHttps = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      const hasSwApi = ('serviceWorker' in navigator);
+      let swActive = false;
+      if (hasSwApi) {
+        try {
+          const reg = await navigator.serviceWorker.getRegistration();
+          swActive = Boolean(reg && (reg.active || reg.installing || reg.waiting));
+        } catch (_) {}
+      }
+      let manifestOk = false;
+      try {
+        const res = await fetch('./manifest.json', { cache: 'no-store' });
+        if (res.ok) {
+          const m = await res.json();
+          manifestOk = Boolean(m && m.name && m.start_url && Array.isArray(m.icons) && m.icons.length > 0);
+        }
+      } catch (_) {}
+      let iconOk = false;
+      try {
+        const ires = await fetch('./icon.svg', { cache: 'no-store' });
+        iconOk = ires.ok;
+      } catch (_) {}
+
+      const mark = (ok) => ok ? '✅' : '⚠️';
+      box.innerHTML = [
+        `${mark(isHttps)} HTTPS / ローカル配信: ${isHttps ? 'OK' : '要HTTPS公開'}`,
+        `${mark(manifestOk)} manifest.json: ${manifestOk ? 'OK' : '要確認'}`,
+        `${mark(iconOk)} icon.svg: ${iconOk ? 'OK' : '要確認'}`,
+        `${mark(hasSwApi && swActive)} Service Worker: ${hasSwApi ? (swActive ? '登録済み' : '未登録（HTTPS配信時に有効化）') : '非対応'}`
+      ].join('<br>');
+      showToast('📦 TWAチェック完了だぜ');
+    }
+
+    function setAndroidOptimized(flag) {
+      state.androidOptimized = Boolean(flag);
+      saveState();
+      renderAll();
+      showToast(state.androidOptimized ? '🤖 Androidスマホ向けに最適化したぜ' : '💻 標準表示に切り替えたぜ');
     }
 
     function setGoal(val) {
