@@ -438,23 +438,39 @@
     }
     .period-highlight {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
+      flex-direction: column;
+      gap: 6px;
       background: rgba(52, 211, 153, 0.09);
       border: 1px solid rgba(52, 211, 153, 0.24);
       border-radius: 11px;
-      padding: 8px 11px;
+      padding: 9px 11px;
       margin-bottom: 10px;
+    }
+    .period-highlight-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
     }
     .period-highlight-label {
       font-size: 12px;
       color: #cbd5e1;
       font-weight: 600;
+      white-space: nowrap;
     }
     .period-highlight-val {
       font-size: 15px;
       font-weight: 800;
       color: #34d399;
+      white-space: nowrap;
+    }
+    .period-conversion-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+      line-height: 1.45;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
     }
     .period-list {
       display: flex;
@@ -1176,8 +1192,11 @@
           <select id="summaryYearSelect" class="year-select" onchange="onChangeSummaryYear(this.value)"></select>
         </div>
         <div id="periodHighlightBox" class="period-highlight">
-          <span id="periodHighlightLabel" class="period-highlight-label">合計</span>
-          <span id="periodHighlightVal" class="period-highlight-val">¥0</span>
+          <div class="period-highlight-top">
+            <span id="periodHighlightLabel" class="period-highlight-label">合計</span>
+            <span id="periodHighlightVal" class="period-highlight-val">¥0</span>
+          </div>
+          <div id="periodConversionSub" class="period-conversion-sub"></div>
         </div>
         <div id="periodSummaryList" class="period-list"></div>
       </div>
@@ -1231,6 +1250,20 @@
         <div id="topHudButtons" class="preset-grid" style="margin-bottom:0;">
           <button type="button" class="chip-btn" data-val="on" onclick="setShowTopHud(true)">🪟 すべて表示する</button>
           <button type="button" class="chip-btn" data-val="off" onclick="setShowTopHud(false)">🫧 窓を消す（非表示）</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">⏱️ 時給・日給換算の表示</h3>
+        <p class="helper-text" style="margin-top:0;">表示・非表示と、時給・日給のどちらを表示するかを選べます。</p>
+        <div id="conversionButtons" class="preset-grid" style="margin-bottom:8px;">
+          <button type="button" class="chip-btn" data-val="on" onclick="setShowConversion(true)">⏱️ 表示する</button>
+          <button type="button" class="chip-btn" data-val="off" onclick="setShowConversion(false)">🙈 非表示にする</button>
+        </div>
+        <div id="conversionModeButtons" class="preset-grid" style="margin-bottom:0;">
+          <button type="button" class="chip-btn" data-val="both" onclick="setConversionDisplayMode('both')">両方（時給＋日給）</button>
+          <button type="button" class="chip-btn" data-val="hourly" onclick="setConversionDisplayMode('hourly')">⏰ 時給だけ</button>
+          <button type="button" class="chip-btn" data-val="daily" onclick="setConversionDisplayMode('daily')">☀️ 日給だけ</button>
         </div>
       </div>
 
@@ -1397,6 +1430,8 @@
       seasonMode: 'auto',
       showCreatures: true,
       showTopHud: true,
+      showConversion: true,
+      conversionDisplayMode: 'both',
       presets: ['NTT', '三菱HCキャピタル', 'JT', 'アサヒGHD', 'オルカン', '楽天SCHD'],
       records: []
     };
@@ -1412,6 +1447,12 @@
           }
           if (typeof state.showTopHud !== 'boolean') {
             state.showTopHud = true;
+          }
+          if (typeof state.showConversion !== 'boolean') {
+            state.showConversion = true;
+          }
+          if (!['both', 'hourly', 'daily'].includes(state.conversionDisplayMode)) {
+            state.conversionDisplayMode = state.showConversion ? 'both' : 'both';
           }
         }
       } catch (e) {
@@ -1868,6 +1909,14 @@
         const isOn = b.dataset.val === 'on';
         b.classList.toggle('active', isOn === Boolean(state.showTopHud));
       });
+      document.querySelectorAll('#conversionButtons .chip-btn').forEach(b => {
+        const isOn = b.dataset.val === 'on';
+        b.classList.toggle('active', isOn === Boolean(state.showConversion));
+      });
+      document.querySelectorAll('#conversionModeButtons .chip-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.val === state.conversionDisplayMode);
+        b.style.opacity = state.showConversion ? '1' : '0.45';
+      });
       document.querySelectorAll('#creatureButtons .chip-btn').forEach(b => {
         const isOn = b.dataset.val === 'on';
         b.classList.toggle('active', isOn === Boolean(state.showCreatures));
@@ -1907,6 +1956,68 @@
     function onChangeSummaryYear(yearVal) {
       selectedSummaryYear = yearVal;
       renderPeriodSummary();
+    }
+
+        function formatAmountCompact(num) {
+      if (num >= 10) return Math.round(num).toLocaleString();
+      if (num >= 1) return (Math.round(num * 10) / 10).toLocaleString();
+      if (num >= 0.01) return (Math.round(num * 100) / 100).toString();
+      return '0.01未満';
+    }
+
+    function getEncouragingCaption(hourlyVal, dailyVal, mode = 'both') {
+      const prefix = mode === 'hourly'
+        ? '1時間寝てても生まれた分。'
+        : mode === 'daily'
+          ? '一日寝てても生まれた分。'
+          : '1時間寝てても生まれた分。一日寝てても生まれた分。';
+
+      if (hourlyVal < 1 && dailyVal < 15) {
+        return `${prefix}今はまだ種から芽へ伸ばす助走だぜ`;
+      }
+      if (dailyVal < 150) {
+        return `${prefix}うまい棒やちょっとしたおやつに届く一歩だ`;
+      }
+      if (dailyVal < 600) {
+        return `${prefix}一息つくお茶やコーヒー代くらいには育ってきたな`;
+      }
+      return `${prefix}働いてない時間にもしっかり実りが出てるぜ`;
+    }
+
+    function updateConversionSub(baseAmount, periodType) {
+      const subEl = document.getElementById('periodConversionSub');
+      if (!subEl) return;
+      if (!state.showConversion) {
+        subEl.classList.add('hidden');
+        subEl.innerHTML = '';
+        return;
+      }
+      subEl.classList.remove('hidden');
+      const amt = Number(baseAmount || 0);
+      const hours = periodType === 'year' ? 8760 : 730;
+      const days = periodType === 'year' ? 365 : 30;
+      const hourly = amt / hours;
+      const daily = amt / days;
+      const hText = hourly >= 0.01 ? `約${formatAmountCompact(hourly)}円` : '0.01円未満';
+      const dText = daily >= 0.01 ? `約${formatAmountCompact(daily)}円` : '0.01円未満';
+      const mode = state.conversionDisplayMode || 'both';
+      const msg = getEncouragingCaption(hourly, daily, mode);
+
+      let ratePart = `時給 ${hText} ／ 日給 ${dText}`;
+      if (mode === 'hourly') ratePart = `時給 ${hText}`;
+      if (mode === 'daily') ratePart = `日給 ${dText}`;
+
+      subEl.innerHTML = `<span style="color:#e2e8f0; font-weight:700;">${ratePart}</span><br><span style="color:#94a3b8;">${msg}</span>`;
+    }
+
+    function setConversionDisplayMode(mode) {
+      if (!['both', 'hourly', 'daily'].includes(mode)) return;
+      state.conversionDisplayMode = mode;
+      state.showConversion = true;
+      saveState();
+      renderAll();
+      const labels = { both: '時給＋日給', hourly: '時給だけ', daily: '日給だけ' };
+      showToast(`⏱️ ${labels[mode]}を表示するよ`);
     }
 
     function renderPeriodSummary() {
@@ -1960,6 +2071,7 @@
         const selectedYearSum = yearTotals[selectedSummaryYear] || 0;
         highlightLabel.textContent = `${selectedSummaryYear}年の受取合計`;
         highlightVal.textContent = `¥${selectedYearSum.toLocaleString()}`;
+        updateConversionSub(selectedYearSum, 'year');
 
         const allMonths = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'));
         const maxMonthVal = Math.max(...allMonths.map(m => monthTotals[m] || 0), 1);
@@ -1980,9 +2092,12 @@
         }).join('');
       } else {
         monthFilterRow.classList.add('hidden');
+        const yearCount = Math.max(1, yearsDesc.length);
         const allSum = Object.values(yearTotals).reduce((a, b) => a + b, 0);
+        const avgYearSum = allSum / yearCount;
         highlightLabel.textContent = `全期間（${yearsDesc.length}年分）の合計`;
         highlightVal.textContent = `¥${allSum.toLocaleString()}`;
+        updateConversionSub(avgYearSum, 'year');
 
         const yearsAsc = Object.keys(yearTotals).sort((a, b) => a.localeCompare(b));
         const maxYearVal = Math.max(...Object.values(yearTotals), 1);
@@ -2131,6 +2246,13 @@
 
     function toggleAllStageHud() {
       setShowTopHud(!Boolean(state.showTopHud));
+    }
+
+    function setShowConversion(flag) {
+      state.showConversion = Boolean(flag);
+      saveState();
+      renderAll();
+      showToast(state.showConversion ? '⏱️ 時給・日給換算を表示するよ' : '🙈 時給・日給換算を隠したよ');
     }
 
     function setShowCreatures(flag) {
