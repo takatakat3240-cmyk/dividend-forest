@@ -472,37 +472,9 @@
       font-size: 11px;
       font-weight: 600;
       color: #cbd5e1;
-      line-height: 1.55;
+      line-height: 1.45;
       word-break: keep-all;
       overflow-wrap: anywhere;
-    }
-    .rate-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 2px 7px;
-      border-radius: 7px;
-      font-weight: 700;
-      font-size: 11px;
-    }
-    .rate-pill-hourly {
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-    }
-    .rate-pill-daily {
-      color: #5eead4;
-      background: rgba(45, 212, 191, 0.14);
-      border: 1px solid rgba(45, 212, 191, 0.28);
-    }
-    .rate-pill-monthly {
-      color: #6ee7b7;
-      background: rgba(52, 211, 153, 0.15);
-      border: 1px solid rgba(52, 211, 153, 0.30);
-    }
-    .rate-sep {
-      color: rgba(148, 163, 184, 0.55);
-      margin: 0 3px;
     }
     .period-list {
       display: flex;
@@ -700,16 +672,6 @@
     .dex-item.unlocked {
       border-color: rgba(251, 191, 36, 0.4);
       background: rgba(251, 191, 36, 0.07);
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-    .dex-item.unlocked:active {
-      transform: scale(0.985);
-    }
-    .dex-item.previewing {
-      border-color: #38bdf8;
-      background: rgba(56, 189, 248, 0.16);
-      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
     }
     .dex-item.locked {
       opacity: 0.55;
@@ -942,7 +904,7 @@
       cursor: pointer;
     }
   
-@keyframes swayGentle {
+    @keyframes swayGentle {
       0%, 100% { transform: rotate(0deg); }
       50% { transform: rotate(1.3deg); }
     }
@@ -1084,7 +1046,7 @@
       100% { opacity: 0; transform: translate(calc(var(--sx, 0px) * 1.5), -44px) scale(0.3); }
     }
 
-    .preset-filter-tabs {
+      .preset-filter-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
@@ -1117,7 +1079,7 @@
       flex-shrink: 0;
     }
 
-    .record-water-modal-card {
+      .record-water-modal-card {
       width: 100%;
       max-width: 440px;
       max-height: 88vh;
@@ -1140,7 +1102,7 @@
       transform: scale(0.99);
     }
 
-    .preset-tab-title-row {
+      .preset-tab-title-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1294,370 +1256,306 @@
       <div id="particleLayer" class="particle-layer"></div>
 
       <svg id="forestSvg" viewBox="0 0 400 280" class="w-full h-auto block">
-        <defs>
-          <!-- 空のグラデーション -->
-          <linearGradient id="skyMorning" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#4a7c9b" />
-            <stop offset="48%" stop-color="#8ecae6" />
-            <stop offset="82%" stop-color="#f7cad0" />
-            <stop offset="100%" stop-color="#ffe5b4" />
-          </linearGradient>
-          <linearGradient id="skyDay" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#1d70b8" />
-            <stop offset="50%" stop-color="#56b4e9" />
-            <stop offset="100%" stop-color="#b3e5fc" />
-          </linearGradient>
-          <linearGradient id="skyEvening" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#1e294b" />
-            <stop offset="45%" stop-color="#58426d" />
-            <stop offset="78%" stop-color="#c46d6e" />
-            <stop offset="100%" stop-color="#f2a663" />
-          </linearGradient>
-          <linearGradient id="skyNight" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#050814" />
-            <stop offset="50%" stop-color="#0f172a" />
-            <stop offset="100%" stop-color="#1e293b" />
-          </linearGradient>
+          <defs>
+            <!-- 空のグラデーション -->
+            <linearGradient id="skyMorning" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#4a7c9b" />
+              <stop offset="48%" stop-color="#8ecae6" />
+              <stop offset="82%" stop-color="#f7cad0" />
+              <stop offset="100%" stop-color="#ffe5b4" />
+            </linearGradient>
+            <linearGradient id="skyDay" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1d70b8" />
+              <stop offset="50%" stop-color="#56b4e9" />
+              <stop offset="100%" stop-color="#b3e5fc" />
+            </linearGradient>
+            <linearGradient id="skyEvening" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1e294b" />
+              <stop offset="45%" stop-color="#58426d" />
+              <stop offset="78%" stop-color="#c46d6e" />
+              <stop offset="100%" stop-color="#f2a663" />
+            </linearGradient>
+            <linearGradient id="skyNight" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#050814" />
+              <stop offset="50%" stop-color="#0f172a" />
+              <stop offset="100%" stop-color="#1e293b" />
+            </linearGradient>
 
-          <!-- 海のグラデーション -->
-          <linearGradient id="seaMorning" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#4895ef" />
-            <stop offset="45%" stop-color="#2a6f97" />
-            <stop offset="100%" stop-color="#184e77" />
-          </linearGradient>
-          <linearGradient id="seaDay" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#0096c7" />
-            <stop offset="45%" stop-color="#0077b6" />
-            <stop offset="100%" stop-color="#023e8a" />
-          </linearGradient>
-          <linearGradient id="seaEvening" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#31496e" />
-            <stop offset="40%" stop-color="#1e3150" />
-            <stop offset="100%" stop-color="#111d33" />
-          </linearGradient>
-          <linearGradient id="seaNight" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#0f172a" />
-            <stop offset="50%" stop-color="#090d16" />
-            <stop offset="100%" stop-color="#03050a" />
-          </linearGradient>
+            <!-- 海のグラデーション -->
+            <linearGradient id="seaMorning" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#4895ef" />
+              <stop offset="45%" stop-color="#2a6f97" />
+              <stop offset="100%" stop-color="#184e77" />
+            </linearGradient>
+            <linearGradient id="seaDay" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0096c7" />
+              <stop offset="45%" stop-color="#0077b6" />
+              <stop offset="100%" stop-color="#023e8a" />
+            </linearGradient>
+            <linearGradient id="seaEvening" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#31496e" />
+              <stop offset="40%" stop-color="#1e3150" />
+              <stop offset="100%" stop-color="#111d33" />
+            </linearGradient>
+            <linearGradient id="seaNight" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0f172a" />
+              <stop offset="50%" stop-color="#090d16" />
+              <stop offset="100%" stop-color="#03050a" />
+            </linearGradient>
 
-          <!-- 太陽・月・伝説オーラの後光 -->
-          <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fff3b0" stop-opacity="0.95" />
-            <stop offset="45%" stop-color="#f9a03f" stop-opacity="0.45" />
-            <stop offset="100%" stop-color="#f9a03f" stop-opacity="0" />
-          </radialGradient>
-          <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.55" />
-            <stop offset="60%" stop-color="#93c5fd" stop-opacity="0.15" />
-            <stop offset="100%" stop-color="#93c5fd" stop-opacity="0" />
-          </radialGradient>
-          <radialGradient id="legendTreeAura" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fde047" stop-opacity="0.65" />
-            <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.22" />
-            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
-          </radialGradient>
+            <!-- 太陽・月・伝説オーラの後光 -->
+            <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff3b0" stop-opacity="0.95" />
+              <stop offset="45%" stop-color="#f9a03f" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#f9a03f" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.55" />
+              <stop offset="60%" stop-color="#93c5fd" stop-opacity="0.15" />
+              <stop offset="100%" stop-color="#93c5fd" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="legendTreeAura" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fde047" stop-opacity="0.65" />
+              <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+            </radialGradient>
 
-          <!-- 島の地面（季節で色が変わる） -->
-          <linearGradient id="groundGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop id="ground-stop-1" offset="0%" stop-color="#5e8c61" />
-            <stop id="ground-stop-2" offset="100%" stop-color="#385a43" />
-          </linearGradient>
+            <!-- 島の地面（季節で色が変わる） -->
+            <linearGradient id="groundGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop id="ground-stop-1" offset="0%" stop-color="#5e8c61" />
+              <stop id="ground-stop-2" offset="100%" stop-color="#385a43" />
+            </linearGradient>
 
-          <!-- 冬の積雪グラデーション（島の丸みに沿う自然な雪） -->
-          <linearGradient id="winterSnowMain" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
-            <stop offset="65%" stop-color="#f1f5f9" stop-opacity="0.92" />
-            <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.82" />
-          </linearGradient>
+            <!-- 樹の葉グラデーション（季節で色が変わる） -->
+            <linearGradient id="leafGradMain" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop id="leaf-main-1" offset="0%" stop-color="#74b472" />
+              <stop id="leaf-main-2" offset="100%" stop-color="#356847" />
+            </linearGradient>
+            <linearGradient id="leafGradLight" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop id="leaf-light-1" offset="0%" stop-color="#9ad489" />
+              <stop id="leaf-light-2" offset="100%" stop-color="#4e8a59" />
+            </linearGradient>
+          </defs>
 
-          <!-- 樹の葉グラデーション（季節で色が変わる） -->
-          <linearGradient id="leafGradMain" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop id="leaf-main-1" offset="0%" stop-color="#74b472" />
-            <stop offset="100%" stop-color="#356847" />
-          </linearGradient>
-          <linearGradient id="leafGradLight" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop id="leaf-light-1" offset="0%" stop-color="#9ad489" />
-            <stop offset="100%" stop-color="#4e8a59" />
-          </linearGradient>
-        </defs>
+          <!-- 背景の空 -->
+          <rect id="svg-sky-rect" x="0" y="0" width="400" height="205" fill="url(#skyNight)" />
 
-        <!-- 背景の空 -->
-        <rect id="svg-sky-rect" x="0" y="0" width="400" height="205" fill="url(#skyNight)" />
-
-        <!-- 【夜限定】満天の星空 -->
-        <g id="sky-stars" fill="#ffffff">
-          <circle cx="45" cy="35" r="1.4" class="star-twinkle" />
-          <circle cx="92" cy="58" r="1.1" class="star-twinkle" style="animation-delay: 0.7s;" />
-          <circle cx="145" cy="28" r="1.6" class="star-twinkle" style="animation-delay: 1.2s;" />
-          <circle cx="215" cy="42" r="1.2" class="star-twinkle" style="animation-delay: 0.4s;" />
-          <circle cx="268" cy="25" r="1.5" class="star-twinkle" style="animation-delay: 1.8s;" />
-          <circle cx="348" cy="48" r="1.3" class="star-twinkle" style="animation-delay: 0.9s;" />
-          <circle cx="372" cy="88" r="1.1" class="star-twinkle" style="animation-delay: 1.5s;" />
-          <circle cx="65" cy="105" r="1.2" class="star-twinkle" style="animation-delay: 2.1s;" />
-          <circle cx="178" cy="76" r="1.0" class="star-twinkle" style="animation-delay: 0.3s;" />
-        </g>
-
-        <!-- 天体（朝夕の太陽 / 昼の高い太陽 / 夜の三日月） -->
-        <g id="celestial-sun-low" class="hidden">
-          <circle cx="295" cy="175" r="65" fill="url(#sunGlow)" />
-          <circle id="sun-disc-circle" cx="295" cy="178" r="24" fill="#ffe599" opacity="0.92" />
-        </g>
-        <g id="celestial-sun-high" class="hidden">
-          <circle cx="315" cy="58" r="55" fill="url(#sunGlow)" />
-          <circle cx="315" cy="58" r="20" fill="#fffbeb" opacity="0.96" />
-        </g>
-        <g id="celestial-moon">
-          <circle cx="305" cy="65" r="48" fill="url(#moonGlow)" />
-          <circle cx="305" cy="65" r="17" fill="#fef08a" opacity="0.14" />
-          <path id="moon-phase-path" d="M 305 48 A 17 17 0 1 0 320 73 A 14 14 0 1 1 305 48 Z" fill="#fef08a" />
-        </g>
-
-        <!-- 雲（夏は入道雲がモクモク） -->
-        <g id="sky-clouds" class="cloud-drift" fill="#ffffff" opacity="0.3">
-          <rect x="45" y="65" width="75" height="9" rx="4.5" />
-          <rect x="65" y="58" width="45" height="9" rx="4.5" />
-          <rect x="230" y="95" width="85" height="8" rx="4" />
-          <rect x="250" y="88" width="48" height="8" rx="4" />
-          <g id="summer-cumulus" class="hidden">
-            <circle cx="78" cy="148" r="24" />
-            <circle cx="102" cy="136" r="28" />
-            <circle cx="126" cy="148" r="22" />
-            <circle cx="102" cy="116" r="20" />
+          <!-- 【夜限定】満天の星空 -->
+          <g id="sky-stars" fill="#ffffff">
+            <circle cx="45" cy="35" r="1.4" class="star-twinkle" />
+            <circle cx="92" cy="58" r="1.1" class="star-twinkle" style="animation-delay: 0.7s;" />
+            <circle cx="145" cy="28" r="1.6" class="star-twinkle" style="animation-delay: 1.2s;" />
+            <circle cx="215" cy="42" r="1.2" class="star-twinkle" style="animation-delay: 0.4s;" />
+            <circle cx="268" cy="25" r="1.5" class="star-twinkle" style="animation-delay: 1.8s;" />
+            <circle cx="348" cy="48" r="1.3" class="star-twinkle" style="animation-delay: 0.9s;" />
+            <circle cx="372" cy="88" r="1.1" class="star-twinkle" style="animation-delay: 1.5s;" />
+            <circle cx="65" cy="105" r="1.2" class="star-twinkle" style="animation-delay: 2.1s;" />
+            <circle cx="178" cy="76" r="1.0" class="star-twinkle" style="animation-delay: 0.3s;" />
           </g>
-        </g>
 
-        <!-- 海 -->
-        <rect id="svg-sea-rect" x="0" y="192" width="400" height="95" fill="url(#seaNight)" />
-        <g id="island-scene-group" transform="translate(0, -10)">
+          <!-- 天体（朝夕の太陽 / 昼の高い太陽 / 夜の三日月） -->
+          <g id="celestial-sun-low" class="hidden">
+            <circle cx="295" cy="175" r="65" fill="url(#sunGlow)" />
+            <circle id="sun-disc-circle" cx="295" cy="178" r="24" fill="#ffe599" opacity="0.92" />
+          </g>
+          <g id="celestial-sun-high" class="hidden">
+            <circle cx="315" cy="58" r="55" fill="url(#sunGlow)" />
+            <circle cx="315" cy="58" r="20" fill="#fffbeb" opacity="0.96" />
+          </g>
+          <g id="celestial-moon">
+            <circle cx="305" cy="65" r="48" fill="url(#moonGlow)" />
+            <path d="M 305 46 A 18 18 0 1 0 321 74 A 15 15 0 1 1 305 46 Z" fill="#fef08a" />
+          </g>
 
-        <!-- 海面の光の反射 -->
-        <g id="sea-reflection" fill="#fef08a" opacity="0.28">
-          <rect x="275" y="204" width="40" height="2.5" rx="1.2" />
-          <rect x="282" y="211" width="28" height="2" rx="1" />
-          <rect x="278" y="219" width="34" height="2" rx="1" />
-          <rect x="286" y="228" width="18" height="1.8" rx="0.9" />
-        </g>
+          <!-- 雲（夏は入道雲がモクモク） -->
+          <g id="sky-clouds" class="cloud-drift" fill="#ffffff" opacity="0.3">
+            <rect x="45" y="65" width="75" height="9" rx="4.5" />
+            <rect x="65" y="58" width="45" height="9" rx="4.5" />
+            <rect x="230" y="95" width="85" height="8" rx="4" />
+            <rect x="250" y="88" width="48" height="8" rx="4" />
+            <g id="summer-cumulus" class="hidden">
+              <circle cx="78" cy="148" r="24" />
+              <circle cx="102" cy="136" r="28" />
+              <circle cx="126" cy="148" r="22" />
+              <circle cx="102" cy="116" r="20" />
+            </g>
+          </g>
 
-        <!-- 波紋エフェクト -->
-        <ellipse id="water-ripple" cx="200" cy="252" rx="75" ry="12" fill="none" stroke="#93c5fd" stroke-width="2" opacity="0" />
+          <!-- 海 -->
+          <rect id="svg-sea-rect" x="0" y="192" width="400" height="95" fill="url(#seaNight)" />
+          <g id="island-scene-group" transform="translate(0, -10)">
 
-        <!-- 小さな島（砂浜と季節の地面） -->
-        <path d="M 110 245 Q 200 222 290 245 Q 275 262 200 262 Q 125 262 110 245 Z" fill="#c2a378" />
-        <path d="M 122 242 Q 200 218 278 242 Q 255 251 200 251 Q 145 251 122 242 Z" fill="url(#groundGrad)" />
+          <!-- 海面の光の反射 -->
+          <g id="sea-reflection" fill="#fef08a" opacity="0.28">
+            <rect x="275" y="204" width="40" height="2.5" rx="1.2" />
+            <rect x="282" y="211" width="28" height="2" rx="1" />
+            <rect x="278" y="219" width="34" height="2" rx="1" />
+            <rect x="286" y="228" width="18" height="1.8" rx="0.9" />
+          </g>
 
-        <!-- 【冬限定】島の丘にふんわり一体で積もる自然な雪 -->
-        <g id="winter-island-snow" class="hidden">
-          <!-- 丘全体をやさしく覆う雪の層（波打つ雪の縁どりで地面と馴染ませる） -->
-          <path d="M 125 241 Q 162 225 200 225 Q 238 225 275 241 Q 261 246 245 244 Q 225 248 200 246 Q 175 248 155 244 Q 139 246 125 241 Z" fill="url(#winterSnowMain)" />
-          <!-- 陽光が当たる丘の上面のやわらかなハイライト -->
-          <path d="M 142 236 Q 200 224 258 236 Q 232 239 200 238 Q 168 239 142 236 Z" fill="#ffffff" opacity="0.72" />
-          <!-- 砂浜の縁に点在する小さな吹きだまり -->
-          <ellipse cx="137" cy="245" rx="7" ry="1.8" fill="#f8fafc" opacity="0.65" />
-          <ellipse cx="263" cy="245" rx="7" ry="1.8" fill="#f8fafc" opacity="0.65" />
-          <ellipse cx="200" cy="249" rx="14" ry="2.0" fill="#f1f5f9" opacity="0.55" />
-        </g>
+          <!-- 波紋エフェクト -->
+          <ellipse id="water-ripple" cx="200" cy="252" rx="75" ry="12" fill="none" stroke="#93c5fd" stroke-width="2" opacity="0" />
 
-        <!-- 島に咲く草花・落ち葉（Lv.5で芽吹き、Lv.7・Lv.9でさらに豊かに増える） -->
-        <g id="island-ground-accents" class="hidden">
-          <!-- Lv.5〜 基本の草花（4輪＋小さな草） -->
-          <g id="ground-flora-lv5">
-            <path d="M 143 241 L 141 237 M 145 241 L 145 236 M 147 241 L 149 237" stroke="#22c55e" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
-            <path d="M 250 242 L 248 238 M 252 242 L 252 237 M 254 242 L 256 238" stroke="#22c55e" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+          <!-- 小さな島（砂浜と季節の地面） -->
+          <path d="M 110 245 Q 200 222 290 245 Q 275 262 200 262 Q 125 262 110 245 Z" fill="#c2a378" />
+          <path d="M 122 242 Q 200 218 278 242 Q 255 251 200 251 Q 145 251 122 242 Z" fill="url(#groundGrad)" />
+
+          <!-- 【冬限定】島に積もる雪のハイライト -->
+          <g id="winter-island-snow" class="hidden" fill="#f8fafc" opacity="0.92">
+            <path d="M 132 238 Q 165 227 192 233 Q 170 241 132 238 Z" />
+            <path d="M 208 233 Q 240 227 268 238 Q 235 241 208 233 Z" />
+          </g>
+
+          <!-- 島に咲く花・落ち葉（Lv.4以上で季節ごとに変化） -->
+          <g id="island-ground-accents" class="hidden">
             <circle id="accent-1" cx="145" cy="239" r="2.6" fill="#fbcfe8" />
             <circle id="accent-2" cx="153" cy="242" r="2.1" fill="#f472b6" />
             <circle id="accent-3" cx="252" cy="240" r="2.6" fill="#fbcfe8" />
             <circle id="accent-4" cx="243" cy="243" r="2.1" fill="#ffffff" />
           </g>
 
-          <!-- Lv.7〜 追加の草花（左右の丘に広がる草むらと花々） -->
-          <g id="ground-flora-lv7" class="hidden">
-            <path d="M 164 239 L 162 234 M 166 239 L 166 233 M 168 239 L 170 234" stroke="#16a34a" stroke-width="1.3" stroke-linecap="round" opacity="0.9" />
-            <path d="M 230 239 L 228 234 M 232 239 L 232 233 M 234 239 L 236 234" stroke="#16a34a" stroke-width="1.3" stroke-linecap="round" opacity="0.9" />
-            <path d="M 134 242 L 132 238 M 136 242 L 137 238" stroke="#22c55e" stroke-width="1.1" stroke-linecap="round" opacity="0.8" />
-            <path d="M 262 242 L 261 238 M 264 242 L 266 238" stroke="#22c55e" stroke-width="1.1" stroke-linecap="round" opacity="0.8" />
-            <circle id="accent-5" cx="166" cy="236" r="2.5" fill="#fbcfe8" />
-            <circle id="accent-6" cx="174" cy="241" r="2.0" fill="#f472b6" />
-            <circle id="accent-7" cx="232" cy="236" r="2.5" fill="#fbcfe8" />
-            <circle id="accent-8" cx="223" cy="241" r="2.0" fill="#ffffff" />
-            <circle id="accent-9" cx="135" cy="240" r="2.1" fill="#ffffff" />
-            <circle id="accent-10" cx="263" cy="240" r="2.1" fill="#f472b6" />
-          </g>
+          <!-- 【Lv.6限定】伝説の黄金樹の祝福オーラ -->
+          <circle id="legend-aura-circle" cx="200" cy="140" r="105" fill="url(#legendTreeAura)" class="hidden legend-aura" />
 
-          <!-- Lv.9〜 満開の草花（木の根元や丘全体が華やぐ） -->
-          <g id="ground-flora-lv9" class="hidden">
-            <path d="M 181 238 L 179 233 M 183 238 L 183 232 M 185 238 L 187 233" stroke="#15803d" stroke-width="1.3" stroke-linecap="round" opacity="0.9" />
-            <path d="M 213 238 L 211 233 M 215 238 L 215 232 M 217 238 L 219 233" stroke="#15803d" stroke-width="1.3" stroke-linecap="round" opacity="0.9" />
-            <path d="M 158 244 L 157 240 M 160 244 L 161 240" stroke="#22c55e" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
-            <path d="M 237 244 L 236 240 M 239 244 L 240 240" stroke="#22c55e" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
-            <circle id="accent-11" cx="183" cy="235" r="2.5" fill="#f472b6" />
-            <circle id="accent-12" cx="215" cy="235" r="2.5" fill="#f472b6" />
-            <circle id="accent-13" cx="159" cy="243" r="2.2" fill="#ffffff" />
-            <circle id="accent-14" cx="238" cy="243" r="2.2" fill="#fbcfe8" />
-            <circle id="accent-15" cx="192" cy="242" r="1.9" fill="#fbcfe8" />
-            <circle id="accent-16" cx="208" cy="242" r="1.9" fill="#ffffff" />
-          </g>
-        </g>
+          <!-- 育つ樹のグループ（6段階レベル） -->
+          <g id="tree-group" class="tree-sway">
+            <!-- Lv.1 (0%〜9%): めばえの種 -->
+            <g id="tree-stage-1">
+              <ellipse cx="200" cy="234" rx="9" ry="4.5" fill="#785338" />
+              <path d="M 200 233 Q 200 226 202 223" stroke="#84cc16" stroke-width="2.6" stroke-linecap="round" fill="none" />
+              <path d="M 201 225 Q 209 220 210 226 Q 205 229 201 226 Z" fill="#a3e635" />
+            </g>
 
-        <!-- 【Lv.10限定】伝説の黄金樹の祝福オーラ -->
-        <circle id="legend-aura-circle" cx="200" cy="140" r="105" fill="url(#legendTreeAura)" class="hidden legend-aura" />
+            <!-- Lv.2 (10%〜24%): ふたばの苗木 -->
+            <g id="tree-stage-2" class="hidden">
+              <path d="M 198 235 L 199 206 L 201 206 L 202 235 Z" fill="#7c5338" />
+              <path d="M 200 212 Q 184 202 182 212 Q 190 218 200 214 Z" fill="#84cc16" />
+              <path d="M 200 212 Q 216 202 218 212 Q 210 218 200 214 Z" fill="#a3e635" />
+              <circle cx="200" cy="202" r="10" fill="url(#leafGradLight)" />
+            </g>
 
-        <!-- 育つ樹のグループ（7段階の樹形＋Lv.1種） -->
-        <g id="tree-group" class="tree-sway">
-          <!-- Lv.1: めばえの種 -->
-          <g id="tree-stage-1">
-            <ellipse cx="200" cy="234" rx="9" ry="4.5" fill="#785338" />
-            <path d="M 200 233 Q 200 226 202 223" stroke="#84cc16" stroke-width="2.6" stroke-linecap="round" fill="none" />
-            <path d="M 201 225 Q 209 220 210 226 Q 205 229 201 226 Z" fill="#a3e635" />
-          </g>
+            <!-- Lv.3 (25%〜49%): わかばの若木 -->
+            <g id="tree-stage-3" class="hidden">
+              <path d="M 196 235 L 198 186 L 202 186 L 204 235 Z" fill="#7c5338" />
+              <path d="M 200 205 L 184 192" stroke="#7c5338" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M 200 200 L 215 188" stroke="#7c5338" stroke-width="3.2" stroke-linecap="round" />
+              <circle cx="200" cy="176" r="24" fill="url(#leafGradMain)" />
+              <circle cx="182" cy="187" r="16" fill="url(#leafGradLight)" />
+              <circle cx="218" cy="185" r="16" fill="url(#leafGradLight)" />
+              <path class="winter-tree-snow hidden" d="M 181 163 Q 200 150 219 163 Q 200 160 181 163 Z" fill="#f8fafc" />
+            </g>
 
-          <!-- Lv.2: ふたばの苗木（ほっそり双葉・小さな苗木） -->
-          <g id="tree-stage-2" class="hidden">
-            <path d="M 198.5 235 L 199.5 205 L 200.5 205 L 201.5 235 Z" fill="#7c5338" />
-            <path d="M 200 214 Q 183 203 181 212 Q 190 218 200 215 Z" fill="#84cc16" />
-            <path d="M 200 214 Q 217 203 219 212 Q 210 218 200 215 Z" fill="#a3e635" />
-            <circle cx="200" cy="202" r="7.5" fill="url(#leafGradLight)" />
-          </g>
+            <!-- Lv.4 (50%〜74%): もりもり中木 -->
+            <g id="tree-stage-4" class="hidden">
+              <path d="M 192 236 Q 195 205 196 164 L 204 164 Q 205 205 208 236 Z" fill="#6d4730" />
+              <path d="M 198 195 L 170 174" stroke="#6d4730" stroke-width="5" stroke-linecap="round" />
+              <path d="M 202 190 L 230 171" stroke="#6d4730" stroke-width="5" stroke-linecap="round" />
+              <circle cx="200" cy="148" r="38" fill="url(#leafGradMain)" />
+              <circle cx="168" cy="165" r="27" fill="url(#leafGradLight)" />
+              <circle cx="232" cy="164" r="27" fill="url(#leafGradLight)" />
+              <circle cx="185" cy="136" r="25" fill="url(#leafGradLight)" />
+              <circle cx="216" cy="138" r="25" fill="url(#leafGradMain)" />
+              <g class="winter-tree-snow hidden" fill="#f8fafc">
+                <path d="M 171 124 Q 200 108 229 124 Q 200 119 171 124 Z" />
+                <path d="M 148 153 Q 168 143 187 153 Q 168 150 148 153 Z" />
+                <path d="M 213 152 Q 232 142 252 152 Q 232 149 213 152 Z" />
+              </g>
+            </g>
 
-          <!-- Lv.3: わかばの小さな木 -->
-          <g id="tree-stage-3" class="hidden">
-            <path d="M 196.5 235 L 198 188 L 202 188 L 203.5 235 Z" fill="#7c5338" />
-            <path d="M 199 206 L 185 195" stroke="#7c5338" stroke-width="3" stroke-linecap="round" />
-            <path d="M 201 202 L 215 192" stroke="#7c5338" stroke-width="3" stroke-linecap="round" />
-            <circle cx="200" cy="180" r="16" fill="url(#leafGradMain)" />
-            <circle cx="186" cy="188" r="11" fill="url(#leafGradLight)" />
-            <circle cx="214" cy="187" r="11" fill="url(#leafGradLight)" />
-            <path class="winter-tree-snow hidden" d="M 186 171 Q 200 162 214 171 Q 200 169 186 171 Z" fill="#f8fafc" />
-          </g>
+            <!-- Lv.5 (75%〜99%): 堂々たる大木 -->
+            <g id="tree-stage-5" class="hidden">
+              <path d="M 188 237 Q 194 200 194 144 L 206 144 Q 206 200 212 237 Z" fill="#5c3a24" />
+              <path d="M 196 185 L 158 157" stroke="#5c3a24" stroke-width="6.5" stroke-linecap="round" />
+              <path d="M 204 180 L 242 154" stroke="#5c3a24" stroke-width="6.5" stroke-linecap="round" />
+              <circle cx="200" cy="130" r="48" fill="url(#leafGradMain)" />
+              <circle cx="156" cy="151" r="35" fill="url(#leafGradLight)" />
+              <circle cx="244" cy="149" r="35" fill="url(#leafGradLight)" />
+              <circle cx="175" cy="116" r="31" fill="url(#leafGradLight)" />
+              <circle cx="225" cy="118" r="31" fill="url(#leafGradMain)" />
+              <g class="tree-seasonal-dots" fill="#fbcfe8">
+                <circle cx="172" cy="135" r="4" />
+                <circle cx="225" cy="128" r="4.5" />
+                <circle cx="198" cy="108" r="4" />
+                <circle cx="150" cy="156" r="3.5" />
+                <circle cx="248" cy="146" r="4" />
+              </g>
+              <g class="winter-tree-snow hidden" fill="#f8fafc">
+                <path d="M 161 101 Q 200 82 239 101 Q 200 95 161 101 Z" />
+                <path d="M 130 137 Q 156 123 181 137 Q 156 133 130 137 Z" />
+                <path d="M 219 135 Q 244 121 270 135 Q 244 131 219 135 Z" />
+              </g>
+            </g>
 
-          <!-- Lv.4〜5: もりもり中木（visualScaleでLv.4はLv.3とLv.5のちょうど中間の大きさに調整） -->
-          <g id="tree-stage-4" class="hidden">
-            <path d="M 192 236 Q 195 205 196 164 L 204 164 Q 205 205 208 236 Z" fill="#6d4730" />
-            <path d="M 198 195 L 170 174" stroke="#6d4730" stroke-width="5" stroke-linecap="round" />
-            <path d="M 202 190 L 230 171" stroke="#6d4730" stroke-width="5" stroke-linecap="round" />
-            <circle cx="200" cy="148" r="38" fill="url(#leafGradMain)" />
-            <circle cx="168" cy="165" r="27" fill="url(#leafGradLight)" />
-            <circle cx="232" cy="164" r="27" fill="url(#leafGradLight)" />
-            <circle cx="185" cy="136" r="25" fill="url(#leafGradLight)" />
-            <circle cx="216" cy="138" r="25" fill="url(#leafGradMain)" />
-            <g class="winter-tree-snow hidden" fill="#f8fafc">
-              <path d="M 171 124 Q 200 108 229 124 Q 200 119 171 124 Z" />
-              <path d="M 148 153 Q 168 143 187 153 Q 168 150 148 153 Z" />
-              <path d="M 213 152 Q 232 142 252 152 Q 232 149 213 152 Z" />
+            <!-- Lv.6 (100%以上): 伝説の黄金樹 -->
+            <g id="tree-stage-6" class="hidden">
+              <path d="M 182 238 Q 192 195 192 128 L 208 128 Q 208 195 218 238 Z" fill="#4e301d" />
+              <path d="M 194 175 L 144 140" stroke="#4e301d" stroke-width="8.5" stroke-linecap="round" />
+              <path d="M 206 170 L 256 138" stroke="#4e301d" stroke-width="8.5" stroke-linecap="round" />
+              <circle cx="200" cy="114" r="58" fill="url(#leafGradMain)" />
+              <circle cx="146" cy="137" r="43" fill="url(#leafGradLight)" />
+              <circle cx="254" cy="135" r="43" fill="url(#leafGradLight)" />
+              <circle cx="169" cy="95" r="37" fill="url(#leafGradLight)" />
+              <circle cx="231" cy="97" r="37" fill="url(#leafGradMain)" />
+              <g class="winter-tree-snow hidden" fill="#f8fafc">
+                <path d="M 151 78 Q 200 56 249 78 Q 200 71 151 78 Z" />
+                <path d="M 114 121 Q 146 103 177 121 Q 146 116 114 121 Z" />
+                <path d="M 223 119 Q 254 101 286 119 Q 254 114 223 119 Z" />
+              </g>
+              <!-- 黄金の配当の実 -->
+              <g class="fruit-glow" fill="#fde047">
+                <circle cx="165" cy="125" r="5.5" />
+                <circle cx="235" cy="118" r="6" />
+                <circle cx="200" cy="86" r="6" />
+                <circle cx="138" cy="145" r="5.5" />
+                <circle cx="260" cy="142" r="5.5" />
+                <circle cx="205" cy="135" r="5.5" />
+                <circle cx="182" cy="108" r="4.8" />
+                <circle cx="218" cy="106" r="4.8" />
+              </g>
             </g>
           </g>
 
-          <!-- Lv.6〜7: 木陰のしっかりした木 -->
-          <g id="tree-stage-5" class="hidden">
-            <path d="M 190 236 Q 194.5 202 195 154 L 205 154 Q 205.5 202 210 236 Z" fill="#633f28" />
-            <path d="M 197 190 L 164 166" stroke="#633f28" stroke-width="5.8" stroke-linecap="round" />
-            <path d="M 203 185 L 236 163" stroke="#633f28" stroke-width="5.8" stroke-linecap="round" />
-            <circle cx="200" cy="139" r="43" fill="url(#leafGradMain)" />
-            <circle cx="162" cy="158" r="31" fill="url(#leafGradLight)" />
-            <circle cx="238" cy="156" r="31" fill="url(#leafGradLight)" />
-            <circle cx="180" cy="126" r="28" fill="url(#leafGradLight)" />
-            <circle cx="220" cy="128" r="28" fill="url(#leafGradMain)" />
-            <g class="winter-tree-snow hidden" fill="#f8fafc">
-              <path d="M 166 112 Q 200 95 234 112 Q 200 107 166 112 Z" />
-              <path d="M 138 145 Q 162 132 185 145 Q 162 141 138 145 Z" />
-              <path d="M 215 143 Q 238 130 262 143 Q 238 139 215 143 Z" />
-            </g>
+          <!-- 生き物たち（Lv連動で段階的に登場） -->
+          <!-- Lv.3以上で登場：海鳥たち -->
+          <g id="creature-birds" class="hidden bird-float">
+            <path d="M 85 88 Q 92 82 98 88 Q 104 82 111 88" fill="none" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" />
+            <path d="M 118 72 Q 123 67 128 72 Q 133 67 138 72" fill="none" stroke="#f8fafc" stroke-width="1.8" stroke-linecap="round" />
           </g>
 
-          <!-- Lv.8〜9: 堂々たる大木 -->
-          <g id="tree-stage-6" class="hidden">
-            <path d="M 188 237 Q 194 200 194 144 L 206 144 Q 206 200 212 237 Z" fill="#5c3a24" />
-            <path d="M 196 185 L 158 157" stroke="#5c3a24" stroke-width="6.5" stroke-linecap="round" />
-            <path d="M 204 180 L 242 154" stroke="#5c3a24" stroke-width="6.5" stroke-linecap="round" />
-            <circle cx="200" cy="130" r="48" fill="url(#leafGradMain)" />
-            <circle cx="156" cy="151" r="35" fill="url(#leafGradLight)" />
-            <circle cx="244" cy="149" r="35" fill="url(#leafGradLight)" />
-            <circle cx="175" cy="116" r="31" fill="url(#leafGradLight)" />
-            <circle cx="225" cy="118" r="31" fill="url(#leafGradMain)" />
-            <g class="tree-seasonal-dots" fill="#fbcfe8">
-              <circle cx="172" cy="135" r="4" />
-              <circle cx="225" cy="128" r="4.5" />
-              <circle cx="198" cy="108" r="4" />
-              <circle cx="150" cy="156" r="3.5" />
-              <circle cx="248" cy="146" r="4" />
-            </g>
-            <g class="winter-tree-snow hidden" fill="#f8fafc">
-              <path d="M 161 101 Q 200 82 239 101 Q 200 95 161 101 Z" />
-              <path d="M 130 137 Q 156 123 181 137 Q 156 133 130 137 Z" />
-              <path d="M 219 135 Q 244 121 270 135 Q 244 131 219 135 Z" />
-            </g>
+          <!-- Lv.4以上で登場：エゾリス -->
+          <g id="creature-squirrel" class="hidden" transform="translate(154, 224)">
+            <path d="M 4 10 Q -6 2 0 -4 Q 6 -6 6 4 Z" fill="#d97706" />
+            <ellipse cx="8" cy="9" rx="5" ry="6" fill="#b45309" />
+            <circle cx="10" cy="3" r="4.2" fill="#d97706" />
+            <circle cx="8" cy="-1" r="1.5" fill="#b45309" />
+            <circle cx="11.5" cy="2.5" r="0.9" fill="#1e293b" />
+            <circle cx="13" cy="8" r="2.2" fill="#fde047" />
           </g>
 
-          <!-- Lv.10: 伝説の黄金樹 -->
-          <g id="tree-stage-7" class="hidden">
-            <path d="M 182 238 Q 192 195 192 128 L 208 128 Q 208 195 218 238 Z" fill="#4e301d" />
-            <path d="M 194 175 L 144 140" stroke="#4e301d" stroke-width="8.5" stroke-linecap="round" />
-            <path d="M 206 170 L 256 138" stroke="#4e301d" stroke-width="8.5" stroke-linecap="round" />
-            <circle cx="200" cy="114" r="58" fill="url(#leafGradMain)" />
-            <circle cx="146" cy="137" r="43" fill="url(#leafGradLight)" />
-            <circle cx="254" cy="135" r="43" fill="url(#leafGradLight)" />
-            <circle cx="169" cy="95" r="37" fill="url(#leafGradLight)" />
-            <circle cx="231" cy="97" r="37" fill="url(#leafGradMain)" />
-            <g class="winter-tree-snow hidden" fill="#f8fafc">
-              <path d="M 151 78 Q 200 56 249 78 Q 200 71 151 78 Z" />
-              <path d="M 114 121 Q 146 103 177 121 Q 146 116 114 121 Z" />
-              <path d="M 223 119 Q 254 101 286 119 Q 254 114 223 119 Z" />
-            </g>
-            <!-- 黄金の配当の実 -->
-            <g class="fruit-glow" fill="#fde047">
-              <circle cx="165" cy="125" r="5.5" />
-              <circle cx="235" cy="118" r="6" />
-              <circle cx="200" cy="86" r="6" />
-              <circle cx="138" cy="145" r="5.5" />
-              <circle cx="260" cy="142" r="5.5" />
-              <circle cx="205" cy="135" r="5.5" />
-              <circle cx="182" cy="108" r="4.8" />
-              <circle cx="218" cy="106" r="4.8" />
-            </g>
+          <!-- Lv.5以上で登場：白フクロウ -->
+          <g id="creature-owl" class="hidden" transform="translate(232, 222)">
+            <ellipse cx="8" cy="9" rx="5.5" ry="7" fill="#f1f5f9" />
+            <circle cx="8" cy="3.5" r="4.5" fill="#ffffff" />
+            <circle cx="6.5" cy="3" r="1.1" fill="#f59e0b" />
+            <circle cx="9.5" cy="3" r="1.1" fill="#f59e0b" />
+            <polygon points="8,4 7,5.5 9,5.5" fill="#f97316" />
           </g>
-        </g>
 
-        <!-- 生き物たち（Lv連動で段階的に登場） -->
-        <!-- Lv.4以上で登場：海鳥たち -->
-        <g id="creature-birds" class="hidden bird-float">
-          <path d="M 85 88 Q 92 82 98 88 Q 104 82 111 88" fill="none" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" />
-          <path d="M 118 72 Q 123 67 128 72 Q 133 67 138 72" fill="none" stroke="#f8fafc" stroke-width="1.8" stroke-linecap="round" />
-        </g>
+          <!-- Lv.6で登場：海辺の黄金カメ（お祝いの仲間） -->
+          <g id="creature-turtle" class="hidden" transform="translate(182, 241)">
+            <path d="M 2 8 Q 10 0 18 8 Z" fill="#f59e0b" />
+            <path d="M 4 8 Q 10 2 16 8 Z" fill="#fde047" />
+            <circle cx="20" cy="7" r="2.3" fill="#84cc16" />
+            <ellipse cx="5" cy="9" rx="2" ry="1.2" fill="#84cc16" />
+            <ellipse cx="15" cy="9" rx="2" ry="1.2" fill="#84cc16" />
+          </g>
 
-        <!-- Lv.6以上で登場：エゾリス -->
-        <g id="creature-squirrel" class="hidden" transform="translate(154, 224)">
-          <path d="M 4 10 Q -6 2 0 -4 Q 6 -6 6 4 Z" fill="#d97706" />
-          <ellipse cx="8" cy="9" rx="5" ry="6" fill="#b45309" />
-          <circle cx="10" cy="3" r="4.2" fill="#d97706" />
-          <circle cx="8" cy="-1" r="1.5" fill="#b45309" />
-          <circle cx="11.5" cy="2.5" r="0.9" fill="#1e293b" />
-          <circle cx="13" cy="8" r="2.2" fill="#fde047" />
-        </g>
-
-        <!-- Lv.8以上で登場：白フクロウ -->
-        <g id="creature-owl" class="hidden" transform="translate(232, 222)">
-          <ellipse cx="8" cy="9" rx="5.5" ry="7" fill="#f1f5f9" />
-          <circle cx="8" cy="3.5" r="4.5" fill="#ffffff" />
-          <circle cx="6.5" cy="3" r="1.1" fill="#f59e0b" />
-          <circle cx="9.5" cy="3" r="1.1" fill="#f59e0b" />
-          <polygon points="8,4 7,5.5 9,5.5" fill="#f97316" />
-        </g>
-
-        <!-- Lv.10で登場：海辺の黄金カメ（お祝いの仲間） -->
-        <g id="creature-turtle" class="hidden" transform="translate(182, 241)">
-          <path d="M 2 8 Q 10 0 18 8 Z" fill="#f59e0b" />
-          <path d="M 4 8 Q 10 2 16 8 Z" fill="#fde047" />
-          <circle cx="20" cy="7" r="2.3" fill="#84cc16" />
-          <ellipse cx="5" cy="9" rx="2" ry="1.2" fill="#84cc16" />
-          <ellipse cx="15" cy="9" rx="2" ry="1.2" fill="#84cc16" />
-        </g>
-
-        </g>
-        <!-- 水やりアニメーション用の水滴 -->
-        <g id="water-drop" opacity="0">
-          <path d="M 200 75 C 200 75 210 90 210 96 A 10 10 0 1 1 190 96 C 190 90 200 75 200 75 Z" fill="#38bdf8" />
-        </g>
-      </svg>
+          </g>
+          <!-- 水やりアニメーション用の水滴 -->
+          <g id="water-drop" opacity="0">
+            <path d="M 200 75 C 200 75 210 90 210 96 A 10 10 0 1 1 190 96 C 190 90 200 75 200 75 Z" fill="#38bdf8" />
+          </g>
+        </svg>
 
       <div class="stage-hud-bottom">
         <div class="level-row">
@@ -1727,6 +1625,8 @@
           <span class="badge-pill" style="opacity:1; background:rgba(56,189,248,0.16); border-color:rgba(56,189,248,0.4); color:#7dd3fc;">開く ＋</span>
         </div>
       </div>
+
+
     </div>
 
     <div id="tab-dex" class="content-area hidden">
@@ -1743,13 +1643,12 @@
     <div id="tab-settings" class="content-area hidden">
       <div class="card">
         <h3 class="card-title">🎯 目標金額（Lv.10 伝説の黄金樹ライン）</h3>
-        <p class="helper-text" style="margin-top:0;">ボタンをタップするたびに目標金額へ足し算されます。下の入力欄から直接変更もできます。</p>
         <div class="preset-grid">
-          <button type="button" class="chip-btn" onclick="addGoal(10000)">＋1万円</button>
-          <button type="button" class="chip-btn" onclick="addGoal(50000)">＋5万円</button>
-          <button type="button" class="chip-btn" onclick="addGoal(100000)">＋10万円</button>
-          <button type="button" class="chip-btn" onclick="addGoal(500000)">＋50万円</button>
-          <button type="button" class="chip-btn" onclick="addGoal(1000000)">＋100万円</button>
+          <button type="button" class="chip-btn" onclick="setGoal(50000)">5万円</button>
+          <button type="button" class="chip-btn" onclick="setGoal(120000)">12万円</button>
+          <button type="button" class="chip-btn" onclick="setGoal(300000)">30万円</button>
+          <button type="button" class="chip-btn" onclick="setGoal(600000)">60万円</button>
+          <button type="button" class="chip-btn" onclick="setGoal(1200000)">120万円</button>
         </div>
         <div class="input-row" style="grid-template-columns: 2fr 1fr; margin-bottom:0;">
           <input id="goalInput" type="number" inputmode="numeric" class="field" placeholder="任意の目標金額 (円)" />
@@ -1767,8 +1666,8 @@
       </div>
 
       <div class="card">
-        <h3 class="card-title">⏱️ 時給・日給・月給換算の表示</h3>
-        <p class="helper-text" style="margin-top:0;">表示・非表示と、表示する項目を選べます。</p>
+        <h3 class="card-title">⏱️ 時給・日給換算の表示</h3>
+        <p class="helper-text" style="margin-top:0;">表示・非表示と、時給・日給のどちらを表示するかを選べます。</p>
         <div id="conversionButtons" class="preset-grid" style="margin-bottom:8px;">
           <button type="button" class="chip-btn" data-val="on" onclick="setShowConversion(true)">⏱️ 表示する</button>
           <button type="button" class="chip-btn" data-val="off" onclick="setShowConversion(false)">🙈 非表示にする</button>
@@ -1814,7 +1713,7 @@
 
       <div class="card">
         <h3 class="card-title">🏷️ マイ銘柄プリセット管理</h3>
-        <p class="helper-text" style="margin-top:0;">普段はたたんでスッキリさせてあります。色タイトルをタップすると管理窓が開きます。</p>
+        <p class="helper-text" style="margin-top:0;">普段はたたんでスッキリさせてあるぜ。色タイトルをタップすると管理窓が開くぞ。</p>
         <div class="preset-tab-title-row" style="margin-bottom:0;">
           <span id="settingsColorTitleTrigger" class="preset-trigger-row" style="flex:1;" role="button" tabindex="0" onclick="openPresetManagerModal('all')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPresetManagerModal('all');}">
             <span style="font-size:12px; font-weight:700; color:#e2e8f0;">🎨 色タイトル（タップで窓を開く）</span>
@@ -1832,8 +1731,15 @@
       </div>
 
       <div class="card">
+        <h3 class="card-title">📦 TWA / 公開チェック</h3>
+        <p class="helper-text" style="margin-top:0;">HTTPS配信・Service Worker・Manifest・アイコンの存在をブラウザ上で簡易チェックするぜ。</p>
+        <div id="twaCheckResult" class="backup-status-box" style="margin-bottom:8px;">未チェック（ボタンを押して確認）</div>
+        <button type="button" class="secondary-btn" onclick="runTwaReadinessCheck()">🔍 TWA前提条件をチェックする</button>
+      </div>
+
+      <div class="card">
         <h3 class="card-title">🤖 Androidスマホ最適化</h3>
-        <p class="helper-text" style="margin-top:0;">Androidブラウザ向けに画面幅フィット、押しやすいタップ領域、誤スクロール抑止、保存時の軽い振動フィードバックを最適化します。</p>
+        <p class="helper-text" style="margin-top:0;">Androidブラウザ向けに画面幅フィット、押しやすいタップ領域、誤スクロール抑止、保存時の軽い振動フィードバックを最適化するぜ。</p>
         <div id="androidOptButtons" class="preset-grid" style="margin-bottom:0;">
           <button type="button" class="chip-btn" data-val="on" onclick="setAndroidOptimized(true)">🤖 Android特化 ON</button>
           <button type="button" class="chip-btn" data-val="off" onclick="setAndroidOptimized(false)">💻 標準幅表示</button>
@@ -1912,7 +1818,7 @@
           <span>🏷️ マイ銘柄プリセット管理</span>
           <button type="button" class="del-btn" onclick="closePresetManagerModal()">✕</button>
         </h3>
-        <p class="helper-text" style="margin-top:0;">色タブで絞り込みながら並べ替え・修正・追加ができます。</p>
+        <p class="helper-text" style="margin-top:0;">色タブで絞り込みながら並べ替え・修正・追加ができるぜ。</p>
         <div id="settingsPresetColorTabs" class="preset-filter-tabs"></div>
 
         <div class="preset-tab-title-row">
@@ -1948,7 +1854,7 @@
       </div>
     </div>
 
-    <nav class="bottom-nav">
+        <nav class="bottom-nav">
       <button type="button" id="nav-record" class="nav-btn active" onclick="switchTab('record')">
         <span class="nav-icon">🌳</span>
         <span>木の記録</span>
@@ -1968,16 +1874,16 @@
     const STORAGE_KEY = 'dividend_forest_v2_data';
 
     const STAGES = [
-      { level: 1, ratio: 0.00, name: 'めばえの種', icon: '🌱', elementId: 'tree-stage-1', visualScale: 0.92, creature: 'なし（静かな島）' },
-      { level: 2, ratio: 0.10, name: 'ふたばの苗木', icon: '🌿', elementId: 'tree-stage-2', visualScale: 0.90, creature: 'ふたばの苗木（まだ仲間なし）' },
-      { level: 3, ratio: 0.20, name: 'わかばの小さな木', icon: '🪴', elementId: 'tree-stage-3', visualScale: 0.86, creature: 'わかばの小さな木（まだ仲間なし）' },
-      { level: 4, ratio: 0.30, name: '枝葉の中木', icon: '🕊️', elementId: 'tree-stage-4', visualScale: 0.68, creature: '🕊️ 海鳥たち（昼間）' },
-      { level: 5, ratio: 0.40, name: '青葉の中木', icon: '🌸', elementId: 'tree-stage-4', visualScale: 1.00, creature: '🕊️ 海鳥たち ＋ 島の草花' },
-      { level: 6, ratio: 0.50, name: '育ち盛りの木', icon: '🐿️', elementId: 'tree-stage-5', visualScale: 0.98, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス' },
-      { level: 7, ratio: 0.60, name: '木陰のしっかり木', icon: '🌳', elementId: 'tree-stage-5', visualScale: 1.06, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 豊かな草花' },
-      { level: 8, ratio: 0.70, name: '堂々たる大木', icon: '🦉', elementId: 'tree-stage-6', visualScale: 1.00, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 白フクロウ' },
-      { level: 9, ratio: 0.80, name: '実りの大木', icon: '✨', elementId: 'tree-stage-6', visualScale: 1.08, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 白フクロウ ＋ 満開の草花' },
-      { level: 10, ratio: 0.90, name: '伝説の黄金樹', icon: '🐢', elementId: 'tree-stage-7', visualScale: 1.12, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 白フクロウ ＋ 🐢 黄金カメ' }
+      { level: 1,  ratio: 0.00, name: 'めばえの種',     icon: '🌱', elementId: 'tree-stage-1', visualScale: 0.90, creature: 'なし（静かな島）' },
+      { level: 2,  ratio: 0.10, name: 'ふたばの芽',     icon: '🌿', elementId: 'tree-stage-2', visualScale: 0.94, creature: 'ふたばの芽（まだ仲間なし）' },
+      { level: 3,  ratio: 0.20, name: '若い苗木',       icon: '🪴', elementId: 'tree-stage-2', visualScale: 1.00, creature: '若い苗木（まだ仲間なし）' },
+      { level: 4,  ratio: 0.30, name: '枝葉の若木',     icon: '🕊️', elementId: 'tree-stage-3', visualScale: 0.96, creature: '🕊️ 海鳥たち（昼間）' },
+      { level: 5,  ratio: 0.40, name: '青葉の若木',     icon: '🌸', elementId: 'tree-stage-3', visualScale: 1.04, creature: '🕊️ 海鳥たち ＋ 島の草花' },
+      { level: 6,  ratio: 0.50, name: '育ち盛りの中木', icon: '🐿️', elementId: 'tree-stage-4', visualScale: 0.98, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス' },
+      { level: 7,  ratio: 0.60, name: '木陰の中木',     icon: '🌳', elementId: 'tree-stage-4', visualScale: 1.08, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス' },
+      { level: 8,  ratio: 0.70, name: '堂々たる大木',   icon: '🦉', elementId: 'tree-stage-5', visualScale: 1.00, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 白フクロウ' },
+      { level: 9,  ratio: 0.80, name: '実りの大木',     icon: '✨', elementId: 'tree-stage-5', visualScale: 1.10, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 白フクロウ' },
+      { level: 10, ratio: 0.90, name: '伝説の黄金樹',   icon: '🐢', elementId: 'tree-stage-6', visualScale: 1.12, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 白フクロウ ＋ 🐢 黄金カメ' }
     ];
 
     const SEASON_THEMES = {
@@ -2028,12 +1934,12 @@
     };
 
     const PRESET_COLOR_PALETTE = [
-      { id: 'sky', label: '青', hex: '#38bdf8', defaultTitle: '' },
-      { id: 'emerald', label: '緑', hex: '#34d399', defaultTitle: '' },
-      { id: 'amber', label: '黄', hex: '#fbbf24', defaultTitle: '' },
-      { id: 'rose', label: '赤・桃', hex: '#fb7185', defaultTitle: '' },
-      { id: 'violet', label: '紫', hex: '#a78bfa', defaultTitle: '' },
-      { id: 'orange', label: '橙', hex: '#fb923c', defaultTitle: '' }
+      { id: 'sky',     label: '青',     hex: '#38bdf8', defaultTitle: '' },
+      { id: 'emerald', label: '緑',     hex: '#34d399', defaultTitle: '' },
+      { id: 'amber',   label: '黄',     hex: '#fbbf24', defaultTitle: '' },
+      { id: 'rose',    label: '赤・桃', hex: '#fb7185', defaultTitle: '' },
+      { id: 'violet',  label: '紫',     hex: '#a78bfa', defaultTitle: '' },
+      { id: 'orange',  label: '橙',     hex: '#fb923c', defaultTitle: '' }
     ];
     let selectedNewPresetColor = '#38bdf8';
     let colorTitleEditorOpen = false;
@@ -2189,60 +2095,6 @@
       return { time, season };
     }
 
-    function getMoonAgeInfo(dateObj = new Date()) {
-      const synodicMonth = 29.53058867;
-      // 基準新月: 2000-01-06 18:14 UTC
-      const refNewMoonUtcMs = Date.UTC(2000, 0, 6, 18, 14, 0);
-      const diffDays = (dateObj.getTime() - refNewMoonUtcMs) / 86400000;
-      let age = diffDays % synodicMonth;
-      if (age < 0) age += synodicMonth;
-      const phase = age / synodicMonth; // 0..1
-      return { age, phase };
-    }
-
-    function buildMoonPhasePath(phase, cx = 305, cy = 65, r = 17) {
-      const illum = 0.5 * (1 - Math.cos(2 * Math.PI * phase));
-      if (illum < 0.02) {
-        return '';
-      }
-      if (illum > 0.98) {
-        return `M ${cx} ${cy - r} A ${r} ${r} 0 1 0 ${cx} ${cy + r} A ${r} ${r} 0 1 0 ${cx} ${cy - r} Z`;
-      }
-      const isWaxing = phase < 0.5;
-      const sweepOuter = isWaxing ? 1 : 0;
-      const rxInner = Math.max(0.5, Math.abs(Math.cos(2 * Math.PI * phase)) * r);
-      const isGibbus = illum > 0.5;
-      const sweepInner = isWaxing ? (isGibbus ? 1 : 0) : (isGibbus ? 0 : 1);
-
-      const topY = cy - r;
-      const botY = cy + r;
-      return [
-        `M ${cx} ${topY}`,
-        `A ${r} ${r} 0 0 ${sweepOuter} ${cx} ${botY}`,
-        `A ${rxInner} ${r} 0 0 ${sweepInner} ${cx} ${topY}`,
-        'Z'
-      ].join(' ');
-    }
-
-    function renderMoonPhase(now = new Date()) {
-      const moonPathEl = document.getElementById('moon-phase-path');
-      const moonGroupEl = document.getElementById('celestial-moon');
-      const { age, phase } = getMoonAgeInfo(now);
-      if (moonPathEl) {
-        const d = buildMoonPhasePath(phase, 305, 65, 17);
-        moonPathEl.setAttribute('d', d);
-        moonPathEl.style.display = d ? '' : 'none';
-      }
-      if (moonGroupEl) {
-        const glowEl = moonGroupEl.querySelector('circle');
-        if (glowEl) {
-          const illum = 0.5 * (1 - Math.cos(2 * Math.PI * phase));
-          glowEl.setAttribute('opacity', String(0.25 + illum * 0.75));
-        }
-      }
-      return age;
-    }
-
     function renderScene() {
       const { time, season } = getActiveTimeAndSeason();
       const wrapper = document.getElementById('stageWrapper');
@@ -2250,11 +2102,8 @@
 
       const timeLabels = { morning: '朝', day: '昼', evening: '夕暮れ', night: '夜' };
       const seasonLabels = { spring: '春', summer: '夏', autumn: '秋', winter: '冬' };
-      const nowObj = new Date();
-      const moonAge = renderMoonPhase(nowObj);
       const autoTag = (state.timeMode === 'auto' && state.seasonMode === 'auto') ? '🕒 自動・' : '🎨 ';
-      const moonText = time === 'night' ? `・月齢${moonAge.toFixed(1)}` : '';
-      document.getElementById('sceneBadge').textContent = `${autoTag}${seasonLabels[season]} / ${timeLabels[time]}${moonText}`;
+      document.getElementById('sceneBadge').textContent = `${autoTag}${seasonLabels[season]} / ${timeLabels[time]}`;
 
       const sInfo = SEASON_THEMES[season] || SEASON_THEMES.winter;
       if (document.getElementById('leaf-main-1')) {
@@ -2265,10 +2114,10 @@
         document.getElementById('ground-stop-1').setAttribute('stop-color', sInfo.ground1);
         document.getElementById('ground-stop-2').setAttribute('stop-color', sInfo.ground2);
       }
-      for (let i = 1; i <= 16; i++) {
-        const el = document.getElementById(`accent-${i}`);
-        if (el) el.setAttribute('fill', sInfo.accents[(i - 1) % sInfo.accents.length]);
-      }
+      ['accent-1', 'accent-2', 'accent-3', 'accent-4'].forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('fill', sInfo.accents[idx]);
+      });
       document.querySelectorAll('.tree-seasonal-dots').forEach((g) => {
         g.setAttribute('fill', sInfo.treeDots);
       });
@@ -2452,7 +2301,7 @@
       const lv = stageDef.level;
       renderParticles(time, season, lv);
 
-      ['tree-stage-1', 'tree-stage-2', 'tree-stage-3', 'tree-stage-4', 'tree-stage-5', 'tree-stage-6', 'tree-stage-7'].forEach((id) => {
+      ['tree-stage-1', 'tree-stage-2', 'tree-stage-3', 'tree-stage-4', 'tree-stage-5', 'tree-stage-6'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) {
           el.classList.toggle('hidden', id !== stageDef.elementId);
@@ -2468,11 +2317,7 @@
       }
 
       const accentsEl = document.getElementById('island-ground-accents');
-      const floraLv7 = document.getElementById('ground-flora-lv7');
-      const floraLv9 = document.getElementById('ground-flora-lv9');
       if (accentsEl) accentsEl.classList.toggle('hidden', lv < 5);
-      if (floraLv7) floraLv7.classList.toggle('hidden', lv < 7);
-      if (floraLv9) floraLv9.classList.toggle('hidden', lv < 9);
 
       const auraEl = document.getElementById('legend-aura-circle');
       if (auraEl) auraEl.classList.toggle('hidden', lv < 10);
@@ -2487,6 +2332,20 @@
       if (squirrelEl) squirrelEl.classList.toggle('hidden', !allowCreatures || lv < 6);
       if (owlEl) owlEl.classList.toggle('hidden', !allowCreatures || lv < 8);
       if (turtleEl) turtleEl.classList.toggle('hidden', !allowCreatures || lv < 10);
+
+      const badge = document.getElementById('creatureBadge');
+      if (badge) {
+        if (!allowCreatures) {
+          badge.textContent = '🐾 仲間: なし';
+        } else {
+          const activeList = [];
+          if (lv >= 4 && time !== 'night') activeList.push('🕊️');
+          if (lv >= 6) activeList.push('🐿️');
+          if (lv >= 8) activeList.push('🦉');
+          if (lv >= 10) activeList.push('🐢');
+          badge.textContent = activeList.length > 0 ? `🐾 仲間: ${activeList.join(' ')}` : '🐾 仲間: なし（Lv.4〜）';
+        }
+      }
     }
 
     function playWaterAnimation() {
@@ -2553,10 +2412,10 @@
 
       const recCount = state.records.length;
       if (!state.lastBackupAt) {
-        dateEl.textContent = '未保存';
+        dateEl.textContent = 'まだ保存してないぜ';
         if (recCount >= 3) {
           remEl.classList.remove('hidden');
-          remEl.textContent = `💡 記録が${recCount}件たまったので、そろそろ一度控えを保存しておくと安心です`;
+          remEl.textContent = `💡 記録が${recCount}件たまったな。そろそろ一度控えを保存しておくと安心だぜ`;
         } else {
           remEl.classList.add('hidden');
         }
@@ -2576,37 +2435,15 @@
       if (daysAgo >= 14 || addedSinceBackup >= 5) {
         remEl.classList.remove('hidden');
         if (addedSinceBackup >= 5 && daysAgo >= 14) {
-          remEl.textContent = `💡 前回から${daysAgo}日経ち、記録も${addedSinceBackup}件増えました。控えを更新しておくと安心です`;
+          remEl.textContent = `💡 前回から${daysAgo}日経ち、記録も${addedSinceBackup}件増えたぜ。控えを更新しとくか？`;
         } else if (addedSinceBackup >= 5) {
-          remEl.textContent = `💡 前回の控えから記録が${addedSinceBackup}件増えました。そろそろ保存し直しておきましょう`;
+          remEl.textContent = `💡 前回の控えから記録が${addedSinceBackup}件増えたな。そろそろ保存し直しておこう`;
         } else {
-          remEl.textContent = `💡 前回の控えから${daysAgo}日経ちました。念のため最新を保存しておくと安心です`;
+          remEl.textContent = `💡 前回の控えから${daysAgo}日経ったぜ。念のため最新を保存しておくと安心だ`;
         }
       } else {
         remEl.classList.add('hidden');
       }
-    }
-
-    let previewStageLevel = null;
-
-    function selectDexPreviewStage(lv) {
-      const total = state.records.reduce((acc, r) => acc + Number(r.amount || 0), 0);
-      const { current, levels } = getCurrentLevelInfo(total);
-      const target = levels.find(l => l.lv === lv);
-      if (!target || total < target.minAmount) return;
-
-      if (previewStageLevel === lv || lv === current.lv) {
-        previewStageLevel = null;
-        renderAll();
-        playWaterAnimation();
-        showToast(`🌳 現在のレベル（Lv.${current.lv} ${current.name}）に戻しました`);
-        return;
-      }
-
-      previewStageLevel = lv;
-      renderAll();
-      playWaterAnimation();
-      showToast(`🌲 Lv.${target.lv}「${target.name}」の姿に切り替えました`);
     }
 
     function renderAll() {
@@ -2618,12 +2455,12 @@
         if (current.lv > prevRenderedLevel) {
           showLevelUpBanner(
             `Lv.${current.lv}「${current.name}」に成長！`,
-            `仲間や島の景色も少しずつ育ってきました（累計 ¥${total.toLocaleString()}）`
+            `仲間・景色も少しずつ育ってきたぜ（累計 ¥${total.toLocaleString()}）`
           );
         } else if (goalReached && !prevGoalReached) {
           showLevelUpBanner(
             `🏆 目標 ¥${state.goal.toLocaleString()} 達成！`,
-            `積み上げた配当がひとつの節目を超えました`
+            `積み上げた配当がひとつの節目を超えたな。おつかれさん！`
           );
         }
       }
@@ -2631,23 +2468,10 @@
       prevGoalReached = goalReached;
       initializedLevelTracking = true;
 
-      let displayStage = current;
-      if (previewStageLevel !== null) {
-        const foundPreview = levels.find(l => l.lv === previewStageLevel && total >= l.minAmount);
-        if (foundPreview) {
-          displayStage = foundPreview;
-        } else {
-          previewStageLevel = null;
-        }
-      }
-
       renderScene();
-      renderTreeAndCreatures(displayStage);
+      renderTreeAndCreatures(current);
 
-      const isPreviewing = displayStage.lv !== current.lv;
-      document.getElementById('levelTitle').textContent = isPreviewing
-        ? `👁️ Lv.${displayStage.lv} ${displayStage.name}（表示中 / 現在Lv.${current.lv}）`
-        : `Lv.${current.lv} ${current.name}`;
+      document.getElementById('levelTitle').textContent = `Lv.${current.lv} ${current.name}`;
       document.getElementById('totalAmount').textContent = `¥${total.toLocaleString()}`;
 
       if (next) {
@@ -2682,7 +2506,7 @@
       const filteredRecordPresets = getFilteredPresets(recordPresetFilterColor);
       const presetChips = document.getElementById('presetChips');
       if (filteredRecordPresets.length === 0) {
-        presetChips.innerHTML = `<span class="helper-text" style="margin:0;">この色のプリセットはまだありません</span>`;
+        presetChips.innerHTML = `<span class="helper-text" style="margin:0;">この色のプリセットはまだないぜ</span>`;
       } else {
         presetChips.innerHTML = filteredRecordPresets.map(p => {
           const c = p.color || '#38bdf8';
@@ -2750,21 +2574,12 @@
       document.getElementById('dexGoalCaption').textContent = `目標: ¥${state.goal.toLocaleString()}`;
       document.getElementById('dexList').innerHTML = levels.map(l => {
         const unlocked = total >= l.minAmount;
-        const isShownNow = unlocked && displayStage.lv === l.lv;
         const creatureText = state.showCreatures ? l.creature : `${l.creature}（現在：設定で非表示中）`;
-        const statusTag = !unlocked
-          ? ''
-          : (isShownNow
-            ? `<span class="badge-pill" style="opacity:1; background:rgba(56,189,248,0.22); border-color:#38bdf8; color:#e0f2fe;">表示中</span>`
-            : `<span class="badge-pill" style="opacity:0.95; background:rgba(251,191,36,0.16); border-color:rgba(251,191,36,0.45); color:#fde047;">タップで表示</span>`);
         return `
-          <div class="dex-item ${unlocked ? 'unlocked' : 'locked'} ${isShownNow ? 'previewing' : ''}" ${unlocked ? `onclick="selectDexPreviewStage(${l.lv})" role="button" tabindex="0"` : ''}>
+          <div class="dex-item ${unlocked ? 'unlocked' : 'locked'}">
             <div class="dex-icon">${unlocked ? l.icon : '🔒'}</div>
-            <div style="flex:1; min-width:0;">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                <span style="font-size:13px; font-weight:700; color:#f8fafc;">Lv.${l.lv} ${l.name}</span>
-                ${statusTag}
-              </div>
+            <div style="flex:1;">
+              <div style="font-size:13px; font-weight:700; color:#f8fafc;">Lv.${l.lv} ${l.name}</div>
               <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">解放条件: ¥${l.minAmount.toLocaleString()}〜</div>
               <div style="font-size:11px; color:#fbbf24; margin-top:2px;">仲間: ${creatureText}</div>
             </div>
@@ -2832,9 +2647,9 @@
         .filter(({ p }) => settingsPresetFilterColor === 'all' || (p.color || '#38bdf8') === settingsPresetFilterColor);
 
       if (state.presets.length === 0) {
-        presetListEl.innerHTML = `<div class="helper-text" style="margin:0 0 8px 0;">プリセットはまだありません。下から追加できます。</div>`;
+        presetListEl.innerHTML = `<div class="helper-text" style="margin:0 0 8px 0;">プリセットはまだないぞ。下から追加してくれや。</div>`;
       } else if (filteredSettingsEntries.length === 0) {
-        presetListEl.innerHTML = `<div class="helper-text" style="margin:0 0 8px 0;">この色のプリセットはまだありません。下から追加できます。</div>`;
+        presetListEl.innerHTML = `<div class="helper-text" style="margin:0 0 8px 0;">この色のプリセットはまだないぜ。下から追加してや。</div>`;
       } else {
         presetListEl.innerHTML = filteredSettingsEntries.map(({ p, origIdx }, viewIdx) => {
           const isFirst = origIdx === 0;
@@ -2881,7 +2696,7 @@
       renderPeriodSummary();
     }
 
-    function formatAmountCompact(num) {
+        function formatAmountCompact(num) {
       if (num >= 10) return Math.round(num).toLocaleString();
       if (num >= 1) return (Math.round(num * 10) / 10).toLocaleString();
       if (num >= 0.01) return (Math.round(num * 100) / 100).toString();
@@ -2898,15 +2713,15 @@
             : '1時間寝てても・一日寝てても・一月寝てても生まれた分。';
 
       if (hourlyVal < 1 && dailyVal < 15 && monthlyVal < 300) {
-        return `${prefix}今はまだ種から芽へ伸ばす助走の時期です`;
+        return `${prefix}今はまだ種から芽へ伸ばす助走だぜ`;
       }
       if (dailyVal < 150) {
-        return `${prefix}ちょっとしたおやつに届く一歩です`;
+        return `${prefix}うまい棒やちょっとしたおやつに届く一歩だ`;
       }
       if (dailyVal < 600) {
-        return `${prefix}一息つくお茶やコーヒー代くらいに育っています`;
+        return `${prefix}一息つくお茶やコーヒー代くらいには育ってきたな`;
       }
-      return `${prefix}働いていない時間にもしっかり実りが出ています`;
+      return `${prefix}働いてない時間にもしっかり実りが出てるぜ`;
     }
 
     function updateConversionSub(baseAmount, periodType) {
@@ -2932,16 +2747,12 @@
       const mode = state.conversionDisplayMode || 'both';
       const msg = getEncouragingCaption(hourly, daily, monthly, mode);
 
-      const hBadge = `<span class="rate-pill rate-pill-hourly">時給 ${hText}</span>`;
-      const dBadge = `<span class="rate-pill rate-pill-daily">日給 ${dText}</span>`;
-      const mBadge = `<span class="rate-pill rate-pill-monthly">月給 ${mText}</span>`;
+      let ratePart = `時給 ${hText} ／ 日給 ${dText} ／ 月給 ${mText}`;
+      if (mode === 'hourly') ratePart = `時給 ${hText}`;
+      if (mode === 'daily') ratePart = `日給 ${dText}`;
+      if (mode === 'monthly') ratePart = `月給（月平均） ${mText}`;
 
-      let ratePart = `${hBadge}<span class="rate-sep">／</span>${dBadge}<span class="rate-sep">／</span>${mBadge}`;
-      if (mode === 'hourly') ratePart = hBadge;
-      if (mode === 'daily') ratePart = dBadge;
-      if (mode === 'monthly') ratePart = `<span class="rate-pill rate-pill-monthly">月給（月平均） ${mText}</span>`;
-
-      subEl.innerHTML = `<div style="display:flex; flex-wrap:wrap; align-items:center; gap:3px; margin-bottom:3px;">${ratePart}</div><span style="color:#94a3b8;">${msg}</span>`;
+      subEl.innerHTML = `<span style="color:#e2e8f0; font-weight:700;">${ratePart}</span><br><span style="color:#94a3b8;">${msg}</span>`;
     }
 
     function setConversionDisplayMode(mode) {
@@ -2956,7 +2767,7 @@
         daily: '日給だけ',
         monthly: '月給（月平均）だけ'
       };
-      showToast(`⏱️ ${labels[mode]}を表示します`);
+      showToast(`⏱️ ${labels[mode]}を表示するよ`);
     }
 
     function renderPeriodSummary() {
@@ -3106,7 +2917,7 @@
       const amount = Number(document.getElementById('amountInput').value);
       const rawDate = document.getElementById('dateInput').value;
       if (!amount || amount <= 0) {
-        showToast('⚠️ 金額を入力してください');
+        showToast('⚠️ 金額を入力してね！');
         return;
       }
       const now = new Date();
@@ -3124,7 +2935,7 @@
       if (state.androidOptimized && navigator.vibrate) {
         try { navigator.vibrate(18); } catch (_) {}
       }
-      showToast(`💧 ${stock} +¥${amount.toLocaleString()} を記録しました！`);
+      showToast(`💧 ${stock} +¥${amount.toLocaleString()} を記録したよ！`);
     }
 
     let editingRecordIndex = null;
@@ -3140,6 +2951,7 @@
       }
       return getTodayInputValue();
     }
+
 
     function openHistoryModal() {
       renderAll();
@@ -3174,7 +2986,7 @@
       const amount = Number(document.getElementById('editAmountInput').value);
       const rawDate = document.getElementById('editDateInput').value;
       if (!amount || amount <= 0) {
-        showToast('⚠️ 金額を入力してください');
+        showToast('⚠️ 金額を入力してね！');
         return;
       }
       const dateStr = rawDate ? rawDate.replace(/-/g, '/') : state.records[editingRecordIndex].date;
@@ -3187,7 +2999,7 @@
       saveState();
       closeEditModal();
       renderAll();
-      showToast('✏️ 履歴を修正しました');
+      showToast('✏️ 履歴を修正したよ！');
     }
 
     function deleteRecord(index) {
@@ -3197,11 +3009,47 @@
       showToast('🗑️ 1件削除しました');
     }
 
+    async function runTwaReadinessCheck() {
+      const box = document.getElementById('twaCheckResult');
+      if (!box) return;
+      const isHttps = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      const hasSwApi = ('serviceWorker' in navigator);
+      let swActive = false;
+      if (hasSwApi) {
+        try {
+          const reg = await navigator.serviceWorker.getRegistration();
+          swActive = Boolean(reg && (reg.active || reg.installing || reg.waiting));
+        } catch (_) {}
+      }
+      let manifestOk = false;
+      try {
+        const res = await fetch('./manifest.json', { cache: 'no-store' });
+        if (res.ok) {
+          const m = await res.json();
+          manifestOk = Boolean(m && m.name && m.start_url && Array.isArray(m.icons) && m.icons.length > 0);
+        }
+      } catch (_) {}
+      let iconOk = false;
+      try {
+        const ires = await fetch('./icon.svg', { cache: 'no-store' });
+        iconOk = ires.ok;
+      } catch (_) {}
+
+      const mark = (ok) => ok ? '✅' : '⚠️';
+      box.innerHTML = [
+        `${mark(isHttps)} HTTPS / ローカル配信: ${isHttps ? 'OK' : '要HTTPS公開'}`,
+        `${mark(manifestOk)} manifest.json: ${manifestOk ? 'OK' : '要確認'}`,
+        `${mark(iconOk)} icon.svg: ${iconOk ? 'OK' : '要確認'}`,
+        `${mark(hasSwApi && swActive)} Service Worker: ${hasSwApi ? (swActive ? '登録済み' : '未登録（HTTPS配信時に有効化）') : '非対応'}`
+      ].join('<br>');
+      showToast('📦 TWAチェック完了だぜ');
+    }
+
     function setAndroidOptimized(flag) {
       state.androidOptimized = Boolean(flag);
       saveState();
       renderAll();
-      showToast(state.androidOptimized ? '🤖 Androidスマホ向けに最適化しました' : '💻 標準表示に切り替えました');
+      showToast(state.androidOptimized ? '🤖 Androidスマホ向けに最適化したぜ' : '💻 標準表示に切り替えたぜ');
     }
 
     function setGoal(val) {
@@ -3211,20 +3059,12 @@
       showToast(`🎯 目標を ¥${val.toLocaleString()} に設定しました`);
     }
 
-    function addGoal(val) {
-      const newGoal = Number(state.goal || 0) + Number(val || 0);
-      state.goal = newGoal;
-      saveState();
-      renderAll();
-      showToast(`➕ ¥${val.toLocaleString()} を加算 → 目標 ¥${newGoal.toLocaleString()}`);
-    }
-
     function applyCustomGoal() {
       const val = Number(document.getElementById('goalInput').value);
       if (val >= 1000) {
         setGoal(val);
       } else {
-        showToast('⚠️ 1,000円以上を入力してください');
+        showToast('⚠️ 1,000円以上を入力してね');
       }
     }
 
@@ -3232,7 +3072,7 @@
       state.showTopHud = Boolean(flag);
       saveState();
       renderAll();
-      showToast(state.showTopHud ? '🪟 窓を表示します' : '🫧 窓を非表示にしました');
+      showToast(state.showTopHud ? '🪟 窓を表示するよ' : '🫧 窓を隠したよ');
     }
 
     function toggleAllStageHud() {
@@ -3243,14 +3083,14 @@
       state.showConversion = Boolean(flag);
       saveState();
       renderAll();
-      showToast(state.showConversion ? '⏱️ 時給・日給・月給換算を表示します' : '🙈 時給・日給・月給換算を非表示にしました');
+      showToast(state.showConversion ? '⏱️ 時給・日給換算を表示するよ' : '🙈 時給・日給換算を隠したよ');
     }
 
     function setShowCreatures(flag) {
       state.showCreatures = Boolean(flag);
       saveState();
       renderAll();
-      showToast(state.showCreatures ? '🐾 仲間の生き物を表示します' : '🌿 仲間の生き物を非表示にしました');
+      showToast(state.showCreatures ? '🐾 仲間の生き物を表示するよ！' : '🌿 仲間の生き物を非表示にしたよ');
     }
 
     function setTimeMode(mode) {
@@ -3309,7 +3149,7 @@
     function clearColorTabTitle(hex) {
       updateColorTabTitle(hex, '');
       renderColorTitleEditor();
-      showToast('🧹 色タイトルを空欄にしました');
+      showToast('🧹 色タイトルを空欄にしたぜ（未入力色は非表示になるぞ）');
     }
 
     function renderColorTitleEditor() {
@@ -3389,8 +3229,9 @@
       state.presets[idx].color = nextColor.hex;
       saveState();
       renderAll();
-      showToast(`🎨 「${state.presets[idx].name}」を${nextColor.label}に変更しました`);
+      showToast(`🎨 「${state.presets[idx].name}」を${nextColor.label}にしたぜ`);
     }
+
 
     function openPresetManagerModal(filterHex = 'all') {
       if (filterHex) {
@@ -3419,7 +3260,7 @@
         renderAll();
         showToast(`🏷️ 「${val}」を追加しました`);
       } else {
-        showToast('⚠️ すでに同じ銘柄名があります');
+        showToast('⚠️ すでに同じ銘柄名があるぜ');
       }
       input.value = '';
     }
@@ -3427,11 +3268,11 @@
     function editPreset(idx) {
       if (idx < 0 || idx >= state.presets.length) return;
       const currentItem = state.presets[idx];
-      const nextRaw = prompt('銘柄名を修正してください（末尾に 緑 / 青 / 金 / 赤 / 紫 / 橙 をつけると色も変更できます）', currentItem.name);
+      const nextRaw = prompt('銘柄名を修正してくれや（末尾に 緑 / 青 / 金 / 赤 / 紫 / 橙 をつけると色も変えられるぞ）', currentItem.name);
       if (nextRaw === null) return;
       let trimmed = nextRaw.trim();
       if (!trimmed) {
-        showToast('⚠️ 空の名前にはできません');
+        showToast('⚠️ 空っぽの名前にはできねえぞ');
         return;
       }
       let nextColor = currentItem.color || '#38bdf8';
@@ -3453,18 +3294,18 @@
         }
       }
       if (!trimmed) {
-        showToast('⚠️ 空の名前にはできません');
+        showToast('⚠️ 空っぽの名前にはできねえぞ');
         return;
       }
       const duplicate = state.presets.some((item, i) => i !== idx && item.name === trimmed);
       if (duplicate) {
-        showToast('⚠️ すでに同じ銘柄名があります');
+        showToast('⚠️ すでに同じ銘柄名があるぜ');
         return;
       }
       state.presets[idx] = { name: trimmed, color: nextColor };
       saveState();
       renderAll();
-      showToast(`✏️ 「${trimmed}」に修正しました`);
+      showToast(`✏️ 「${trimmed}」に修正したよ！`);
     }
 
     let presetDragCleanup = null;
@@ -3533,7 +3374,7 @@
           state.presets.splice(toIdx, 0, moved);
           saveState();
           renderAll();
-          showToast(`↕️ 「${moved.name}」を${toIdx + 1}番目に移動しました`);
+          showToast(`↕️ 「${moved.name}」を${toIdx + 1}番目に移動したぜ`);
         }
       };
 
@@ -3551,7 +3392,7 @@
           if (navigator.vibrate) {
             try { navigator.vibrate(20); } catch (_) {}
           }
-          showToast('↕️ 上下に動かして青い線の位置で離してください');
+          showToast('↕️ 上下に動かして青い線の位置で離すんだぜ');
         }, 220);
       };
 
@@ -3740,6 +3581,18 @@
       event.target.value = '';
     }
 
+    function downloadSelfHtml() {
+      const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('📲 index.html を保存しました');
+    }
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch((err) => {
@@ -3750,10 +3603,13 @@
 
     loadState();
     const now = new Date();
-    document.getElementById('todayDateLabel').textContent = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')}`;
-    const dateInputInit = document.getElementById('dateInput');
-    if (dateInputInit) dateInputInit.value = getTodayInputValue();
+    document.getElementById('todayDateLabel').textContent = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日`;
+    const dateInputEl = document.getElementById('dateInput');
+    if (dateInputEl && !dateInputEl.value) {
+      dateInputEl.value = getTodayInputValue();
+    }
     renderAll();
+    setInterval(renderScene, 60000);
   </script>
 </body>
 </html>
