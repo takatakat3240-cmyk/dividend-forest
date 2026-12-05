@@ -672,16 +672,6 @@
     .dex-item.unlocked {
       border-color: rgba(251, 191, 36, 0.4);
       background: rgba(251, 191, 36, 0.07);
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-    .dex-item.unlocked:active {
-      transform: scale(0.985);
-    }
-    .dex-item.previewing {
-      border-color: #38bdf8;
-      background: rgba(56, 189, 248, 0.16);
-      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
     }
     .dex-item.locked {
       opacity: 0.55;
@@ -1374,8 +1364,7 @@
           </g>
           <g id="celestial-moon">
             <circle cx="305" cy="65" r="48" fill="url(#moonGlow)" />
-            <circle cx="305" cy="65" r="17" fill="#fef08a" opacity="0.14" />
-            <path id="moon-phase-path" d="M 305 48 A 17 17 0 1 0 320 73 A 14 14 0 1 1 305 48 Z" fill="#fef08a" />
+            <path d="M 305 46 A 18 18 0 1 0 321 74 A 15 15 0 1 1 305 46 Z" fill="#fef08a" />
           </g>
 
           <!-- 雲（夏は入道雲がモクモク） -->
@@ -1428,35 +1417,35 @@
           <!-- 【Lv.6限定】伝説の黄金樹の祝福オーラ -->
           <circle id="legend-aura-circle" cx="200" cy="140" r="105" fill="url(#legendTreeAura)" class="hidden legend-aura" />
 
-          <!-- 育つ樹のグループ（7段階の樹形＋Lv.1種） -->
+          <!-- 育つ樹のグループ（6段階レベル） -->
           <g id="tree-group" class="tree-sway">
-            <!-- Lv.1: めばえの種 -->
+            <!-- Lv.1 (0%〜9%): めばえの種 -->
             <g id="tree-stage-1">
               <ellipse cx="200" cy="234" rx="9" ry="4.5" fill="#785338" />
               <path d="M 200 233 Q 200 226 202 223" stroke="#84cc16" stroke-width="2.6" stroke-linecap="round" fill="none" />
               <path d="M 201 225 Q 209 220 210 226 Q 205 229 201 226 Z" fill="#a3e635" />
             </g>
 
-            <!-- Lv.2: ふたばの苗木（ほっそり双葉・小さな苗木） -->
+            <!-- Lv.2 (10%〜24%): ふたばの苗木 -->
             <g id="tree-stage-2" class="hidden">
-              <path d="M 198.5 235 L 199.5 205 L 200.5 205 L 201.5 235 Z" fill="#7c5338" />
-              <path d="M 200 214 Q 183 203 181 212 Q 190 218 200 215 Z" fill="#84cc16" />
-              <path d="M 200 214 Q 217 203 219 212 Q 210 218 200 215 Z" fill="#a3e635" />
-              <circle cx="200" cy="202" r="7.5" fill="url(#leafGradLight)" />
+              <path d="M 198 235 L 199 206 L 201 206 L 202 235 Z" fill="#7c5338" />
+              <path d="M 200 212 Q 184 202 182 212 Q 190 218 200 214 Z" fill="#84cc16" />
+              <path d="M 200 212 Q 216 202 218 212 Q 210 218 200 214 Z" fill="#a3e635" />
+              <circle cx="200" cy="202" r="10" fill="url(#leafGradLight)" />
             </g>
 
-            <!-- Lv.3: わかばの小さな木（今のLv.4より一回り小さいコンパクトな若木） -->
+            <!-- Lv.3 (25%〜49%): わかばの若木 -->
             <g id="tree-stage-3" class="hidden">
-              <path d="M 196.5 235 L 198 188 L 202 188 L 203.5 235 Z" fill="#7c5338" />
-              <path d="M 199 206 L 185 195" stroke="#7c5338" stroke-width="3" stroke-linecap="round" />
-              <path d="M 201 202 L 215 192" stroke="#7c5338" stroke-width="3" stroke-linecap="round" />
-              <circle cx="200" cy="180" r="16" fill="url(#leafGradMain)" />
-              <circle cx="186" cy="188" r="11" fill="url(#leafGradLight)" />
-              <circle cx="214" cy="187" r="11" fill="url(#leafGradLight)" />
-              <path class="winter-tree-snow hidden" d="M 186 171 Q 200 162 214 171 Q 200 169 186 171 Z" fill="#f8fafc" />
+              <path d="M 196 235 L 198 186 L 202 186 L 204 235 Z" fill="#7c5338" />
+              <path d="M 200 205 L 184 192" stroke="#7c5338" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M 200 200 L 215 188" stroke="#7c5338" stroke-width="3.2" stroke-linecap="round" />
+              <circle cx="200" cy="176" r="24" fill="url(#leafGradMain)" />
+              <circle cx="182" cy="187" r="16" fill="url(#leafGradLight)" />
+              <circle cx="218" cy="185" r="16" fill="url(#leafGradLight)" />
+              <path class="winter-tree-snow hidden" d="M 181 163 Q 200 150 219 163 Q 200 160 181 163 Z" fill="#f8fafc" />
             </g>
 
-            <!-- Lv.4〜5: もりもり中木 -->
+            <!-- Lv.4 (50%〜74%): もりもり中木 -->
             <g id="tree-stage-4" class="hidden">
               <path d="M 192 236 Q 195 205 196 164 L 204 164 Q 205 205 208 236 Z" fill="#6d4730" />
               <path d="M 198 195 L 170 174" stroke="#6d4730" stroke-width="5" stroke-linecap="round" />
@@ -1473,25 +1462,8 @@
               </g>
             </g>
 
-            <!-- Lv.6〜7: 木陰のしっかりした木 -->
+            <!-- Lv.5 (75%〜99%): 堂々たる大木 -->
             <g id="tree-stage-5" class="hidden">
-              <path d="M 190 236 Q 194.5 202 195 154 L 205 154 Q 205.5 202 210 236 Z" fill="#633f28" />
-              <path d="M 197 190 L 164 166" stroke="#633f28" stroke-width="5.8" stroke-linecap="round" />
-              <path d="M 203 185 L 236 163" stroke="#633f28" stroke-width="5.8" stroke-linecap="round" />
-              <circle cx="200" cy="139" r="43" fill="url(#leafGradMain)" />
-              <circle cx="162" cy="158" r="31" fill="url(#leafGradLight)" />
-              <circle cx="238" cy="156" r="31" fill="url(#leafGradLight)" />
-              <circle cx="180" cy="126" r="28" fill="url(#leafGradLight)" />
-              <circle cx="220" cy="128" r="28" fill="url(#leafGradMain)" />
-              <g class="winter-tree-snow hidden" fill="#f8fafc">
-                <path d="M 166 112 Q 200 95 234 112 Q 200 107 166 112 Z" />
-                <path d="M 138 145 Q 162 132 185 145 Q 162 141 138 145 Z" />
-                <path d="M 215 143 Q 238 130 262 143 Q 238 139 215 143 Z" />
-              </g>
-            </g>
-
-            <!-- Lv.8〜9: 堂々たる大木 -->
-            <g id="tree-stage-6" class="hidden">
               <path d="M 188 237 Q 194 200 194 144 L 206 144 Q 206 200 212 237 Z" fill="#5c3a24" />
               <path d="M 196 185 L 158 157" stroke="#5c3a24" stroke-width="6.5" stroke-linecap="round" />
               <path d="M 204 180 L 242 154" stroke="#5c3a24" stroke-width="6.5" stroke-linecap="round" />
@@ -1514,8 +1486,8 @@
               </g>
             </g>
 
-            <!-- Lv.10: 伝説の黄金樹 -->
-            <g id="tree-stage-7" class="hidden">
+            <!-- Lv.6 (100%以上): 伝説の黄金樹 -->
+            <g id="tree-stage-6" class="hidden">
               <path d="M 182 238 Q 192 195 192 128 L 208 128 Q 208 195 218 238 Z" fill="#4e301d" />
               <path d="M 194 175 L 144 140" stroke="#4e301d" stroke-width="8.5" stroke-linecap="round" />
               <path d="M 206 170 L 256 138" stroke="#4e301d" stroke-width="8.5" stroke-linecap="round" />
@@ -1902,16 +1874,16 @@
     const STORAGE_KEY = 'dividend_forest_v2_data';
 
     const STAGES = [
-      { level: 1,  ratio: 0.00, name: 'めばえの種',     icon: '🌱', elementId: 'tree-stage-1', visualScale: 0.92, creature: 'なし（静かな島）' },
-      { level: 2,  ratio: 0.10, name: 'ふたばの苗木',   icon: '🌿', elementId: 'tree-stage-2', visualScale: 0.90, creature: 'ふたばの苗木（まだ仲間なし）' },
-      { level: 3,  ratio: 0.20, name: 'わかばの小さな木', icon: '🪴', elementId: 'tree-stage-3', visualScale: 0.86, creature: 'わかばの小さな木（まだ仲間なし）' },
-      { level: 4,  ratio: 0.30, name: '枝葉の中木',     icon: '🕊️', elementId: 'tree-stage-4', visualScale: 0.96, creature: '🕊️ 海鳥たち（昼間）' },
-      { level: 5,  ratio: 0.40, name: '青葉の中木',     icon: '🌸', elementId: 'tree-stage-4', visualScale: 1.04, creature: '🕊️ 海鳥たち ＋ 島の草花' },
-      { level: 6,  ratio: 0.50, name: '育ち盛りの木',   icon: '🐿️', elementId: 'tree-stage-5', visualScale: 0.98, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス' },
-      { level: 7,  ratio: 0.60, name: '木陰のしっかり木', icon: '🌳', elementId: 'tree-stage-5', visualScale: 1.06, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス' },
-      { level: 8,  ratio: 0.70, name: '堂々たる大木',   icon: '🦉', elementId: 'tree-stage-6', visualScale: 1.00, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 白フクロウ' },
-      { level: 9,  ratio: 0.80, name: '実りの大木',     icon: '✨', elementId: 'tree-stage-6', visualScale: 1.08, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 白フクロウ' },
-      { level: 10, ratio: 0.90, name: '伝説の黄金樹',   icon: '🐢', elementId: 'tree-stage-7', visualScale: 1.12, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 白フクロウ ＋ 🐢 黄金カメ' }
+      { level: 1,  ratio: 0.00, name: 'めばえの種',     icon: '🌱', elementId: 'tree-stage-1', visualScale: 0.90, creature: 'なし（静かな島）' },
+      { level: 2,  ratio: 0.10, name: 'ふたばの芽',     icon: '🌿', elementId: 'tree-stage-2', visualScale: 0.94, creature: 'ふたばの芽（まだ仲間なし）' },
+      { level: 3,  ratio: 0.20, name: '若い苗木',       icon: '🪴', elementId: 'tree-stage-2', visualScale: 1.00, creature: '若い苗木（まだ仲間なし）' },
+      { level: 4,  ratio: 0.30, name: '枝葉の若木',     icon: '🕊️', elementId: 'tree-stage-3', visualScale: 0.96, creature: '🕊️ 海鳥たち（昼間）' },
+      { level: 5,  ratio: 0.40, name: '青葉の若木',     icon: '🌸', elementId: 'tree-stage-3', visualScale: 1.04, creature: '🕊️ 海鳥たち ＋ 島の草花' },
+      { level: 6,  ratio: 0.50, name: '育ち盛りの中木', icon: '🐿️', elementId: 'tree-stage-4', visualScale: 0.98, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス' },
+      { level: 7,  ratio: 0.60, name: '木陰の中木',     icon: '🌳', elementId: 'tree-stage-4', visualScale: 1.08, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス' },
+      { level: 8,  ratio: 0.70, name: '堂々たる大木',   icon: '🦉', elementId: 'tree-stage-5', visualScale: 1.00, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 白フクロウ' },
+      { level: 9,  ratio: 0.80, name: '実りの大木',     icon: '✨', elementId: 'tree-stage-5', visualScale: 1.10, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 白フクロウ' },
+      { level: 10, ratio: 0.90, name: '伝説の黄金樹',   icon: '🐢', elementId: 'tree-stage-6', visualScale: 1.12, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 白フクロウ ＋ 🐢 黄金カメ' }
     ];
 
     const SEASON_THEMES = {
@@ -2123,63 +2095,6 @@
       return { time, season };
     }
 
-    function getMoonAgeInfo(dateObj = new Date()) {
-      const synodicMonth = 29.53058867;
-      // 基準新月: 2000-01-06 18:14 UTC
-      const refNewMoonUtcMs = Date.UTC(2000, 0, 6, 18, 14, 0);
-      const diffDays = (dateObj.getTime() - refNewMoonUtcMs) / 86400000;
-      let age = diffDays % synodicMonth;
-      if (age < 0) age += synodicMonth;
-      const phase = age / synodicMonth; // 0..1
-      return { age, phase };
-    }
-
-    function buildMoonPhasePath(phase, cx = 305, cy = 65, r = 17) {
-      // phase: 0 = 新月, 0.25 = 上弦(右が光る), 0.5 = 満月, 0.75 = 下弦(左が光る)
-      const illum = 0.5 * (1 - Math.cos(2 * Math.PI * phase));
-      if (illum < 0.02) {
-        return '';
-      }
-      if (illum > 0.98) {
-        return `M ${cx} ${cy - r} A ${r} ${r} 0 1 0 ${cx} ${cy + r} A ${r} ${r} 0 1 0 ${cx} ${cy - r} Z`;
-      }
-      const isWaxing = phase < 0.5;
-      // 光る側の端: 上弦前は右側(x = cx + r)、下弦後は左側(x = cx - r)
-      const sweepOuter = isWaxing ? 1 : 0;
-      // 終端円のx半径: 新月/満月で0、半月付近でr
-      const rxInner = Math.max(0.5, Math.abs(Math.cos(2 * Math.PI * phase)) * r);
-      const isGibbus = illum > 0.5;
-      const sweepInner = isWaxing ? (isGibbus ? 1 : 0) : (isGibbus ? 0 : 1);
-
-      const topY = cy - r;
-      const botY = cy + r;
-      return [
-        `M ${cx} ${topY}`,
-        `A ${r} ${r} 0 0 ${sweepOuter} ${cx} ${botY}`,
-        `A ${rxInner} ${r} 0 0 ${sweepInner} ${cx} ${topY}`,
-        'Z'
-      ].join(' ');
-    }
-
-    function renderMoonPhase(now = new Date()) {
-      const moonPathEl = document.getElementById('moon-phase-path');
-      const moonGroupEl = document.getElementById('celestial-moon');
-      const { age, phase } = getMoonAgeInfo(now);
-      if (moonPathEl) {
-        const d = buildMoonPhasePath(phase, 305, 65, 17);
-        moonPathEl.setAttribute('d', d);
-        moonPathEl.style.display = d ? '' : 'none';
-      }
-      if (moonGroupEl) {
-        const glowEl = moonGroupEl.querySelector('circle');
-        if (glowEl) {
-          const illum = 0.5 * (1 - Math.cos(2 * Math.PI * phase));
-          glowEl.setAttribute('opacity', String(0.25 + illum * 0.75));
-        }
-      }
-      return age;
-    }
-
     function renderScene() {
       const { time, season } = getActiveTimeAndSeason();
       const wrapper = document.getElementById('stageWrapper');
@@ -2187,11 +2102,8 @@
 
       const timeLabels = { morning: '朝', day: '昼', evening: '夕暮れ', night: '夜' };
       const seasonLabels = { spring: '春', summer: '夏', autumn: '秋', winter: '冬' };
-      const nowObj = new Date();
-      const moonAge = renderMoonPhase(nowObj);
       const autoTag = (state.timeMode === 'auto' && state.seasonMode === 'auto') ? '🕒 自動・' : '🎨 ';
-      const moonText = time === 'night' ? `・月齢${moonAge.toFixed(1)}` : '';
-      document.getElementById('sceneBadge').textContent = `${autoTag}${seasonLabels[season]} / ${timeLabels[time]}${moonText}`;
+      document.getElementById('sceneBadge').textContent = `${autoTag}${seasonLabels[season]} / ${timeLabels[time]}`;
 
       const sInfo = SEASON_THEMES[season] || SEASON_THEMES.winter;
       if (document.getElementById('leaf-main-1')) {
@@ -2389,7 +2301,7 @@
       const lv = stageDef.level;
       renderParticles(time, season, lv);
 
-      ['tree-stage-1', 'tree-stage-2', 'tree-stage-3', 'tree-stage-4', 'tree-stage-5', 'tree-stage-6', 'tree-stage-7'].forEach((id) => {
+      ['tree-stage-1', 'tree-stage-2', 'tree-stage-3', 'tree-stage-4', 'tree-stage-5', 'tree-stage-6'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) {
           el.classList.toggle('hidden', id !== stageDef.elementId);
@@ -2534,28 +2446,6 @@
       }
     }
 
-    let previewStageLevel = null;
-
-    function selectDexPreviewStage(lv) {
-      const total = state.records.reduce((acc, r) => acc + Number(r.amount || 0), 0);
-      const { current, levels } = getCurrentLevelInfo(total);
-      const target = levels.find(l => l.lv === lv);
-      if (!target || total < target.minAmount) return;
-
-      if (previewStageLevel === lv || lv === current.lv) {
-        previewStageLevel = null;
-        renderAll();
-        playWaterAnimation();
-        showToast(`🌳 現在のレベル（Lv.${current.lv} ${current.name}）に戻したぜ`);
-        return;
-      }
-
-      previewStageLevel = lv;
-      renderAll();
-      playWaterAnimation();
-      showToast(`🌲 Lv.${target.lv}「${target.name}」の姿に切り替えたぜ！`);
-    }
-
     function renderAll() {
       const total = state.records.reduce((acc, r) => acc + Number(r.amount || 0), 0);
       const { current, next, levels } = getCurrentLevelInfo(total);
@@ -2578,23 +2468,10 @@
       prevGoalReached = goalReached;
       initializedLevelTracking = true;
 
-      let displayStage = current;
-      if (previewStageLevel !== null) {
-        const foundPreview = levels.find(l => l.lv === previewStageLevel && total >= l.minAmount);
-        if (foundPreview) {
-          displayStage = foundPreview;
-        } else {
-          previewStageLevel = null;
-        }
-      }
-
       renderScene();
-      renderTreeAndCreatures(displayStage);
+      renderTreeAndCreatures(current);
 
-      const isPreviewing = displayStage.lv !== current.lv;
-      document.getElementById('levelTitle').textContent = isPreviewing
-        ? `👁️ Lv.${displayStage.lv} ${displayStage.name}（表示中 / 現在Lv.${current.lv}）`
-        : `Lv.${current.lv} ${current.name}`;
+      document.getElementById('levelTitle').textContent = `Lv.${current.lv} ${current.name}`;
       document.getElementById('totalAmount').textContent = `¥${total.toLocaleString()}`;
 
       if (next) {
@@ -2697,21 +2574,12 @@
       document.getElementById('dexGoalCaption').textContent = `目標: ¥${state.goal.toLocaleString()}`;
       document.getElementById('dexList').innerHTML = levels.map(l => {
         const unlocked = total >= l.minAmount;
-        const isShownNow = unlocked && displayStage.lv === l.lv;
         const creatureText = state.showCreatures ? l.creature : `${l.creature}（現在：設定で非表示中）`;
-        const statusTag = !unlocked
-          ? ''
-          : (isShownNow
-              ? `<span class="badge-pill" style="opacity:1; background:rgba(56,189,248,0.22); border-color:#38bdf8; color:#e0f2fe;">表示中</span>`
-              : `<span class="badge-pill" style="opacity:0.95; background:rgba(251,191,36,0.16); border-color:rgba(251,191,36,0.45); color:#fde047;">タップで表示</span>`);
         return `
-          <div class="dex-item ${unlocked ? 'unlocked' : 'locked'} ${isShownNow ? 'previewing' : ''}" ${unlocked ? `onclick="selectDexPreviewStage(${l.lv})" role="button" tabindex="0"` : ''}>
+          <div class="dex-item ${unlocked ? 'unlocked' : 'locked'}">
             <div class="dex-icon">${unlocked ? l.icon : '🔒'}</div>
-            <div style="flex:1; min-width:0;">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                <span style="font-size:13px; font-weight:700; color:#f8fafc;">Lv.${l.lv} ${l.name}</span>
-                ${statusTag}
-              </div>
+            <div style="flex:1;">
+              <div style="font-size:13px; font-weight:700; color:#f8fafc;">Lv.${l.lv} ${l.name}</div>
               <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">解放条件: ¥${l.minAmount.toLocaleString()}〜</div>
               <div style="font-size:11px; color:#fbbf24; margin-top:2px;">仲間: ${creatureText}</div>
             </div>
