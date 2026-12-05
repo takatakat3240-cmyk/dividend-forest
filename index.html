@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="配当の樹" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>配当の樹 - Dividend Forest</title>
+  <style>
+    :root {
+      --bg-card: rgba(15, 23, 42, 0.78);
+      --bg-card-solid: #0f172a;
+      --border-subtle: rgba(255, 255, 255, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-gold: #fbbf24;
+      --accent-green: #34d399;
+      --danger: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      background: #020617;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #090d16;
+      position: relative;
+      padding-bottom: 76px;
+      box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    }
+
+    /* Scenic Stage */
+    .stage-wrapper {
+      position: relative;
+      width: 100%;
+      height: 350px;
+      overflow: hidden;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      transition: background 1.2s ease;
+    }
+
+    /* 16 Sky Gradients (Time x Season) */
+    .sky-morning-spring { background: linear-gradient(180deg, #60a5fa 0%, #fbcfe8 55%, #fed7aa 100%); }
+    .sky-morning-summer { background: linear-gradient(180deg, #0284c7 0%, #7dd3fc 60%, #fef08a 100%); }
+    .sky-morning-autumn { background: linear-gradient(180deg, #3b82f6 0%, #fdba74 60%, #fecaca 100%); }
+    .sky-morning-winter { background: linear-gradient(180deg, #1e3a8a 0%, #93c5fd 60%, #e0f2fe 100%); }
+
+    .sky-day-spring { background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 65%, #fce7f3 100%); }
+    .sky-day-summer { background: linear-gradient(180deg, #0369a1 0%, #38bdf8 60%, #bae6fd 100%); }
+    .sky-day-autumn { background: linear-gradient(180deg, #2563eb 0%, #93c5fd 60%, #fed7aa 100%); }
+    .sky-day-winter { background: linear-gradient(180deg, #475569 0%, #94a3b8 60%, #e2e8f0 100%); }
+
+    .sky-evening-spring { background: linear-gradient(180deg, #4f6d9a 0%, #9db4d6 45%, #f4b6c2 78%, #fde2b8 100%); }
+    .sky-evening-summer { background: linear-gradient(180deg, #3d5a80 0%, #82a3c7 45%, #f6bd8e 78%, #fef0b5 100%); }
+    .sky-evening-autumn { background: linear-gradient(180deg, #4a5578 0%, #9584a8 45%, #e8a384 78%, #fbd69c 100%); }
+    .sky-evening-winter { background: linear-gradient(180deg, #3b4d70 0%, #7d96bd 48%, #e2afc4 80%, #fde4cf 100%); }
+
+    .sky-night-spring { background: linear-gradient(180deg, #090d16 0%, #1e1b4b 60%, #3b0764 100%); }
+    .sky-night-summer { background: linear-gradient(180deg, #020617 0%, #0f172a 55%, #1e3a8a 100%); }
+    .sky-night-autumn { background: linear-gradient(180deg, #090d16 0%, #172554 60%, #31102f 100%); }
+    .sky-night-winter { background: linear-gradient(180deg, #020617 0%, #0f172a 60%, #1e293b 100%); }
+
+    /* HUD Overlays on Stage */
+    .stage-hud-top {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .badge-pill {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stage-hud-bottom {
+      position: absolute;
+      bottom: 8px;
+      left: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.28);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 6px 10px;
+      z-index: 10;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+    }
+
+    .level-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3px;
+    }
+
+    .level-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fef08a;
+    }
+
+    .total-amount {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #34d399, #fbbf24);
+      border-radius: 999px;
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-caption {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #f1f5f9;
+      margin-top: 2px;
+    }
+
+    /* Animations */
+    @keyframes sway {
+      0%, 100% { transform: rotate(-1.2deg); }
+      50% { transform: rotate(1.2deg); }
+    }
+    .tree-sway {
+      transform-origin: 200px 235px;
+      animation: sway 5.5s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    @keyframes waterPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .tree-bounce {
+      transform-origin: 200px 235px;
+      animation: waterPop 0.55s ease;
+    }
+
+    /* Particles */
+    .particle-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .particle {
+      position: absolute;
+      top: -15px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) translateX(0px) rotate(0deg); opacity: 0.9; }
+      100% { transform: translateY(360px) translateX(35px) rotate(360deg); opacity: 0.15; }
+    }
+
+    @keyframes firefly {
+      0%, 100% { opacity: 0.15; transform: translate(0, 0) scale(0.8); }
+      50% { opacity: 1; transform: translate(12px, -16px) scale(1.3); }
+    }
+
+    .shooting-star {
+      position: absolute;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(254,249,195,0.75) 55%, rgba(255,255,255,1) 100%);
+      border-radius: 999px;
+      filter: drop-shadow(0 0 5px rgba(254, 240, 138, 0.9));
+      opacity: 0;
+      pointer-events: none;
+      animation: shootingStarAnim var(--dur, 5.5s) ease-in infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes shootingStarAnim {
+      0%, 84% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(var(--angle, 32deg)) scaleX(0.3);
+      }
+      88% {
+        opacity: 1;
+        transform: translate(calc(var(--dx, 95px) * 0.18), calc(var(--dy, 58px) * 0.18)) rotate(var(--angle, 32deg)) scaleX(1);
+      }
+      96% {
+        opacity: 0;
+        transform: translate(var(--dx, 95px), var(--dy, 58px)) rotate(var(--angle, 32deg)) scaleX(0.75);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx, 95px), var(--dy, 58px)) rotate(var(--angle, 32deg)) scaleX(0.3);
+      }
+    }
+
+    /* Main Content Container */
+    .content-area {
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 15px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #f1f5f9;
+    }
+
+    /* Form Controls */
+    .preset-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip-btn.active {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: #38bdf8;
+      color: #fff;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .field {
+      width: 100%;
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 11px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field:focus {
+      border-color: #38bdf8;
+    }
+
+    .quick-amounts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .quick-btn {
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: #6ee7b7;
+      padding: 6px 0;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border: none;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+      transition: transform 0.1s;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+    }
+
+    .secondary-btn {
+      width: 100%;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+
+    .danger-btn {
+      width: 100%;
+      background: rgba(248, 113, 113, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fca5a5;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+
+    /* Contribution Bar */
+    .contrib-item {
+      margin-bottom: 9px;
+    }
+    .contrib-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 3px;
+      color: #e2e8f0;
+    }
+    .contrib-bar-bg {
+      height: 6px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .contrib-bar-fill {
+      height: 100%;
+      background: #38bdf8;
+      border-radius: 999px;
+    }
+
+    /* History List */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 9px 11px;
+      border-radius: 11px;
+    }
+
+    .history-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .history-stock {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .history-date {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .history-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .history-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: #34d399;
+    }
+
+    .edit-btn {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #7dd3fc;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .del-btn {
+      background: rgba(248, 113, 113, 0.16);
+      border: none;
+      color: #fca5a5;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* Encyclopedia Grid */
+    .dex-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 8px;
+    }
+    .dex-item.unlocked {
+      border-color: rgba(251, 191, 36, 0.4);
+      background: rgba(251, 191, 36, 0.07);
+    }
+    .dex-item.locked {
+      opacity: 0.55;
+    }
+    .dex-icon {
+      font-size: 26px;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: 12px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 520px;
+      height: 66px;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 50;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: #38bdf8;
+    }
+
+    .nav-icon {
+      font-size: 20px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: #0f172a;
+      border: 1px solid #34d399;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      z-index: 100;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+    .helper-text {
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.5;
+      margin: 6px 0 10px 0;
+    }
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="toast" class="toast">通知</div>
+
+    <!-- Scenic Canvas Area -->
+    <div id="stageWrapper" class="stage-wrapper sky-evening-winter">
+      <div class="stage-hud-top">
+        <span id="sceneBadge" class="badge-pill">🕒 自動・冬 / 夜</span>
+        <span id="creatureBadge" class="badge-pill">🌱 生き物: 0種</span>
+      </div>
+
+      <div id="particleLayer" class="particle-layer"></div>
+
+      <!-- SVG Illustration -->
+      <svg id="forestSvg" viewBox="0 0 400 350" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95" />
+            <stop offset="55%" stop-color="#fde047" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="auroraGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#a855f7" stop-opacity="0.45" />
+            <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.25" />
+            <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop id="oceanStop1" offset="0%" stop-color="#1e3a8a" />
+            <stop id="oceanStop2" offset="100%" stop-color="#090d16" />
+          </linearGradient>
+        </defs>
+
+        <!-- Stars (Night) -->
+        <g id="starsGroup" opacity="0">
+          <circle cx="45" cy="40" r="1.4" fill="#fff" />
+          <circle cx="95" cy="25" r="1.8" fill="#fef08a" />
+          <circle cx="150" cy="52" r="1.2" fill="#fff" />
+          <circle cx="240" cy="30" r="1.7" fill="#fff" />
+          <circle cx="310" cy="45" r="1.3" fill="#bae6fd" />
+          <circle cx="355" cy="28" r="1.9" fill="#fff" />
+          <circle cx="70" cy="80" r="1.1" fill="#fff" />
+          <circle cx="330" cy="85" r="1.4" fill="#fef08a" />
+        </g>
+
+        <!-- Celestial Body (Sun / Moon) -->
+        <g id="celestialGroup">
+          <circle id="celestialHalo" cx="315" cy="70" r="38" fill="url(#sunGlow)" />
+          <circle id="celestialDisc" cx="315" cy="70" r="16" fill="#fef08a" />
+        </g>
+
+        <!-- Lv.10 World Tree Aura -->
+        <ellipse id="worldAura" cx="200" cy="165" rx="145" ry="95" fill="url(#auroraGlow)" opacity="0" />
+
+        <!-- Ocean -->
+        <g id="oceanGroup">
+          <rect x="0" y="218" width="400" height="132" fill="url(#oceanGrad)" />
+          <!-- Horizon shimmer -->
+          <line id="horizonGlow" x1="0" y1="219" x2="400" y2="219" stroke="rgba(255,255,255,0.32)" stroke-width="1.5" />
+          <!-- Soft sun/moon reflection path on water -->
+          <ellipse id="waterReflection" cx="315" cy="246" rx="22" ry="4.5" fill="rgba(254,240,138,0.20)" />
+          <ellipse cx="315" cy="264" rx="34" ry="5" fill="rgba(254,240,138,0.12)" />
+          <ellipse cx="315" cy="286" rx="46" ry="6" fill="rgba(254,240,138,0.07)" />
+
+          <!-- Choppy / Lively Wave Crests & Whitecaps -->
+          <path d="M 8 231 Q 22 225, 36 231 T 64 231 T 92 231 T 120 231 T 148 231" stroke="rgba(255,255,255,0.34)" stroke-width="1.6" stroke-linecap="round" fill="none" />
+          <path d="M 248 233 Q 264 227, 280 233 T 312 233 T 344 233 T 376 233 T 394 233" stroke="rgba(255,255,255,0.28)" stroke-width="1.6" stroke-linecap="round" fill="none" />
+
+          <path d="M 16 254 Q 36 246, 56 254 T 96 254 T 136 254 T 172 254" stroke="rgba(255,255,255,0.30)" stroke-width="1.8" stroke-linecap="round" fill="none" />
+          <path d="M 226 258 Q 248 250, 270 258 T 314 258 T 356 258 T 386 258" stroke="rgba(255,255,255,0.26)" stroke-width="1.8" stroke-linecap="round" fill="none" />
+
+          <path d="M 10 282 Q 34 273, 58 282 T 106 282 T 154 282 T 196 282" stroke="rgba(255,255,255,0.24)" stroke-width="2.0" stroke-linecap="round" fill="none" />
+          <path d="M 212 288 Q 238 279, 264 288 T 316 288 T 364 288 T 392 288" stroke="rgba(255,255,255,0.22)" stroke-width="2.0" stroke-linecap="round" fill="none" />
+
+          <path d="M 38 312 Q 70 302, 102 312 T 166 312 T 230 312 T 294 312 T 354 312" stroke="rgba(255,255,255,0.18)" stroke-width="2.1" stroke-linecap="round" fill="none" />
+
+          <!-- Subtle sea foam / splash dots -->
+          <circle cx="48" cy="228" r="1.4" fill="rgba(255,255,255,0.45)" />
+          <circle cx="112" cy="228" r="1.6" fill="rgba(255,255,255,0.40)" />
+          <circle cx="292" cy="230" r="1.5" fill="rgba(255,255,255,0.42)" />
+          <circle cx="76" cy="250" r="1.7" fill="rgba(255,255,255,0.38)" />
+          <circle cx="334" cy="254" r="1.6" fill="rgba(255,255,255,0.35)" />
+        </g>
+
+        <!-- Natural Island (Sandbank + Grassy Mound) -->
+        <g id="islandGroup">
+          <!-- Water contact / subtle foam shadow -->
+          <ellipse cx="200" cy="247" rx="124" ry="15" fill="rgba(255,255,255,0.14)" />
+          <!-- Sandy beach base with organic taper -->
+          <path id="islandSand" d="M 80 238 C 86 254, 142 263, 200 263 C 258 263, 314 254, 320 238 C 314 229, 260 225, 200 225 C 140 225, 86 229, 80 238 Z" fill="#dec08a" />
+          <!-- Warm sand lower shading -->
+          <path id="islandSandShade" d="M 85 241 C 102 256, 150 263, 200 263 C 250 263, 298 256, 315 241 C 285 249, 240 252, 200 252 C 160 252, 115 249, 85 241 Z" fill="#c49d62" opacity="0.72" />
+          <!-- Curved grassy hillock rising naturally above the beach -->
+          <path id="islandTurf" d="M 94 237 C 108 223, 152 217, 200 217 C 248 217, 292 223, 306 237 C 282 245, 240 247, 200 247 C 160 247, 118 245, 94 237 Z" fill="#16a34a" />
+          <!-- Subtle grass highlight ridge -->
+          <path id="islandTurfLight" d="M 118 232 C 142 222, 174 219, 204 219 C 234 219, 262 222, 282 230 C 252 225, 224 224, 198 224 C 168 224, 140 227, 118 232 Z" fill="#4ade80" opacity="0.38" />
+          <!-- Snow Cap on Island (Winter) -->
+          <path id="islandSnow" d="M 96 236 C 112 223, 154 218, 200 218 C 246 218, 288 223, 304 236 C 278 242, 238 244, 200 244 C 162 244, 122 242, 96 236 Z" fill="#f8fafc" opacity="0" />
+        </g>
+
+        <!-- Dynamic Tree Layer -->
+        <g id="treeLayer" class="tree-sway"></g>
+
+        <!-- Dynamic Creatures Layer -->
+        <g id="creaturesLayer"></g>
+      </svg>
+
+      <!-- Bottom HUD -->
+      <div class="stage-hud-bottom">
+        <div class="level-row">
+          <span id="levelTitle" class="level-title">Lv.1 めばえの種</span>
+          <span id="totalAmount" class="total-amount">¥0</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="progress-caption">
+          <span id="nextLevelLabel">次の成長まで: ¥1,000</span>
+          <span id="goalPercentLabel">目標達成率: 0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 1: FOREST RECORD -->
+    <div id="tab-record" class="content-area">
+      <div class="card">
+        <h3 class="card-title">
+          <span>💧 配当金で水やりする</span>
+          <span id="todayDateLabel" style="font-size:11px; color:#94a3b8; font-weight:500;"></span>
+        </h3>
+
+        <div id="presetChips" class="preset-grid"></div>
+
+        <div class="input-row">
+          <input id="stockInput" type="text" class="field" placeholder="銘柄名 (例: NTT)" />
+          <input id="amountInput" type="number" inputmode="numeric" class="field" placeholder="金額 (円)" />
+        </div>
+        <div class="input-row" style="grid-template-columns: 1fr;">
+          <input id="dateInput" type="date" class="field" aria-label="もらった日付" />
+        </div>
+
+        <div class="quick-amounts">
+          <button type="button" class="quick-btn" onclick="addQuickAmount(500)">+500円</button>
+          <button type="button" class="quick-btn" onclick="addQuickAmount(1000)">+1,000円</button>
+          <button type="button" class="quick-btn" onclick="addQuickAmount(3000)">+3,000円</button>
+          <button type="button" class="quick-btn" onclick="addQuickAmount(10000)">+1万円</button>
+        </div>
+
+        <button type="button" class="primary-btn" onclick="recordDividend()">🌱 配当を記録して樹を育てる</button>
+      </div>
+
+      <!-- Stock Contribution -->
+      <div id="contribCard" class="card hidden">
+        <h3 class="card-title">📊 銘柄別の貢献度</h3>
+        <div id="contribList"></div>
+      </div>
+
+      <!-- History -->
+      <div class="card">
+        <h3 class="card-title">
+          <span>📜 水やり履歴</span>
+          <span id="historyCount" style="font-size:12px; color:#94a3b8;">0件</span>
+        </h3>
+        <div id="historyList" class="history-list">
+          <div class="helper-text" style="text-align:center; padding:16px 0;">まだ記録がありません。最初の配当を記録しよう！</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: ENCYCLOPEDIA -->
+    <div id="tab-dex" class="content-area hidden">
+      <div class="card">
+        <h3 class="card-title">
+          <span>📖 全10段階の成長図鑑</span>
+          <span id="dexGoalCaption" style="font-size:11px; color:#fbbf24;">目標: ¥120,000</span>
+        </h3>
+        <p class="helper-text">目標金額の設定に応じて、各レベルの解放ラインが自動でスケーリングされます。</p>
+        <div id="dexList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: SETTINGS -->
+    <div id="tab-settings" class="content-area hidden">
+      <!-- Goal Setting -->
+      <div class="card">
+        <h3 class="card-title">🎯 目標金額（Lv.10 世界樹ライン）</h3>
+        <div class="preset-grid">
+          <button type="button" class="chip-btn" onclick="setGoal(50000)">5万円</button>
+          <button type="button" class="chip-btn" onclick="setGoal(120000)">12万円</button>
+          <button type="button" class="chip-btn" onclick="setGoal(300000)">30万円</button>
+          <button type="button" class="chip-btn" onclick="setGoal(600000)">60万円</button>
+          <button type="button" class="chip-btn" onclick="setGoal(1200000)">120万円</button>
+        </div>
+        <div class="input-row" style="grid-template-columns: 2fr 1fr; margin-bottom:0;">
+          <input id="goalInput" type="number" inputmode="numeric" class="field" placeholder="任意の目標金額 (円)" />
+          <button type="button" class="secondary-btn" onclick="applyCustomGoal()">変更</button>
+        </div>
+      </div>
+
+      <!-- Scene Setting -->
+      <div class="card">
+        <h3 class="card-title">🌅 情景設定（時間帯 × 四季）</h3>
+        <p class="helper-text" style="margin-top:0;">「自動」にすると端末の時計とカレンダーに連動します。</p>
+        <div style="font-size:12px; font-weight:700; margin-bottom:6px; color:#cbd5e1;">時間帯</div>
+        <div id="timeButtons" class="preset-grid">
+          <button type="button" class="chip-btn" data-val="auto" onclick="setTimeMode('auto')">🕒 自動</button>
+          <button type="button" class="chip-btn" data-val="morning" onclick="setTimeMode('morning')">🌅 朝</button>
+          <button type="button" class="chip-btn" data-val="day" onclick="setTimeMode('day')">☀️ 昼</button>
+          <button type="button" class="chip-btn" data-val="evening" onclick="setTimeMode('evening')">🌇 夕</button>
+          <button type="button" class="chip-btn" data-val="night" onclick="setTimeMode('night')">🌙 夜</button>
+        </div>
+
+        <div style="font-size:12px; font-weight:700; margin:10px 0 6px 0; color:#cbd5e1;">季節</div>
+        <div id="seasonButtons" class="preset-grid" style="margin-bottom:0;">
+          <button type="button" class="chip-btn" data-val="auto" onclick="setSeasonMode('auto')">📅 自動</button>
+          <button type="button" class="chip-btn" data-val="spring" onclick="setSeasonMode('spring')">🌸 春</button>
+          <button type="button" class="chip-btn" data-val="summer" onclick="setSeasonMode('summer')">🌻 夏</button>
+          <button type="button" class="chip-btn" data-val="autumn" onclick="setSeasonMode('autumn')">🍁 秋</button>
+          <button type="button" class="chip-btn" data-val="winter" onclick="setSeasonMode('winter')">❄️ 冬</button>
+        </div>
+      </div>
+
+      <!-- Preset Stocks -->
+      <div class="card">
+        <h3 class="card-title">🏷️ マイ銘柄プリセット管理</h3>
+        <div id="settingsPresetList" class="preset-grid"></div>
+        <div class="input-row" style="grid-template-columns: 2fr 1fr; margin-bottom:0;">
+          <input id="newPresetInput" type="text" class="field" placeholder="追加する銘柄名" />
+          <button type="button" class="secondary-btn" onclick="addPreset()">＋ 追加</button>
+        </div>
+      </div>
+
+      <!-- Demo & Reset -->
+      <div class="card">
+        <h3 class="card-title">🧪 デモ体験・初期化</h3>
+        <div class="btn-stack">
+          <button type="button" class="secondary-btn" onclick="loadDemoData()">✨ 成長デモデータを入力して見る</button>
+          <button type="button" class="danger-btn" onclick="resetAllData()">🗑️ 全データをリセットして種から始める</button>
+        </div>
+      </div>
+
+      <!-- Backup & Export -->
+      <div class="card">
+        <h3 class="card-title">💾 データ管理・アプリ保存</h3>
+        <p class="helper-text" style="margin-top:0;">機種変更やキャッシュ消去に備えてバックアップファイルを保存・復元できます。</p>
+        <div class="btn-stack">
+          <button type="button" class="secondary-btn" onclick="exportBackup()">📤 バックアップを保存 (.json)</button>
+          <button type="button" class="secondary-btn" onclick="document.getElementById('importFile').click()">📥 バックアップから復元 (.json)</button>
+          <input id="importFile" type="file" accept=".json" class="hidden" onchange="importBackup(event)" />
+          <button type="button" class="primary-btn" style="margin-top:4px;" onclick="downloadSelfHtml()">📲 アプリ本体を保存 (.html)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit History Modal -->
+    <div id="editModal" class="modal-backdrop hidden" onclick="closeEditModal(event)">
+      <div class="modal-card" onclick="event.stopPropagation()">
+        <h3 class="card-title" style="margin-bottom:10px;">
+          <span>✏️ 履歴の修正</span>
+          <button type="button" class="del-btn" onclick="closeEditModal()">✕</button>
+        </h3>
+        <div style="font-size:11px; color:#94a3b8; margin-bottom:4px;">銘柄名</div>
+        <input id="editStockInput" type="text" class="field" style="margin-bottom:8px;" placeholder="銘柄名" />
+        <div style="font-size:11px; color:#94a3b8; margin-bottom:4px;">金額 (円)</div>
+        <input id="editAmountInput" type="number" inputmode="numeric" class="field" style="margin-bottom:8px;" placeholder="金額 (円)" />
+        <div style="font-size:11px; color:#94a3b8; margin-bottom:4px;">もらった日付</div>
+        <input id="editDateInput" type="date" class="field" />
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" onclick="closeEditModal()">キャンセル</button>
+          <button type="button" class="primary-btn" style="padding:10px; font-size:13px;" onclick="saveEditedRecord()">保存する</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button type="button" id="nav-record" class="nav-btn active" onclick="switchTab('record')">
+        <span class="nav-icon">🌳</span>
+        <span>森の記録</span>
+      </button>
+      <button type="button" id="nav-dex" class="nav-btn" onclick="switchTab('dex')">
+        <span class="nav-icon">📖</span>
+        <span>成長図鑑</span>
+      </button>
+      <button type="button" id="nav-settings" class="nav-btn" onclick="switchTab('settings')">
+        <span class="nav-icon">⚙️</span>
+        <span>設定</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'dividend_forest_v2_data';
+
+    const LEVEL_DEFS = [
+      { lv: 1, ratio: 0,      name: 'めばえの種',         icon: '🌱', creature: 'なし（静かな島）' },
+      { lv: 2, ratio: 0.008,  name: 'ふたばの若芽',       icon: '🌿', creature: '🐞 テントウムシ' },
+      { lv: 3, ratio: 0.025,  name: '伸びゆく苗木',       icon: '🪴', creature: '🐦 青い小鳥' },
+      { lv: 4, ratio: 0.05,   name: '枝分かれの若木',     icon: '🌲', creature: '🐿️ エゾリス' },
+      { lv: 5, ratio: 0.085,  name: '葉茂る中木',         icon: '🌳', creature: '🦋 モンキチョウ' },
+      { lv: 6, ratio: 0.16,   name: 'つぼみ膨らむ樹',     icon: '🌸', creature: '🐇 白ウサギ' },
+      { lv: 7, ratio: 0.29,   name: '実りはじめの樹',     icon: '🍎', creature: '🕊️ 海鳥（カモメ）' },
+      { lv: 8, ratio: 0.42,   name: '堂々たる大木',       icon: '🏞️', creature: '🦉 白フクロウ' },
+      { lv: 9, ratio: 0.67,   name: '黄金実る神木',       icon: '✨', creature: '🦌 黄金の鹿' },
+      { lv: 10, ratio: 1.0,   name: '世界を照らす世界樹', icon: '👑', creature: '🔥 黄金フェニックス' }
+    ];
+
+    let state = {
+      goal: 120000,
+      timeMode: 'auto',
+      seasonMode: 'auto',
+      presets: ['NTT', '三菱HCキャピタル', 'JT', 'アサヒGHD', 'オルカン', '楽天SCHD'],
+      records: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function getLevelThresholds() {
+      return LEVEL_DEFS.map(def => ({
+        ...def,
+        minAmount: Math.round((state.goal * def.ratio) / 100) * 100
+      }));
+    }
+
+    function getCurrentLevelInfo(total) {
+      const levels = getLevelThresholds();
+      let current = levels[0];
+      let next = levels[1];
+      for (let i = 0; i < levels.length; i++) {
+        if (total >= levels[i].minAmount) {
+          current = levels[i];
+          next = levels[i + 1] || null;
+        }
+      }
+      return { current, next, levels };
+    }
+
+    function getActiveTimeAndSeason() {
+      const now = new Date();
+      let time = state.timeMode;
+      if (time === 'auto') {
+        const h = now.getHours();
+        if (h >= 5 && h < 10) time = 'morning';
+        else if (h >= 10 && h < 16) time = 'day';
+        else if (h >= 16 && h < 19) time = 'evening';
+        else time = 'night';
+      }
+
+      let season = state.seasonMode;
+      if (season === 'auto') {
+        const m = now.getMonth() + 1;
+        if (m >= 3 && m <= 5) season = 'spring';
+        else if (m >= 6 && m <= 8) season = 'summer';
+        else if (m >= 9 && m <= 11) season = 'autumn';
+        else season = 'winter';
+      }
+      return { time, season };
+    }
+
+    function renderScene() {
+      const { time, season } = getActiveTimeAndSeason();
+      const wrapper = document.getElementById('stageWrapper');
+      wrapper.className = `stage-wrapper sky-${time}-${season}`;
+
+      const timeLabels = { morning: '朝', day: '昼', evening: '夕暮れ', night: '夜' };
+      const seasonLabels = { spring: '春', summer: '夏', autumn: '秋', winter: '冬' };
+      const autoTag = (state.timeMode === 'auto' && state.seasonMode === 'auto') ? '🕒 自動・' : '🎨 ';
+      document.getElementById('sceneBadge').textContent = `${autoTag}${seasonLabels[season]} / ${timeLabels[time]}`;
+
+      // Stars & Celestial
+      const stars = document.getElementById('starsGroup');
+      const disc = document.getElementById('celestialDisc');
+      const halo = document.getElementById('celestialHalo');
+      const ocean1 = document.getElementById('oceanStop1');
+      const ocean2 = document.getElementById('oceanStop2');
+
+      const refl = document.getElementById('waterReflection');
+      if (time === 'night') {
+        stars.setAttribute('opacity', '0.9');
+        disc.setAttribute('fill', '#fef9c3');
+        disc.setAttribute('r', '14');
+        halo.setAttribute('opacity', '0.5');
+        ocean1.setAttribute('stop-color', '#172554');
+        ocean2.setAttribute('stop-color', '#04091a');
+        if (refl) refl.setAttribute('fill', 'rgba(254,249,195,0.14)');
+      } else if (time === 'evening') {
+        stars.setAttribute('opacity', '0.12');
+        disc.setAttribute('fill', '#fde68a');
+        disc.setAttribute('r', '16');
+        halo.setAttribute('opacity', '0.68');
+        ocean1.setAttribute('stop-color', '#4a6fa5');
+        ocean2.setAttribute('stop-color', '#1e3557');
+        if (refl) refl.setAttribute('fill', 'rgba(254,240,181,0.22)');
+      } else if (time === 'morning') {
+        stars.setAttribute('opacity', '0');
+        disc.setAttribute('fill', '#fef08a');
+        disc.setAttribute('r', '16');
+        halo.setAttribute('opacity', '0.75');
+        ocean1.setAttribute('stop-color', '#0ea5e9');
+        ocean2.setAttribute('stop-color', '#1d4ed8');
+        if (refl) refl.setAttribute('fill', 'rgba(254,240,138,0.22)');
+      } else {
+        stars.setAttribute('opacity', '0');
+        disc.setAttribute('fill', '#fef08a');
+        disc.setAttribute('r', '16');
+        halo.setAttribute('opacity', '0.75');
+        ocean1.setAttribute('stop-color', '#0284c7');
+        ocean2.setAttribute('stop-color', '#0c4a6e');
+        if (refl) refl.setAttribute('fill', 'rgba(255,255,255,0.22)');
+      }
+
+      // Island turf & snow
+      const turf = document.getElementById('islandTurf');
+      const snow = document.getElementById('islandSnow');
+      const turfLight = document.getElementById('islandTurfLight');
+      if (season === 'winter') {
+        turf.setAttribute('fill', '#334155');
+        if (turfLight) turfLight.setAttribute('opacity', '0.15');
+        snow.setAttribute('opacity', '0.92');
+      } else if (season === 'autumn') {
+        turf.setAttribute('fill', '#b45309');
+        if (turfLight) turfLight.setAttribute('opacity', '0.35');
+        snow.setAttribute('opacity', '0');
+      } else if (season === 'spring') {
+        turf.setAttribute('fill', '#22c55e');
+        if (turfLight) turfLight.setAttribute('opacity', '0.45');
+        snow.setAttribute('opacity', '0');
+      } else {
+        turf.setAttribute('fill', '#16a34a');
+        if (turfLight) turfLight.setAttribute('opacity', '0.38');
+        snow.setAttribute('opacity', '0');
+      }
+
+      const totalNow = state.records.reduce((acc, r) => acc + Number(r.amount || 0), 0);
+      const lvNow = getCurrentLevelInfo(totalNow).current.lv;
+      renderParticles(time, season, lvNow);
+    }
+
+    function renderParticles(time, season, lv = 1) {
+      const layer = document.getElementById('particleLayer');
+      layer.innerHTML = '';
+
+      const lvFactor = Math.max(0.25, lv / 10);
+
+      if (season === 'spring') {
+        const count = Math.min(48, Math.round(6 + lv * 3.8));
+        for (let i = 0; i < count; i++) {
+          const p = document.createElement('div');
+          p.className = 'particle';
+          p.style.left = `${Math.random() * 100}%`;
+          const w = 6 + Math.random() * 4 * Math.min(1.4, 0.7 + lvFactor * 0.6);
+          const h = 4 + Math.random() * 3;
+          p.style.width = `${w}px`;
+          p.style.height = `${h}px`;
+          p.style.borderRadius = '60% 40%';
+          p.style.background = (i % 3 === 0) ? '#f9a8d4' : '#fbcfe8';
+          p.style.opacity = String(Math.min(0.95, 0.55 + lvFactor * 0.4));
+          p.style.animationDuration = `${4.2 + Math.random() * 4.2}s`;
+          p.style.animationDelay = `${Math.random() * 4.5}s`;
+          layer.appendChild(p);
+        }
+      } else if (season === 'summer') {
+        if (time === 'night') {
+          const fireflyCount = Math.min(38, Math.round(4 + lv * 3.2));
+          for (let i = 0; i < fireflyCount; i++) {
+            const f = document.createElement('div');
+            f.style.position = 'absolute';
+            f.style.left = `${10 + Math.random() * 80}%`;
+            f.style.top = `${26 + Math.random() * 58}%`;
+            const fSize = 3.8 + Math.random() * 2.6 + lvFactor * 1.6;
+            f.style.width = `${fSize}px`;
+            f.style.height = `${fSize}px`;
+            f.style.borderRadius = '50%';
+            f.style.background = '#bef264';
+            f.style.boxShadow = `0 0 ${7 + lv * 0.7}px #bef264`;
+            f.style.animation = `firefly ${2.4 + Math.random() * 2.6}s ease-in-out infinite`;
+            f.style.animationDelay = `${Math.random() * 2.5}s`;
+            layer.appendChild(f);
+          }
+        } else if (time === 'day') {
+          const leafCount = Math.min(42, Math.round(5 + lv * 3.4));
+          const summerLeafColors = ['#4ade80', '#22c55e', '#16a34a', '#86efac'];
+          for (let i = 0; i < leafCount; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = `${Math.random() * 100}%`;
+            const sz = 6 + Math.random() * 4 * Math.min(1.35, 0.75 + lvFactor * 0.55);
+            p.style.width = `${sz}px`;
+            p.style.height = `${sz * 0.68}px`;
+            p.style.borderRadius = '75% 15%';
+            p.style.background = summerLeafColors[i % summerLeafColors.length];
+            p.style.opacity = String(Math.min(0.95, 0.6 + lvFactor * 0.35));
+            p.style.animationDuration = `${4.5 + Math.random() * 4.2}s`;
+            p.style.animationDelay = `${Math.random() * 4.5}s`;
+            layer.appendChild(p);
+          }
+        }
+      } else if (season === 'autumn') {
+        const count = Math.min(44, Math.round(5 + lv * 3.5));
+        const colors = ['#f97316', '#dc2626', '#eab308', '#ea580c'];
+        for (let i = 0; i < count; i++) {
+          const p = document.createElement('div');
+          p.className = 'particle';
+          p.style.left = `${Math.random() * 100}%`;
+          const sz = 6 + Math.random() * 4 * Math.min(1.35, 0.75 + lvFactor * 0.55);
+          p.style.width = `${sz}px`;
+          p.style.height = `${sz * 0.75}px`;
+          p.style.borderRadius = '50% 0';
+          p.style.background = colors[i % colors.length];
+          p.style.opacity = String(Math.min(0.95, 0.55 + lvFactor * 0.4));
+          p.style.animationDuration = `${4.5 + Math.random() * 4.2}s`;
+          p.style.animationDelay = `${Math.random() * 4.5}s`;
+          layer.appendChild(p);
+        }
+      } else if (season === 'winter') {
+        const count = Math.min(65, Math.round(8 + lv * 5.2));
+        for (let i = 0; i < count; i++) {
+          const p = document.createElement('div');
+          p.className = 'particle';
+          p.style.left = `${Math.random() * 100}%`;
+          const size = (2.5 + Math.random() * 3.2) * Math.min(1.3, 0.8 + lvFactor * 0.45);
+          p.style.width = `${size}px`;
+          p.style.height = `${size}px`;
+          p.style.borderRadius = '50%';
+          p.style.background = '#ffffff';
+          p.style.opacity = String(Math.min(0.95, 0.5 + lvFactor * 0.45));
+          p.style.animationDuration = `${4.8 + Math.random() * 5.2}s`;
+          p.style.animationDelay = `${Math.random() * 5}s`;
+          layer.appendChild(p);
+        }
+      }
+
+      if (time === 'night') {
+        const st = document.createElement('div');
+        st.className = 'shooting-star';
+        st.style.left = `${12 + Math.random() * 58}%`;
+        st.style.top = `${6 + Math.random() * 26}%`;
+        st.style.width = `${50 + Math.random() * 32}px`;
+        const angleDeg = 26 + Math.random() * 14;
+        const dist = 75 + Math.random() * 55;
+        const rad = (angleDeg * Math.PI) / 180;
+        const cycleSec = 5.0 + Math.random() * 3.0;
+        st.style.setProperty('--angle', `${angleDeg.toFixed(1)}deg`);
+        st.style.setProperty('--dx', `${(Math.cos(rad) * dist).toFixed(1)}px`);
+        st.style.setProperty('--dy', `${(Math.sin(rad) * dist).toFixed(1)}px`);
+        st.style.setProperty('--dur', `${cycleSec.toFixed(1)}s`);
+        st.style.setProperty('--delay', `${(-Math.random() * cycleSec).toFixed(1)}s`);
+        layer.appendChild(st);
+      }
+    }
+
+    function getFoliageColors(season) {
+      if (season === 'spring') return { main: '#f472b6', light: '#fbcfe8', dark: '#db2777' };
+      if (season === 'autumn') return { main: '#ea580c', light: '#fbbf24', dark: '#b91c1c' };
+      if (season === 'winter') return { main: '#475569', light: '#f8fafc', dark: '#334155' };
+      return { main: '#16a34a', light: '#4ade80', dark: '#15803d' };
+    }
+
+    function renderTreeAndCreatures(lv) {
+      const { time, season } = getActiveTimeAndSeason();
+      renderParticles(time, season, lv);
+
+      const col = getFoliageColors(season);
+      const treeLayer = document.getElementById('treeLayer');
+      const creaturesLayer = document.getElementById('creaturesLayer');
+      const worldAura = document.getElementById('worldAura');
+
+      worldAura.setAttribute('opacity', lv >= 10 ? '0.95' : (lv >= 9 ? '0.45' : '0'));
+
+      let svg = '';
+      if (lv === 1) {
+        // Sprout
+        svg += `<path d="M200 233 Q200 218 200 212" stroke="#4ade80" stroke-width="3.5" stroke-linecap="round" fill="none" />`;
+        svg += `<ellipse cx="193" cy="212" rx="7" ry="4" transform="rotate(-25 193 212)" fill="#4ade80" />`;
+        svg += `<ellipse cx="207" cy="212" rx="7" ry="4" transform="rotate(25 207 212)" fill="#22c55e" />`;
+      } else if (lv === 2) {
+        // Larger sprout
+        svg += `<path d="M200 234 Q198 210 200 196" stroke="#22c55e" stroke-width="4.5" stroke-linecap="round" fill="none" />`;
+        svg += `<ellipse cx="189" cy="202" rx="11" ry="6" transform="rotate(-25 189 202)" fill="${col.light}" />`;
+        svg += `<ellipse cx="211" cy="198" rx="11" ry="6" transform="rotate(25 211 198)" fill="${col.main}" />`;
+      } else {
+        // Trunk scales with level
+        const trunkW = Math.min(9 + lv * 2.1, 28);
+        const trunkTopY = Math.max(210 - lv * 9, 125);
+
+        // Trunk with flared base
+        svg += `<path d="M${200 - trunkW*0.62} 235 Q${200 - trunkW/3} ${(235+trunkTopY)/2} ${200 - trunkW/3} ${trunkTopY} L${200 + trunkW/3} ${trunkTopY} Q${200 + trunkW/3} ${(235+trunkTopY)/2} ${200 + trunkW*0.62} 235 Z" fill="#78350f" />`;
+
+        const rBase = 24 + lv * 5.2;
+
+        // Canopy clusters
+        svg += `<circle cx="${200 - rBase*0.58}" cy="${trunkTopY + 2}" r="${rBase*0.64}" fill="${col.dark}" />`;
+        svg += `<circle cx="${200 + rBase*0.58}" cy="${trunkTopY + 2}" r="${rBase*0.64}" fill="${col.dark}" />`;
+        svg += `<circle cx="200" cy="${trunkTopY - rBase*0.26}" r="${rBase*0.82}" fill="${col.main}" />`;
+        svg += `<circle cx="${200 - rBase*0.25}" cy="${trunkTopY - rBase*0.42}" r="${rBase*0.48}" fill="${col.light}" opacity="0.85" />`;
+
+        // Gradual extra leaves/blossoms/snow puffs around canopy as lv increases
+        const extraPuffs = Math.min(18, Math.max(0, (lv - 2) * 2));
+        for (let i = 0; i < extraPuffs; i++) {
+          const angle = (i / extraPuffs) * Math.PI * 2;
+          const distX = rBase * (0.58 + (i % 3) * 0.14);
+          const distY = rBase * (0.45 + ((i + 1) % 3) * 0.14);
+          const px = 200 + Math.cos(angle) * distX;
+          const py = (trunkTopY - rBase * 0.18) + Math.sin(angle) * distY * 0.72;
+          const pr = Math.max(3.2, rBase * (0.11 + (i % 3) * 0.03));
+          const pFill = (i % 2 === 0) ? col.light : col.main;
+          svg += `<ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="${(pr*1.2).toFixed(1)}" ry="${(pr*0.8).toFixed(1)}" transform="rotate(${Math.round(angle*57)} ${px.toFixed(1)} ${py.toFixed(1)})" fill="${pFill}" opacity="0.85" />`;
+        }
+
+
+
+        // Flowers / Buds (Lv.6+)
+        if (lv >= 6) {
+          const spots = [[-25, -8], [22, -12], [0, -34], [-35, 8], [32, 6]];
+          spots.forEach(([dx, dy]) => {
+            svg += `<circle cx="${200 + dx}" cy="${trunkTopY + dy}" r="3.5" fill="#fce7f3" />`;
+          });
+        }
+
+        // Fruits (Lv.7+) & Golden Fruits (Lv.9+)
+        if (lv >= 7) {
+          const fruitColor = lv >= 9 ? '#fbbf24' : '#ef4444';
+          const fruits = [[-18, 2], [20, 0], [-6, -20], [14, -24], [-30, -10], [28, -14]];
+          fruits.slice(0, lv >= 9 ? 6 : 4).forEach(([dx, dy]) => {
+            svg += `<circle cx="${200 + dx}" cy="${trunkTopY + dy}" r="4.5" fill="${fruitColor}" />`;
+            if (lv >= 9) {
+              svg += `<circle cx="${200 + dx}" cy="${trunkTopY + dy}" r="7.5" fill="#fde047" opacity="0.35" />`;
+            }
+          });
+        }
+      }
+      treeLayer.innerHTML = svg;
+
+      // Animals temporarily removed
+      creaturesLayer.innerHTML = '';
+
+      document.getElementById('creatureBadge').textContent = `🌿 Lv.${lv} 自然演出`;
+    }
+
+    function renderAll() {
+      const total = state.records.reduce((acc, r) => acc + Number(r.amount || 0), 0);
+      const { current, next, levels } = getCurrentLevelInfo(total);
+
+      renderScene();
+      renderTreeAndCreatures(current.lv);
+
+      // HUD
+      document.getElementById('levelTitle').textContent = `Lv.${current.lv} ${current.name}`;
+      document.getElementById('totalAmount').textContent = `¥${total.toLocaleString()}`;
+
+      if (next) {
+        const span = next.minAmount - current.minAmount;
+        const prog = Math.min(100, Math.max(0, ((total - current.minAmount) / span) * 100));
+        document.getElementById('progressFill').style.width = `${prog}%`;
+        document.getElementById('nextLevelLabel').textContent = `次の成長まで: ¥${(next.minAmount - total).toLocaleString()}`;
+      } else {
+        document.getElementById('progressFill').style.width = `100%`;
+        document.getElementById('nextLevelLabel').textContent = `最高ランク到達！`;
+      }
+
+      const goalPct = Math.min(999, Math.round((total / state.goal) * 100));
+      document.getElementById('goalPercentLabel').textContent = `目標達成率: ${goalPct}%`;
+
+      // Presets in Record Tab
+      const presetChips = document.getElementById('presetChips');
+      presetChips.innerHTML = state.presets.map(p =>
+        `<button type="button" class="chip-btn" onclick="selectPreset('${p.replace(/'/g, "\'")}')">${p}</button>`
+      ).join('');
+
+      // Stock Contributions
+      const contribCard = document.getElementById('contribCard');
+      const contribList = document.getElementById('contribList');
+      if (state.records.length > 0 && total > 0) {
+        contribCard.classList.remove('hidden');
+        const map = {};
+        state.records.forEach(r => {
+          const name = r.stock || 'その他';
+          map[name] = (map[name] || 0) + Number(r.amount);
+        });
+        const sorted = Object.entries(map).sort((a, b) => b[1] - a[1]);
+        contribList.innerHTML = sorted.map(([name, val]) => {
+          const pct = Math.round((val / total) * 100);
+          return `
+            <div class="contrib-item">
+              <div class="contrib-header">
+                <span>${name}</span>
+                <span>¥${val.toLocaleString()} (${pct}%)</span>
+              </div>
+              <div class="contrib-bar-bg">
+                <div class="contrib-bar-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        contribCard.classList.add('hidden');
+      }
+
+      // History List
+      const historyList = document.getElementById('historyList');
+      document.getElementById('historyCount').textContent = `${state.records.length}件`;
+      if (state.records.length === 0) {
+        historyList.innerHTML = `<div class="helper-text" style="text-align:center; padding:16px 0;">まだ記録がありません。最初の配当を記録しよう！</div>`;
+      } else {
+        historyList.innerHTML = state.records.slice().reverse().map((r, revIdx) => {
+          const origIdx = state.records.length - 1 - revIdx;
+          return `
+            <div class="history-item">
+              <div class="history-meta">
+                <span class="history-stock">${r.stock}</span>
+                <span class="history-date">${r.date}</span>
+              </div>
+              <div class="history-right">
+                <span class="history-val">+¥${Number(r.amount).toLocaleString()}</span>
+                <button type="button" class="edit-btn" onclick="openEditModal(${origIdx})" title="修正">修正</button>
+                <button type="button" class="del-btn" onclick="deleteRecord(${origIdx})" title="削除">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Encyclopedia
+      document.getElementById('dexGoalCaption').textContent = `目標: ¥${state.goal.toLocaleString()}`;
+      document.getElementById('dexList').innerHTML = levels.map(l => {
+        const unlocked = total >= l.minAmount;
+        return `
+          <div class="dex-item ${unlocked ? 'unlocked' : 'locked'}">
+            <div class="dex-icon">${unlocked ? l.icon : '🔒'}</div>
+            <div style="flex:1;">
+              <div style="font-size:13px; font-weight:700; color:#f8fafc;">Lv.${l.lv} ${l.name}</div>
+              <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">解放条件: ¥${l.minAmount.toLocaleString()}〜</div>
+              <div style="font-size:11px; color:#fbbf24; margin-top:2px;">仲間: ${l.creature}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Settings Tab Sync
+      document.getElementById('goalInput').value = state.goal;
+      document.querySelectorAll('#timeButtons .chip-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.val === state.timeMode);
+      });
+      document.querySelectorAll('#seasonButtons .chip-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.val === state.seasonMode);
+      });
+      document.getElementById('settingsPresetList').innerHTML = state.presets.map((p, idx) =>
+        `<span class="chip-btn" style="display:inline-flex; align-items:center; gap:6px;">
+          ${p}
+          <span onclick="removePreset(${idx})" style="color:#fca5a5; cursor:pointer; font-weight:800;">×</span>
+        </span>`
+      ).join('');
+    }
+
+    function switchTab(tabName) {
+      ['record', 'dex', 'settings'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+        document.getElementById(`nav-${t}`).classList.toggle('active', t === tabName);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectPreset(name) {
+      document.getElementById('stockInput').value = name;
+    }
+
+    function addQuickAmount(val) {
+      const el = document.getElementById('amountInput');
+      const cur = Number(el.value || 0);
+      el.value = cur + val;
+    }
+
+    function getTodayInputValue() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+    }
+
+    function recordDividend() {
+      const stock = document.getElementById('stockInput').value.trim() || '配当金';
+      const amount = Number(document.getElementById('amountInput').value);
+      const rawDate = document.getElementById('dateInput').value;
+      if (!amount || amount <= 0) {
+        showToast('⚠️ 金額を入力してね！');
+        return;
+      }
+      const now = new Date();
+      const fallbackDate = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')}`;
+      const dateStr = rawDate ? rawDate.replace(/-/g, '/') : fallbackDate;
+      state.records.push({ stock, amount, date: dateStr });
+      saveState();
+
+      document.getElementById('amountInput').value = '';
+      document.getElementById('dateInput').value = getTodayInputValue();
+      renderAll();
+
+      const treeLayer = document.getElementById('treeLayer');
+      treeLayer.classList.remove('tree-bounce');
+      void treeLayer.offsetWidth;
+      treeLayer.classList.add('tree-bounce');
+
+      showToast(`💧 ${stock} +¥${amount.toLocaleString()} を記録したよ！`);
+    }
+
+    let editingRecordIndex = null;
+
+    function toDateInputValue(dateStr) {
+      if (!dateStr) return getTodayInputValue();
+      const parts = String(dateStr).trim().split(/[\/\-]/);
+      if (parts.length === 3) {
+        const y = parts[0].padStart(4, '0');
+        const m = parts[1].padStart(2, '0');
+        const d = parts[2].padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+      return getTodayInputValue();
+    }
+
+    function openEditModal(index) {
+      const rec = state.records[index];
+      if (!rec) return;
+      editingRecordIndex = index;
+      document.getElementById('editStockInput').value = rec.stock || '';
+      document.getElementById('editAmountInput').value = Number(rec.amount || 0);
+      document.getElementById('editDateInput').value = toDateInputValue(rec.date);
+      document.getElementById('editModal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      editingRecordIndex = null;
+      document.getElementById('editModal').classList.add('hidden');
+    }
+
+    function saveEditedRecord() {
+      if (editingRecordIndex === null || !state.records[editingRecordIndex]) return;
+      const stock = document.getElementById('editStockInput').value.trim() || '配当金';
+      const amount = Number(document.getElementById('editAmountInput').value);
+      const rawDate = document.getElementById('editDateInput').value;
+      if (!amount || amount <= 0) {
+        showToast('⚠️ 金額を入力してね！');
+        return;
+      }
+      const dateStr = rawDate ? rawDate.replace(/-/g, '/') : state.records[editingRecordIndex].date;
+      state.records[editingRecordIndex] = {
+        ...state.records[editingRecordIndex],
+        stock,
+        amount,
+        date: dateStr
+      };
+      saveState();
+      closeEditModal();
+      renderAll();
+      showToast('✏️ 履歴を修正したよ！');
+    }
+
+    function deleteRecord(index) {
+      state.records.splice(index, 1);
+      saveState();
+      renderAll();
+      showToast('🗑️ 1件削除しました');
+    }
+
+    function setGoal(val) {
+      state.goal = val;
+      saveState();
+      renderAll();
+      showToast(`🎯 目標を ¥${val.toLocaleString()} に設定しました`);
+    }
+
+    function applyCustomGoal() {
+      const val = Number(document.getElementById('goalInput').value);
+      if (val >= 1000) {
+        setGoal(val);
+      } else {
+        showToast('⚠️ 1,000円以上を入力してね');
+      }
+    }
+
+    function setTimeMode(mode) {
+      state.timeMode = mode;
+      saveState();
+      renderAll();
+    }
+
+    function setSeasonMode(mode) {
+      state.seasonMode = mode;
+      saveState();
+      renderAll();
+    }
+
+    function addPreset() {
+      const input = document.getElementById('newPresetInput');
+      const val = input.value.trim();
+      if (!val) return;
+      if (!state.presets.includes(val)) {
+        state.presets.push(val);
+        saveState();
+        renderAll();
+        showToast(`🏷️ 「${val}」を追加しました`);
+      }
+      input.value = '';
+    }
+
+    function removePreset(idx) {
+      state.presets.splice(idx, 1);
+      saveState();
+      renderAll();
+    }
+
+    function loadDemoData() {
+      const base = Math.round(state.goal * 0.72);
+      const today = new Date().toISOString().slice(0, 10).replace(/-/g, '/');
+      state.records = [
+        { stock: 'NTT', amount: Math.round(base * 0.25), date: today },
+        { stock: '三菱HCキャピタル', amount: Math.round(base * 0.35), date: today },
+        { stock: 'JT', amount: Math.round(base * 0.40), date: today }
+      ];
+      saveState();
+      renderAll();
+      switchTab('record');
+      showToast('✨ 成長デモデータを読み込みました！');
+    }
+
+    function resetAllData() {
+      if (!confirm('すべての配当記録を消去して、最初の種（0円）に戻しますか？')) return;
+      state.records = [];
+      saveState();
+      renderAll();
+      switchTab('record');
+      showToast('🌱 0円にリセットしました');
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateTag = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `dividend-forest-backup-${dateTag}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('📤 バックアップを保存しました');
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && Array.isArray(parsed.records)) {
+            state = { ...state, ...parsed };
+            saveState();
+            renderAll();
+            showToast('📥 バックアップから復元しました！');
+          } else {
+            showToast('⚠️ 無効なバックアップファイルです');
+          }
+        } catch (err) {
+          showToast('⚠️ 読み込みに失敗しました');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function downloadSelfHtml() {
+      const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('📲 index.html を保存しました');
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.error('SW registration failed:', err);
+        });
+      });
+    }
+
+    // Init
+    loadState();
+    const now = new Date();
+    document.getElementById('todayDateLabel').textContent = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日`;
+    const dateInputEl = document.getElementById('dateInput');
+    if (dateInputEl && !dateInputEl.value) {
+      dateInputEl.value = getTodayInputValue();
+    }
+    renderAll();
+    setInterval(renderScene, 60000);
+  </script>
+</body>
+</html>
