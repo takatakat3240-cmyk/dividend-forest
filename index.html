@@ -476,6 +476,55 @@
       word-break: keep-all;
       overflow-wrap: anywhere;
     }
+    /* 時給・日給・月給の数字チップ */
+    .conv-rate-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 9px;
+      margin-bottom: 2px;
+      line-height: 1.5;
+    }
+    .conv-chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 3px;
+      padding: 0;
+      border: none;
+      background: none;
+      border-radius: 0;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+      letter-spacing: 0.1px;
+    }
+    .conv-chip-label {
+      font-size: 9px;
+      font-weight: 700;
+      opacity: 0.7;
+      letter-spacing: 0.2px;
+    }
+    .conv-chip-value {
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.1px;
+    }
+    .conv-chip-hourly,
+    .conv-chip-hourly .conv-chip-value { color: #7dd3fc; }
+    .conv-chip-daily,
+    .conv-chip-daily .conv-chip-value { color: #5eead4; }
+    .conv-chip-monthly,
+    .conv-chip-monthly .conv-chip-value { color: #6ee7b7; }
+    .conv-encourage {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      color: #94a3b8;
+      line-height: 1.45;
+      margin-top: 2px;
+    }
     .period-list {
       display: flex;
       align-items: flex-end;
@@ -531,6 +580,47 @@
       white-space: nowrap;
       line-height: 1.1;
       letter-spacing: -0.3px;
+    }
+
+    /* Goal amount UI */
+    .goal-now-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 11px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+    }
+    .goal-now-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+    .goal-now-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: #e0f2fe;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.3px;
+    }
+    .goal-add-btn {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.36);
+      color: #bae6fd;
+      font-weight: 700;
+    }
+    .goal-add-btn:active {
+      background: rgba(56, 189, 248, 0.28);
+      border-color: #38bdf8;
+    }
+    .goal-reset-btn {
+      background: rgba(56, 189, 248, 0.07);
+      border-color: rgba(56, 189, 248, 0.24);
+      color: #7dd3fc;
+      font-size: 11px;
     }
 
     /* Contribution Bar */
@@ -1111,6 +1201,69 @@
     .water-trigger-card:active {
       transform: scale(0.99);
     }
+    /* 記録・履歴のトリガーカード共通レイアウト */
+    .trigger-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .trigger-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f1f5f9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .trigger-meta {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+    .trigger-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .trigger-hint {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 12px;
+      font-weight: 500;
+      color: #94a3b8;
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .trigger-open {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .trigger-open.is-green {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+    }
+    .trigger-open.is-blue {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+    }
 
       .preset-tab-title-row {
       display: flex;
@@ -1345,6 +1498,16 @@
               <stop id="leaf-light-1" offset="0%" stop-color="#9ad489" />
               <stop id="leaf-light-2" offset="100%" stop-color="#4e8a59" />
             </linearGradient>
+
+            <!-- 雪の質感（上は純白、下へ向けてほんのり青みを帯びる） -->
+            <linearGradient id="snowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="62%" stop-color="#f4f8fc" />
+              <stop offset="100%" stop-color="#dae7f5" />
+            </linearGradient>
+            <filter id="snowSoft" x="-25%" y="-60%" width="150%" height="240%">
+              <feGaussianBlur stdDeviation="0.85" />
+            </filter>
           </defs>
 
           <!-- 背景の空 -->
@@ -1411,18 +1574,81 @@
           <path d="M 110 245 Q 200 222 290 245 Q 275 262 200 262 Q 125 262 110 245 Z" fill="#c2a378" />
           <path d="M 122 242 Q 200 218 278 242 Q 255 251 200 251 Q 145 251 122 242 Z" fill="url(#groundGrad)" />
 
-          <!-- 【冬限定】島に積もる雪のハイライト -->
-          <g id="winter-island-snow" class="hidden" fill="#f8fafc" opacity="0.92">
-            <path d="M 132 238 Q 165 227 192 233 Q 170 241 132 238 Z" />
-            <path d="M 208 233 Q 240 227 268 238 Q 235 241 208 233 Z" />
+          <!-- 【冬限定】島に積もる雪 -->
+          <g id="winter-island-snow" class="hidden">
+            <!-- 島の地面にうっすら積もる雪の層（地面の稜線に沿って波打つ下端） -->
+            <path d="M 122 242 Q 200 218 278 242
+                     Q 266 240.6 250 239.8 Q 234 238.6 218 236.8
+                     Q 202 235.2 186 236.2 Q 170 237.4 154 238.6
+                     Q 138 239.8 122 242 Z"
+                  fill="url(#snowGrad)" opacity="0.97" />
+            <!-- 雪だまり（起伏で厚みが変わって見えるように） -->
+            <ellipse cx="163" cy="236.4" rx="14" ry="2.6" fill="#ffffff" opacity="0.55" filter="url(#snowSoft)" />
+            <ellipse cx="228" cy="235.4" rx="15" ry="2.6" fill="#ffffff" opacity="0.5" filter="url(#snowSoft)" />
+            <ellipse cx="197" cy="234.2" rx="11" ry="2.2" fill="#ffffff" opacity="0.72" filter="url(#snowSoft)" />
+            <ellipse cx="141" cy="239.4" rx="7" ry="1.7" fill="#ffffff" opacity="0.42" filter="url(#snowSoft)" />
+            <ellipse cx="258" cy="239" rx="8" ry="1.8" fill="#ffffff" opacity="0.42" filter="url(#snowSoft)" />
+            <!-- 岸辺に残る雪（砂浜との境目） -->
+            <path d="M 124 241.6 Q 133 238.6 143 239.2 Q 134 241.4 126 243.6 Z" fill="#ffffff" opacity="0.72" filter="url(#snowSoft)" />
+            <path d="M 276 241.8 Q 266 238.4 256 239 Q 265 241.6 273 243.8 Z" fill="#ffffff" opacity="0.68" filter="url(#snowSoft)" />
+            <!-- 風で飛んだ粉雪 -->
+            <g fill="#ffffff" opacity="0.8">
+              <circle cx="152" cy="232.4" r="0.85" />
+              <circle cx="176" cy="230.2" r="0.75" />
+              <circle cx="205" cy="231.6" r="0.95" />
+              <circle cx="235" cy="235" r="0.85" />
+              <circle cx="251" cy="237" r="0.75" />
+              <circle cx="188" cy="235.6" r="0.65" />
+              <circle cx="218" cy="236.8" r="0.7" />
+            </g>
           </g>
 
-          <!-- 島に咲く花・落ち葉（Lv.4以上で季節ごとに変化） -->
+          <!-- 島に咲く花・草（Lv.5で登場 → Lv.7で増える → Lv.9で満開） -->
           <g id="island-ground-accents" class="hidden">
-            <circle id="accent-1" cx="145" cy="239" r="2.6" fill="#fbcfe8" />
-            <circle id="accent-2" cx="153" cy="242" r="2.1" fill="#f472b6" />
-            <circle id="accent-3" cx="252" cy="240" r="2.6" fill="#fbcfe8" />
-            <circle id="accent-4" cx="243" cy="243" r="2.1" fill="#ffffff" />
+            <!-- 草むら（季節で色が変わる） -->
+            <g class="accent-grass" fill="none" stroke-linecap="round">
+              <path d="M 141 244 q -1.8 -3.4 -0.6 -5.6" stroke-width="1.3" />
+              <path d="M 143.2 244.4 q 0.6 -3.6 2.4 -5.2" stroke-width="1.2" />
+              <path d="M 257 243 q 1.8 -3.2 0.4 -5.4" stroke-width="1.3" />
+              <path d="M 254.6 243.6 q -0.6 -3.4 -2.2 -5" stroke-width="1.2" />
+            </g>
+            <!-- Lv.5〜：最初の草花 -->
+            <g id="accents-tier-1">
+              <circle id="accent-1" cx="145" cy="239" r="2.6" fill="#fbcfe8" />
+              <circle id="accent-2" cx="153" cy="242" r="2.1" fill="#f472b6" />
+              <circle id="accent-3" cx="252" cy="240" r="2.6" fill="#fbcfe8" />
+              <circle id="accent-4" cx="243" cy="243" r="2.1" fill="#ffffff" />
+            </g>
+            <!-- Lv.7〜：草花がふえる -->
+            <g id="accents-tier-2" class="hidden">
+              <g class="accent-grass" fill="none" stroke-linecap="round">
+                <path d="M 158 246.6 q -1.6 -3.2 -0.4 -5.4" stroke-width="1.2" />
+                <path d="M 229 245.6 q 1.6 -3 0.2 -5" stroke-width="1.2" />
+              </g>
+              <circle id="accent-5" cx="136" cy="242" r="2.2" fill="#ffffff" />
+              <circle id="accent-6" cx="163" cy="245" r="2.5" fill="#fbcfe8" />
+              <circle id="accent-7" cx="175" cy="241" r="1.9" fill="#f9a8d4" />
+              <circle id="accent-8" cx="225" cy="243" r="2.4" fill="#fce7f3" />
+              <circle id="accent-9" cx="233" cy="238" r="1.9" fill="#ffffff" />
+              <circle id="accent-10" cx="263" cy="244" r="2.3" fill="#fbcfe8" />
+            </g>
+            <!-- Lv.9〜：満開スペシャル -->
+            <g id="accents-tier-3" class="hidden">
+              <g class="accent-grass" fill="none" stroke-linecap="round">
+                <path d="M 148.5 248 q -1.4 -3.4 -0.2 -5.6" stroke-width="1.2" />
+                <path d="M 207 248.4 q 1.2 -3.2 2.6 -4.8" stroke-width="1.2" />
+                <path d="M 218 248 q -1.4 -3 -0.4 -5" stroke-width="1.2" />
+                <path d="M 250 246.4 q 1.4 -3.2 0 -5.2" stroke-width="1.2" />
+              </g>
+              <circle id="accent-11" cx="139" cy="237.5" r="2" fill="#ffffff" />
+              <circle id="accent-12" cx="156.5" cy="237" r="2.3" fill="#f9a8d4" />
+              <circle id="accent-13" cx="180" cy="246" r="2.5" fill="#fbcfe8" />
+              <circle id="accent-14" cx="190" cy="248.5" r="1.8" fill="#ffffff" />
+              <circle id="accent-15" cx="212" cy="248.5" r="2.2" fill="#fce7f3" />
+              <circle id="accent-16" cx="247" cy="236" r="2" fill="#f9a8d4" />
+              <circle id="accent-17" cx="269" cy="239" r="2.4" fill="#ffffff" />
+              <circle id="accent-18" cx="258" cy="247" r="1.8" fill="#fbcfe8" />
+            </g>
           </g>
 
           <!-- 【Lv.6限定】伝説の黄金樹の祝福オーラ -->
@@ -1606,13 +1832,13 @@
 
     <div id="tab-record" class="content-area">
       <div class="card water-trigger-card" style="margin:0;" onclick="openWaterRecordModal()" role="button" tabindex="0" aria-label="配当金で水やりする窓を開く" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWaterRecordModal();}">
-        <h3 class="card-title" style="margin-bottom:4px;">
-          <span>💧 配当金で水やりする</span>
-          <span id="todayDateLabel" style="font-size:11px; color:#94a3b8; font-weight:500;"></span>
-        </h3>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <span class="helper-text" style="margin:0;">タップして入力窓を開く（銘柄・金額・日付）</span>
-          <span class="badge-pill" style="opacity:1; background:rgba(16,185,129,0.18); border-color:rgba(52,211,153,0.45); color:#6ee7b7;">開く ＋</span>
+        <div class="trigger-head">
+          <span class="trigger-title">💧 配当金で水やりする</span>
+          <span id="todayDateLabel" class="trigger-meta"></span>
+        </div>
+        <div class="trigger-foot">
+          <span class="trigger-hint">タップで入力窓を開く（銘柄・金額・日付）</span>
+          <span class="trigger-open is-green">開く ＋</span>
         </div>
       </div>
 
@@ -1644,13 +1870,13 @@
       </div>
 
       <div class="card water-trigger-card" style="margin:0;" onclick="openHistoryModal()" role="button" tabindex="0" aria-label="水やり履歴の窓を開く" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openHistoryModal();}">
-        <h3 class="card-title" style="margin-bottom:4px;">
-          <span>📜 水やり履歴</span>
-          <span id="historyCount" style="font-size:12px; color:#94a3b8;">0件</span>
-        </h3>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <span class="helper-text" style="margin:0;">タイトルをタップして履歴窓を開く（修正・削除）</span>
-          <span class="badge-pill" style="opacity:1; background:rgba(56,189,248,0.16); border-color:rgba(56,189,248,0.4); color:#7dd3fc;">開く ＋</span>
+        <div class="trigger-head">
+          <span class="trigger-title">📜 水やり履歴</span>
+          <span id="historyCount" class="trigger-meta">0件</span>
+        </div>
+        <div class="trigger-foot">
+          <span class="trigger-hint">タップで履歴窓を開く（修正・削除）</span>
+          <span class="trigger-open is-blue">開く ＋</span>
         </div>
       </div>
 
@@ -1671,12 +1897,20 @@
     <div id="tab-settings" class="content-area hidden">
       <div class="card">
         <h3 class="card-title">🎯 目標金額（Lv.10 伝説の黄金樹ライン）</h3>
+        <p class="helper-text" style="margin-top:0;">ボタンをタップするたびに、現在の目標金額に加算されます。入力欄から直接変更することもできます。</p>
+        <div class="goal-now-row">
+          <span class="goal-now-label">いまの目標</span>
+          <span id="goalCurrentValue" class="goal-now-val">¥120,000</span>
+        </div>
         <div class="preset-grid">
-          <button type="button" class="chip-btn" onclick="setGoal(50000)">5万円</button>
-          <button type="button" class="chip-btn" onclick="setGoal(120000)">12万円</button>
-          <button type="button" class="chip-btn" onclick="setGoal(300000)">30万円</button>
-          <button type="button" class="chip-btn" onclick="setGoal(600000)">60万円</button>
-          <button type="button" class="chip-btn" onclick="setGoal(1200000)">120万円</button>
+          <button type="button" class="chip-btn goal-add-btn" onclick="addGoal(10000)">＋1万円</button>
+          <button type="button" class="chip-btn goal-add-btn" onclick="addGoal(50000)">＋5万円</button>
+          <button type="button" class="chip-btn goal-add-btn" onclick="addGoal(100000)">＋10万円</button>
+          <button type="button" class="chip-btn goal-add-btn" onclick="addGoal(500000)">＋50万円</button>
+          <button type="button" class="chip-btn goal-add-btn" onclick="addGoal(1000000)">＋100万円</button>
+        </div>
+        <div class="preset-grid" style="margin-bottom:8px;">
+          <button type="button" class="chip-btn goal-reset-btn" onclick="resetGoal()">↩️ 目標を0円にリセット</button>
         </div>
         <div class="input-row" style="grid-template-columns: 2fr 1fr; margin-bottom:0;">
           <input id="goalInput" type="number" inputmode="numeric" class="field" placeholder="任意の目標金額 (円)" />
@@ -1694,8 +1928,8 @@
       </div>
 
       <div class="card">
-        <h3 class="card-title">⏱️ 時給・日給換算の表示</h3>
-        <p class="helper-text" style="margin-top:0;">表示・非表示と、時給・日給のどちらを表示するかを選べます。</p>
+        <h3 class="card-title">⏱️ 時給・日給・月給換算の表示</h3>
+        <p class="helper-text" style="margin-top:0;">表示・非表示と、時給・日給・月給のどれを表示するかを選べます。</p>
         <div id="conversionButtons" class="preset-grid" style="margin-bottom:8px;">
           <button type="button" class="chip-btn" data-val="on" onclick="setShowConversion(true)">⏱️ 表示する</button>
           <button type="button" class="chip-btn" data-val="off" onclick="setShowConversion(false)">🙈 非表示にする</button>
@@ -1741,7 +1975,7 @@
 
       <div class="card">
         <h3 class="card-title">🏷️ マイ銘柄プリセット管理</h3>
-        <p class="helper-text" style="margin-top:0;">普段はたたんでスッキリさせてあるぜ。色タイトルをタップすると管理窓が開くぞ。</p>
+        <p class="helper-text" style="margin-top:0;">普段はたたんで表示しています。色タイトルをタップすると管理画面が開きます。</p>
         <div class="preset-tab-title-row" style="margin-bottom:0;">
           <span id="settingsColorTitleTrigger" class="preset-trigger-row" style="flex:1;" role="button" tabindex="0" onclick="openPresetManagerModal('all')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPresetManagerModal('all');}">
             <span style="font-size:12px; font-weight:700; color:#e2e8f0;">🎨 色タイトル（タップで窓を開く）</span>
@@ -1752,6 +1986,7 @@
 
       <div class="card">
         <h3 class="card-title">🧪 デモ体験・初期化</h3>
+        <p class="helper-text" style="margin-top:0;">サンプルの配当データを入れて成長を試したり、すべての記録を消して最初からやり直せます。</p>
         <div class="btn-stack">
           <button type="button" class="secondary-btn" onclick="loadDemoData()">✨ 成長デモデータを入力して見る</button>
           <button type="button" class="danger-btn" onclick="resetAllData()">🗑️ 全データをリセットして種から始める</button>
@@ -1759,15 +1994,8 @@
       </div>
 
       <div class="card">
-        <h3 class="card-title">📦 TWA / 公開チェック</h3>
-        <p class="helper-text" style="margin-top:0;">HTTPS配信・Service Worker・Manifest・アイコンの存在をブラウザ上で簡易チェックするぜ。</p>
-        <div id="twaCheckResult" class="backup-status-box" style="margin-bottom:8px;">未チェック（ボタンを押して確認）</div>
-        <button type="button" class="secondary-btn" onclick="runTwaReadinessCheck()">🔍 TWA前提条件をチェックする</button>
-      </div>
-
-      <div class="card">
         <h3 class="card-title">🤖 Androidスマホ最適化</h3>
-        <p class="helper-text" style="margin-top:0;">Androidブラウザ向けに画面幅フィット、押しやすいタップ領域、誤スクロール抑止、保存時の軽い振動フィードバックを最適化するぜ。</p>
+        <p class="helper-text" style="margin-top:0;">Androidブラウザ向けに、画面幅フィット・押しやすいタップ領域・誤スクロール抑止・保存時の軽い振動フィードバックを最適化します。</p>
         <div id="androidOptButtons" class="preset-grid" style="margin-bottom:0;">
           <button type="button" class="chip-btn" data-val="on" onclick="setAndroidOptimized(true)">🤖 Android特化 ON</button>
           <button type="button" class="chip-btn" data-val="off" onclick="setAndroidOptimized(false)">💻 標準幅表示</button>
@@ -1846,7 +2074,7 @@
           <span>🏷️ マイ銘柄プリセット管理</span>
           <button type="button" class="del-btn" onclick="closePresetManagerModal()">✕</button>
         </h3>
-        <p class="helper-text" style="margin-top:0;">色タブで絞り込みながら並べ替え・修正・追加ができるぜ。</p>
+        <p class="helper-text" style="margin-top:0;">色タブで絞り込みながら、並べ替え・修正・追加ができます。</p>
         <div id="settingsPresetColorTabs" class="preset-filter-tabs"></div>
 
         <div class="preset-tab-title-row">
@@ -1905,12 +2133,12 @@
       { level: 1,  ratio: 0.00, name: 'めばえの種',     icon: '🌱', elementId: 'tree-stage-1', visualScale: 0.92, creature: 'なし（静かな島）' },
       { level: 2,  ratio: 0.10, name: 'ふたばの苗木',   icon: '🌿', elementId: 'tree-stage-2', visualScale: 0.90, creature: 'ふたばの苗木（まだ仲間なし）' },
       { level: 3,  ratio: 0.20, name: 'わかばの小さな木', icon: '🪴', elementId: 'tree-stage-3', visualScale: 0.86, creature: 'わかばの小さな木（まだ仲間なし）' },
-      { level: 4,  ratio: 0.30, name: '枝葉の中木',     icon: '🕊️', elementId: 'tree-stage-4', visualScale: 0.96, creature: '🕊️ 海鳥たち（昼間）' },
-      { level: 5,  ratio: 0.40, name: '青葉の中木',     icon: '🌸', elementId: 'tree-stage-4', visualScale: 1.04, creature: '🕊️ 海鳥たち ＋ 島の草花' },
+      { level: 4,  ratio: 0.30, name: '枝葉の中木',     icon: '🕊️', elementId: 'tree-stage-4', visualScale: 0.88, creature: '🕊️ 海鳥たち（昼間）' },
+      { level: 5,  ratio: 0.40, name: '青葉の中木',     icon: '🌸', elementId: 'tree-stage-4', visualScale: 1.10, creature: '🕊️ 海鳥たち ＋ 島の草花' },
       { level: 6,  ratio: 0.50, name: '育ち盛りの木',   icon: '🐿️', elementId: 'tree-stage-5', visualScale: 0.98, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス' },
-      { level: 7,  ratio: 0.60, name: '木陰のしっかり木', icon: '🌳', elementId: 'tree-stage-5', visualScale: 1.06, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス' },
+      { level: 7,  ratio: 0.60, name: '木陰のしっかり木', icon: '🌳', elementId: 'tree-stage-5', visualScale: 1.06, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🌿 島の草花がふえる' },
       { level: 8,  ratio: 0.70, name: '堂々たる大木',   icon: '🦉', elementId: 'tree-stage-6', visualScale: 1.00, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 白フクロウ' },
-      { level: 9,  ratio: 0.80, name: '実りの大木',     icon: '✨', elementId: 'tree-stage-6', visualScale: 1.08, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 白フクロウ' },
+      { level: 9,  ratio: 0.80, name: '実りの大木',     icon: '✨', elementId: 'tree-stage-6', visualScale: 1.08, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 白フクロウ ＋ 🌸 草花が満開' },
       { level: 10, ratio: 0.90, name: '伝説の黄金樹',   icon: '🐢', elementId: 'tree-stage-7', visualScale: 1.12, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 白フクロウ ＋ 🐢 黄金カメ' }
     ];
 
@@ -1924,6 +2152,7 @@
         ground1: '#86efac',
         ground2: '#4ade80',
         accents: ['#fbcfe8', '#f9a8d4', '#ffffff', '#fce7f3'],
+        grass: '#4ade80',
         treeDots: '#ffffff'
       },
       summer: {
@@ -1935,6 +2164,7 @@
         ground1: '#4d7c0f',
         ground2: '#365314',
         accents: ['#fde047', '#fb923c', '#38bdf8', '#fde047'],
+        grass: '#3f6212',
         treeDots: '#fef08a'
       },
       autumn: {
@@ -1946,6 +2176,7 @@
         ground1: '#b45309',
         ground2: '#78350f',
         accents: ['#ef4444', '#f59e0b', '#d97706', '#fde047'],
+        grass: '#92400e',
         treeDots: '#fef08a'
       },
       winter: {
@@ -1957,6 +2188,7 @@
         ground1: '#cbd5e1',
         ground2: '#64748b',
         accents: ['#e0f2fe', '#ffffff', '#bae6fd', '#f8fafc'],
+        grass: '#64748b',
         treeDots: '#e0f2fe'
       }
     };
@@ -2078,11 +2310,20 @@
       setTimeout(() => el.classList.remove('show'), 2400);
     }
 
+    const DEFAULT_GOAL_BASE = 120000;
+
+    function getGoalBase() {
+      // 目標0円（未設定）のときは基準値でレベル計算を続ける
+      const g = Number(state.goal || 0);
+      return g > 0 ? g : DEFAULT_GOAL_BASE;
+    }
+
     function getLevelThresholds() {
+      const base = getGoalBase();
       return STAGES.map((def, idx) => {
-        const minAmount = idx === 0 ? 0 : Math.round((state.goal * def.ratio) / 100) * 100;
+        const minAmount = idx === 0 ? 0 : Math.round((base * def.ratio) / 100) * 100;
         const nextMin = idx < STAGES.length - 1
-          ? Math.round((state.goal * STAGES[idx + 1].ratio) / 100) * 100
+          ? Math.round((base * STAGES[idx + 1].ratio) / 100) * 100
           : null;
         return { ...def, lv: def.level, minAmount, nextMin };
       });
@@ -2202,9 +2443,12 @@
         document.getElementById('ground-stop-1').setAttribute('stop-color', sInfo.ground1);
         document.getElementById('ground-stop-2').setAttribute('stop-color', sInfo.ground2);
       }
-      ['accent-1', 'accent-2', 'accent-3', 'accent-4'].forEach((id, idx) => {
-        const el = document.getElementById(id);
-        if (el) el.setAttribute('fill', sInfo.accents[idx]);
+      for (let ai = 1; ai <= 18; ai++) {
+        const el = document.getElementById(`accent-${ai}`);
+        if (el) el.setAttribute('fill', sInfo.accents[(ai - 1) % sInfo.accents.length]);
+      }
+      document.querySelectorAll('.accent-grass path').forEach((p) => {
+        p.setAttribute('stroke', sInfo.grass || sInfo.ground2);
       });
       document.querySelectorAll('.tree-seasonal-dots').forEach((g) => {
         g.setAttribute('fill', sInfo.treeDots);
@@ -2406,6 +2650,10 @@
 
       const accentsEl = document.getElementById('island-ground-accents');
       if (accentsEl) accentsEl.classList.toggle('hidden', lv < 5);
+      const tier2El = document.getElementById('accents-tier-2');
+      if (tier2El) tier2El.classList.toggle('hidden', lv < 7);
+      const tier3El = document.getElementById('accents-tier-3');
+      if (tier3El) tier3El.classList.toggle('hidden', lv < 9);
 
       const auraEl = document.getElementById('legend-aura-circle');
       if (auraEl) auraEl.classList.toggle('hidden', lv < 10);
@@ -2607,8 +2855,12 @@
         document.getElementById('nextLevelLabel').textContent = `最高ランク到達！`;
       }
 
-      const goalPct = Math.min(999, Math.round((total / state.goal) * 100));
-      document.getElementById('goalPercentLabel').textContent = `目標達成率: ${goalPct}%`;
+      if (Number(state.goal || 0) > 0) {
+        const goalPct = Math.min(999, Math.round((total / Number(state.goal)) * 100));
+        document.getElementById('goalPercentLabel').textContent = `目標達成率: ${goalPct}%`;
+      } else {
+        document.getElementById('goalPercentLabel').textContent = '目標: 未設定';
+      }
 
       const milestoneBox = document.getElementById('goalMilestoneBox');
       const milestoneText = document.getElementById('goalMilestoneText');
@@ -2694,7 +2946,9 @@
         }).join('');
       }
 
-      document.getElementById('dexGoalCaption').textContent = `目標: ¥${state.goal.toLocaleString()}`;
+      document.getElementById('dexGoalCaption').textContent = Number(state.goal || 0) > 0
+        ? `目標: ¥${Number(state.goal).toLocaleString()}`
+        : '目標: 未設定';
       document.getElementById('dexList').innerHTML = levels.map(l => {
         const unlocked = total >= l.minAmount;
         const isShownNow = unlocked && displayStage.lv === l.lv;
@@ -2720,6 +2974,8 @@
       }).join('');
 
       document.getElementById('goalInput').value = state.goal;
+      const goalNowValEl = document.getElementById('goalCurrentValue');
+      if (goalNowValEl) goalNowValEl.textContent = `¥${Number(state.goal || 0).toLocaleString()}`;
       const topBadgesEl = document.getElementById('topStatusBadges');
       const bottomHudEl = document.querySelector('.stage-hud-bottom');
       const stageWrapEl = document.getElementById('stageWrapper');
@@ -2879,12 +3135,22 @@
       const mode = state.conversionDisplayMode || 'both';
       const msg = getEncouragingCaption(hourly, daily, monthly, mode);
 
-      let ratePart = `時給 ${hText} ／ 日給 ${dText} ／ 月給 ${mText}`;
-      if (mode === 'hourly') ratePart = `時給 ${hText}`;
-      if (mode === 'daily') ratePart = `日給 ${dText}`;
-      if (mode === 'monthly') ratePart = `月給（月平均） ${mText}`;
+      const chips = [];
+      const addChip = (kind, label, text) => {
+        chips.push(
+          `<span class="conv-chip conv-chip-${kind}">` +
+            `<span class="conv-chip-label">${label}</span>` +
+            `<span class="conv-chip-value">${text}</span>` +
+          `</span>`
+        );
+      };
+      if (mode === 'both' || mode === 'hourly') addChip('hourly', '時給', hText);
+      if (mode === 'both' || mode === 'daily') addChip('daily', '日給', dText);
+      if (mode === 'both' || mode === 'monthly') addChip('monthly', '月給', mText);
 
-      subEl.innerHTML = `<span style="color:#e2e8f0; font-weight:700;">${ratePart}</span><br><span style="color:#94a3b8;">${msg}</span>`;
+      subEl.innerHTML =
+        `<span class="conv-rate-row">${chips.join('')}</span>` +
+        `<span class="conv-encourage">${msg}</span>`;
     }
 
     function setConversionDisplayMode(mode) {
@@ -3141,42 +3407,6 @@
       showToast('🗑️ 1件削除しました');
     }
 
-    async function runTwaReadinessCheck() {
-      const box = document.getElementById('twaCheckResult');
-      if (!box) return;
-      const isHttps = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-      const hasSwApi = ('serviceWorker' in navigator);
-      let swActive = false;
-      if (hasSwApi) {
-        try {
-          const reg = await navigator.serviceWorker.getRegistration();
-          swActive = Boolean(reg && (reg.active || reg.installing || reg.waiting));
-        } catch (_) {}
-      }
-      let manifestOk = false;
-      try {
-        const res = await fetch('./manifest.json', { cache: 'no-store' });
-        if (res.ok) {
-          const m = await res.json();
-          manifestOk = Boolean(m && m.name && m.start_url && Array.isArray(m.icons) && m.icons.length > 0);
-        }
-      } catch (_) {}
-      let iconOk = false;
-      try {
-        const ires = await fetch('./icon.svg', { cache: 'no-store' });
-        iconOk = ires.ok;
-      } catch (_) {}
-
-      const mark = (ok) => ok ? '✅' : '⚠️';
-      box.innerHTML = [
-        `${mark(isHttps)} HTTPS / ローカル配信: ${isHttps ? 'OK' : '要HTTPS公開'}`,
-        `${mark(manifestOk)} manifest.json: ${manifestOk ? 'OK' : '要確認'}`,
-        `${mark(iconOk)} icon.svg: ${iconOk ? 'OK' : '要確認'}`,
-        `${mark(hasSwApi && swActive)} Service Worker: ${hasSwApi ? (swActive ? '登録済み' : '未登録（HTTPS配信時に有効化）') : '非対応'}`
-      ].join('<br>');
-      showToast('📦 TWAチェック完了だぜ');
-    }
-
     function setAndroidOptimized(flag) {
       state.androidOptimized = Boolean(flag);
       saveState();
@@ -3184,11 +3414,28 @@
       showToast(state.androidOptimized ? '🤖 Androidスマホ向けに最適化したぜ' : '💻 標準表示に切り替えたぜ');
     }
 
-    function setGoal(val) {
+    function setGoal(val, silent = false) {
       state.goal = val;
       saveState();
       renderAll();
-      showToast(`🎯 目標を ¥${val.toLocaleString()} に設定しました`);
+      if (!silent) {
+        showToast(`🎯 目標を ¥${val.toLocaleString()} に設定しました`);
+      }
+    }
+
+    function addGoal(val) {
+      const next = Math.max(0, Number(state.goal || 0) + Number(val || 0));
+      state.goal = next;
+      saveState();
+      renderAll();
+      showToast(`＋¥${Number(val).toLocaleString()} → 目標 ¥${next.toLocaleString()}`);
+    }
+
+    function resetGoal() {
+      state.goal = 0;
+      saveState();
+      renderAll();
+      showToast('↩️ 目標金額を ¥0 にリセットしました');
     }
 
     function applyCustomGoal() {
@@ -3650,7 +3897,7 @@
     }
 
     function loadDemoData() {
-      const base = Math.round(state.goal * 0.92);
+      const base = Math.round(getGoalBase() * 0.92);
       const year = new Date().getFullYear();
       state.records = [
         { stock: 'NTT', amount: Math.round(base * 0.25), date: `${year}/03/15` },
