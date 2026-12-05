@@ -179,7 +179,6 @@
       color: #f1f5f9;
       margin-top: 2px;
     }
-
     /* Animations */
     @keyframes sway {
       0%, 100% { transform: rotate(-1.2deg); }
@@ -3091,7 +3090,7 @@
       return '0.01未満';
     }
 
-    function getEncouragingCaption(hourlyVal, dailyVal, monthlyVal, mode = 'both') {
+    function getEncouragingCaption(hourlyVal, dailyVal, monthlyVal, mode = 'both', lv = 1) {
       const prefix = mode === 'hourly'
         ? '1時間寝てても生まれた分。'
         : mode === 'daily'
@@ -3100,16 +3099,20 @@
             ? '一月寝てても生まれた分。'
             : '1時間寝てても・一日寝てても・一月寝てても生まれた分。';
 
-      if (hourlyVal < 1 && dailyVal < 15 && monthlyVal < 300) {
-        return `${prefix}今はまだ種から芽へ伸ばす助走だぜ`;
-      }
-      if (dailyVal < 150) {
-        return `${prefix}うまい棒やちょっとしたおやつに届く一歩だ`;
-      }
-      if (dailyVal < 600) {
-        return `${prefix}一息つくお茶やコーヒー代くらいには育ってきたな`;
-      }
-      return `${prefix}働いてない時間にもしっかり実りが出てるぜ`;
+      const levelText = {
+        1: 'まだ土の中で眠る小さな種。最初の一歩が一番大事だよ。',
+        2: '芽がふくらみ始めたね。配当の土壌が少しずつ育ってきたよ。',
+        3: 'ふた葉が顔を出した。ここから本格的に育ち始めるよ。',
+        4: '枝が伸びてきた。うまい棒やちょっとしたおやつに届く一歩。',
+        5: '葉っぱがもりもりになってきた。配当の流れがつかめてきた感じだね。',
+        6: 'しっかりした幹になってきた。毎月のお茶代くらいは育ってきたよ。',
+        7: '木陰ができてきた。ここまで来たら、もう配当のリズムが体に染みてるね。',
+        8: '堂々たる大木の佇まい。昼寝しててもおやつ代は稼げるよ。',
+        9: '実がたわわに実り始めた。配当が生活の彩りになってきたよ。',
+        10: '伝説の黄金樹。働かなくても生きていける世界が、ほんの少し見えてきたね。'
+      }[lv] || '';
+
+      return prefix + levelText;
     }
 
     function updateConversionSub(baseAmount, periodType) {
@@ -3133,7 +3136,7 @@
       const mText = monthly >= 0.01 ? `約${formatAmountCompact(monthly)}円` : '0.01円未満';
 
       const mode = state.conversionDisplayMode || 'both';
-      const msg = getEncouragingCaption(hourly, daily, monthly, mode);
+      const msg = getEncouragingCaption(hourly, daily, monthly, mode, current.lv);
 
       const chips = [];
       const addChip = (kind, label, text) => {
