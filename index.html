@@ -770,19 +770,26 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 10px;
       padding: 7px 10px;
-      touch-action: pan-y;
+      touch-action: none;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-touch-callout: none;
       transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, opacity 0.15s ease;
     }
     .preset-manage-row.longpress-armed {
       touch-action: none;
-      transform: scale(1.03) translateY(-2px);
       background: rgba(30, 41, 59, 0.96);
-      border-color: rgba(56, 189, 248, 0.75);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(56, 189, 248, 0.45);
-      z-index: 25;
+      border-color: rgba(56, 189, 248, 0.85);
+      box-shadow: 0 14px 26px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(56, 189, 248, 0.55);
+      z-index: 30;
       position: relative;
+      transition: box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .preset-manage-row.drop-target-above {
+      border-top: 3px solid #38bdf8;
+    }
+    .preset-manage-row.drop-target-below {
+      border-bottom: 3px solid #38bdf8;
     }
     .preset-manage-row.drag-placeholder {
       opacity: 0.35;
@@ -2598,8 +2605,28 @@
 
       const resetVisuals = () => {
         container.querySelectorAll('.preset-manage-row').forEach(r => {
-          r.classList.remove('longpress-armed', 'drag-placeholder');
+          r.classList.remove('longpress-armed', 'drag-placeholder', 'drop-target-above', 'drop-target-below');
           r.style.transform = '';
+        });
+      };
+
+      const computeTargetIndexByPointer = (clientY, rows, fallbackIdx) => {
+        for (let i = 0; i < rows.length; i++) {
+          const rect = rows[i].getBoundingClientRect();
+          const midY = rect.top + rect.height / 2;
+          if (clientY < midY) {
+            return i;
+          }
+        }
+        return Math.max(0, rows.length - 1);
+      };
+
+      const updateDropIndicator = (rows, targetIdx) => {
+        rows.forEach((r, idx) => {
+          r.classList.remove('drop-target-above', 'drop-target-below');
+          if (idx === targetIdx) {
+            r.classList.add('drop-target-above');
+          }
         });
       };
 
@@ -2624,77 +2651,113 @@
         }
       };
 
-      const onPointerDown = (e) => {
-        if (e.target.closest('button, .preset-color-dot')) return;
-        const row = e.target.closest('.preset-manage-row');
-        if (!row) return;
-        const idx = Number(row.dataset.presetIdx);
-        if (Number.isNaN(idx)) return;
-
-        startY = e.clientY;
-        startIdx = idx;
-        currentIdx = idx;
-        activeRow = row;
+      const beginPress = (clientY) => {
+        startY = clientY;
         isDragging = false;
-
         clearTimer();
         timerId = setTimeout(() => {
           if (!activeRow) return;
           isDragging = true;
           activeRow.classList.add('longpress-armed');
+          activeRow.style.transform = 'scale(1.03) translateY(0px)';
+          const rows = Array.from(container.querySelectorAll('.preset-manage-row'));
+          updateDropIndicator(rows, startIdx);
           if (navigator.vibrate) {
             try { navigator.vibrate(20); } catch (_) {}
           }
-          showToast('↕️ 指を上下にスライドして並べ替えられるぜ');
-        }, 320);
+          showToast('↕️ 上下に動かして青い線の位置で離すんだぜ');
+        }, 220);
       };
 
-      const onPointerMove = (e) => {
+      const movePress = (clientY, e) => {
         if (!activeRow) return;
-        const dy = e.clientY - startY;
+        const dy = clientY - startY;
 
         if (!isDragging) {
-          if (Math.abs(dy) > 10) {
+          if (Math.abs(dy) > 14) {
             clearTimer();
             activeRow = null;
           }
           return;
         }
 
-        e.preventDefault();
+        if (e && e.cancelable) e.preventDefault();
         activeRow.style.transform = `scale(1.03) translateY(${dy}px)`;
 
         const rows = Array.from(container.querySelectorAll('.preset-manage-row'));
-        const rowHeight = Math.max(40, activeRow.getBoundingClientRect().height + 6);
-        const stepShift = Math.round(dy / rowHeight);
-        const nextIdx = Math.max(0, Math.min(rows.length - 1, startIdx + stepShift));
-
-        rows.forEach((r, rIdx) => {
-          if (r === activeRow) return;
-          r.classList.remove('drag-placeholder');
-          if (startIdx < nextIdx && rIdx > startIdx && rIdx <= nextIdx) {
-            r.style.transform = `translateY(${-rowHeight}px)`;
-          } else if (startIdx > nextIdx && rIdx >= nextIdx && rIdx < startIdx) {
-            r.style.transform = `translateY(${rowHeight}px)`;
-          } else {
-            r.style.transform = '';
-          }
-        });
+        const nextIdx = computeTargetIndexByPointer(clientY, rows, currentIdx);
         currentIdx = nextIdx;
+        updateDropIndicator(rows, nextIdx);
+      };
+
+      const onPointerDown = (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (e.target.closest('button, .preset-color-dot')) return;
+        const row = e.target.closest('.preset-manage-row');
+        if (!row) return;
+        const idx = Number(row.dataset.presetIdx);
+        if (Number.isNaN(idx)) return;
+
+        startIdx = idx;
+        currentIdx = idx;
+        activeRow = row;
+        beginPress(e.clientY);
+      };
+
+      const onPointerMove = (e) => {
+        if (!activeRow) return;
+        movePress(e.clientY, e);
       };
 
       const onPointerUp = () => {
+        if (!activeRow) return;
         finishDrag(true);
       };
 
       const onPointerCancel = () => {
+        if (!activeRow) return;
         finishDrag(false);
+      };
+
+      const onTouchStart = (e) => {
+        if (!e.touches || e.touches.length === 0) return;
+        if (e.target.closest('button, .preset-color-dot')) return;
+        const row = e.target.closest('.preset-manage-row');
+        if (!row) return;
+        const idx = Number(row.dataset.presetIdx);
+        if (Number.isNaN(idx)) return;
+
+        startIdx = idx;
+        currentIdx = idx;
+        activeRow = row;
+        beginPress(e.touches[0].clientY);
+      };
+
+      const onTouchMove = (e) => {
+        if (!activeRow || !e.touches || e.touches.length === 0) return;
+        movePress(e.touches[0].clientY, e);
+      };
+
+      const onTouchEnd = () => {
+        if (!activeRow) return;
+        finishDrag(true);
+      };
+
+      const onContextMenu = (e) => {
+        if (e.target.closest('.preset-manage-row')) {
+          e.preventDefault();
+        }
       };
 
       container.addEventListener('pointerdown', onPointerDown);
       window.addEventListener('pointermove', onPointerMove, { passive: false });
       window.addEventListener('pointerup', onPointerUp);
       window.addEventListener('pointercancel', onPointerCancel);
+      container.addEventListener('touchstart', onTouchStart, { passive: true });
+      window.addEventListener('touchmove', onTouchMove, { passive: false });
+      window.addEventListener('touchend', onTouchEnd);
+      window.addEventListener('touchcancel', onTouchEnd);
+      container.addEventListener('contextmenu', onContextMenu);
 
       presetDragCleanup = () => {
         clearTimer();
@@ -2702,6 +2765,11 @@
         window.removeEventListener('pointermove', onPointerMove);
         window.removeEventListener('pointerup', onPointerUp);
         window.removeEventListener('pointercancel', onPointerCancel);
+        container.removeEventListener('touchstart', onTouchStart);
+        window.removeEventListener('touchmove', onTouchMove);
+        window.removeEventListener('touchend', onTouchEnd);
+        window.removeEventListener('touchcancel', onTouchEnd);
+        container.removeEventListener('contextmenu', onContextMenu);
       };
     }
 
