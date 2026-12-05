@@ -1041,6 +1041,120 @@
       100% { opacity: 0; transform: translate(calc(var(--sx, 0px) * 1.5), -44px) scale(0.3); }
     }
 
+      .preset-filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .preset-filter-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-filter-tab.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+    .preset-tab-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+      .record-water-modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+    }
+    .water-trigger-card {
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .water-trigger-card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.14);
+    }
+    .water-trigger-card:active {
+      transform: scale(0.99);
+    }
+
+      .preset-tab-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .preset-tab-title-edit-btn {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      color: #bae6fd;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .preset-color-title-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+      background: rgba(2, 6, 23, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 9px 10px;
+    }
+    .preset-color-title-row {
+      display: grid;
+      grid-template-columns: 22px 1fr auto;
+      align-items: center;
+      gap: 8px;
+    }
+    .preset-color-title-input {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 9px;
+      padding: 6px 9px;
+      color: #f8fafc;
+      font-size: 12px;
+      outline: none;
+      width: 100%;
+    }
+    .preset-color-title-input:focus {
+      border-color: #38bdf8;
+    }
+    .preset-color-clear-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
   </style>
 </head>
 <body>
@@ -1379,30 +1493,15 @@
     </div>
 
     <div id="tab-record" class="content-area">
-      <div class="card">
-        <h3 class="card-title">
+      <div class="card water-trigger-card" onclick="openWaterRecordModal()" role="button" tabindex="0" aria-label="配当金で水やりする窓を開く" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWaterRecordModal();}">
+        <h3 class="card-title" style="margin-bottom:4px;">
           <span>💧 配当金で水やりする</span>
           <span id="todayDateLabel" style="font-size:11px; color:#94a3b8; font-weight:500;"></span>
         </h3>
-
-        <div id="presetChips" class="preset-grid"></div>
-
-        <div class="input-row">
-          <input id="stockInput" type="text" class="field" placeholder="銘柄名 (例: NTT)" />
-          <input id="amountInput" type="number" inputmode="numeric" class="field" placeholder="金額 (円)" />
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span class="helper-text" style="margin:0;">タップして入力窓を開く（銘柄・金額・日付）</span>
+          <span class="badge-pill" style="opacity:1; background:rgba(16,185,129,0.18); border-color:rgba(52,211,153,0.45); color:#6ee7b7;">開く ＋</span>
         </div>
-        <div class="input-row" style="grid-template-columns: 1fr;">
-          <input id="dateInput" type="date" class="field" aria-label="もらった日付" />
-        </div>
-
-        <div class="quick-amounts">
-          <button type="button" class="quick-btn" onclick="addQuickAmount(500)">+500円</button>
-          <button type="button" class="quick-btn" onclick="addQuickAmount(1000)">+1,000円</button>
-          <button type="button" class="quick-btn" onclick="addQuickAmount(3000)">+3,000円</button>
-          <button type="button" class="quick-btn" onclick="addQuickAmount(10000)">+1万円</button>
-        </div>
-
-        <button type="button" class="primary-btn" onclick="recordDividend()">🌱 配当を記録して樹を育てる</button>
       </div>
 
       <div id="periodSummaryCard" class="card hidden">
@@ -1527,7 +1626,15 @@
 
       <div class="card">
         <h3 class="card-title">🏷️ マイ銘柄プリセット管理</h3>
-        <p class="helper-text" style="margin-top:0;">長押しで浮き上がらせてスライド並べ替えもできるし、↑↓ボタンでも変えられるぜ。色丸ポチや「修正」で色・名前も変更可能だ。</p>
+        <p class="helper-text" style="margin-top:0;">色タブで絞り込みながら管理できるぜ。タブの名前は任意で自由につけられ、未入力の色は自動で隠れるぞ。</p>
+        <div id="settingsPresetColorTabs" class="preset-filter-tabs"></div>
+
+        <div class="preset-tab-title-row">
+          <span style="font-size:11px; font-weight:700; color:#cbd5e1;">🎨 色タブのタイトル設定（任意・空欄なら非表示）</span>
+          <button type="button" class="preset-tab-title-edit-btn" onclick="toggleColorTitleEditor()">タイトル編集</button>
+        </div>
+        <div id="presetColorTitleEditor" class="preset-color-title-grid hidden"></div>
+
         <div id="settingsPresetList" class="preset-manage-list"></div>
         <div class="preset-color-picker">
           <span class="preset-color-label">追加時の色</span>
@@ -1584,7 +1691,36 @@
       </div>
     </div>
 
-    <nav class="bottom-nav">
+    <div id="waterRecordModal" class="modal-backdrop hidden" onclick="closeWaterRecordModal(event)">
+      <div class="record-water-modal-card" onclick="event.stopPropagation()">
+        <h3 class="card-title" style="margin-bottom:10px;">
+          <span>💧 配当金で水やりする</span>
+          <button type="button" class="del-btn" onclick="closeWaterRecordModal()">✕</button>
+        </h3>
+
+        <div id="recordPresetColorTabs" class="preset-filter-tabs"></div>
+        <div id="presetChips" class="preset-grid"></div>
+
+        <div class="input-row">
+          <input id="stockInput" type="text" class="field" placeholder="銘柄名 (例: NTT)" />
+          <input id="amountInput" type="number" inputmode="numeric" class="field" placeholder="金額 (円)" />
+        </div>
+        <div class="input-row" style="grid-template-columns: 1fr;">
+          <input id="dateInput" type="date" class="field" aria-label="もらった日付" />
+        </div>
+
+        <div class="quick-amounts">
+          <button type="button" class="quick-btn" onclick="addQuickAmount(500)">+500円</button>
+          <button type="button" class="quick-btn" onclick="addQuickAmount(1000)">+1,000円</button>
+          <button type="button" class="quick-btn" onclick="addQuickAmount(3000)">+3,000円</button>
+          <button type="button" class="quick-btn" onclick="addQuickAmount(10000)">+1万円</button>
+        </div>
+
+        <button type="button" class="primary-btn" onclick="recordDividend()">🌱 配当を記録して樹を育てる</button>
+      </div>
+    </div>
+
+        <nav class="bottom-nav">
       <button type="button" id="nav-record" class="nav-btn active" onclick="switchTab('record')">
         <span class="nav-icon">🌳</span>
         <span>森の記録</span>
@@ -1664,14 +1800,15 @@
     };
 
     const PRESET_COLOR_PALETTE = [
-      { id: 'sky',     label: '株・青',     hex: '#38bdf8' },
-      { id: 'emerald', label: '投信・緑',   hex: '#34d399' },
-      { id: 'amber',   label: '高配当・金', hex: '#fbbf24' },
-      { id: 'rose',    label: '赤・桃',     hex: '#fb7185' },
-      { id: 'violet',  label: '紫',         hex: '#a78bfa' },
-      { id: 'orange',  label: '橙',         hex: '#fb923c' }
+      { id: 'sky',     label: '青',     hex: '#38bdf8', defaultTitle: '' },
+      { id: 'emerald', label: '緑',     hex: '#34d399', defaultTitle: '' },
+      { id: 'amber',   label: '黄',     hex: '#fbbf24', defaultTitle: '' },
+      { id: 'rose',    label: '赤・桃', hex: '#fb7185', defaultTitle: '' },
+      { id: 'violet',  label: '紫',     hex: '#a78bfa', defaultTitle: '' },
+      { id: 'orange',  label: '橙',     hex: '#fb923c', defaultTitle: '' }
     ];
     let selectedNewPresetColor = '#38bdf8';
+    let colorTitleEditorOpen = false;
 
     function normalizePresetItem(item) {
       if (typeof item === 'string') {
@@ -1706,6 +1843,14 @@
       conversionDisplayMode: 'both',
       lastBackupAt: null,
       lastBackupRecordCount: 0,
+      presetColorTitles: {
+        '#38bdf8': '',
+        '#34d399': '',
+        '#fbbf24': '',
+        '#fb7185': '',
+        '#a78bfa': '',
+        '#fb923c': ''
+      },
       presets: [
         { name: 'NTT', color: '#38bdf8' },
         { name: '三菱HCキャピタル', color: '#38bdf8' },
@@ -1738,6 +1883,14 @@
           if (!['both', 'hourly', 'daily', 'monthly'].includes(state.conversionDisplayMode)) {
             state.conversionDisplayMode = 'both';
           }
+          const normalizedTitles = {};
+          PRESET_COLOR_PALETTE.forEach(c => {
+            const rawVal = parsed && parsed.presetColorTitles && typeof parsed.presetColorTitles[c.hex] === 'string'
+              ? parsed.presetColorTitles[c.hex].trim()
+              : '';
+            normalizedTitles[c.hex] = rawVal;
+          });
+          state.presetColorTitles = normalizedTitles;
         }
       } catch (e) {
         console.error(e);
@@ -2211,11 +2364,17 @@
       }
       renderBackupStatus();
 
+      renderPresetColorTabs();
+      const filteredRecordPresets = getFilteredPresets(recordPresetFilterColor);
       const presetChips = document.getElementById('presetChips');
-      presetChips.innerHTML = state.presets.map(p => {
-        const c = p.color || '#38bdf8';
-        return `<button type="button" class="chip-btn" style="border-color:${c}88; box-shadow: inset 3px 0 0 ${c};" onclick="selectPreset('${p.name.replace(/'/g, "\\'")}')">${p.name}</button>`;
-      }).join('');
+      if (filteredRecordPresets.length === 0) {
+        presetChips.innerHTML = `<span class="helper-text" style="margin:0;">この色のプリセットはまだないぜ</span>`;
+      } else {
+        presetChips.innerHTML = filteredRecordPresets.map(p => {
+          const c = p.color || '#38bdf8';
+          return `<button type="button" class="chip-btn" style="border-color:${c}88; box-shadow: inset 3px 0 0 ${c};" onclick="selectPreset('${p.name.replace(/'/g, "\\'")}')">${p.name}</button>`;
+        }).join('');
+      }
 
       renderPeriodSummary();
 
@@ -2330,23 +2489,29 @@
         ).join('');
       }
       const presetListEl = document.getElementById('settingsPresetList');
+      const filteredSettingsEntries = state.presets
+        .map((p, origIdx) => ({ p, origIdx }))
+        .filter(({ p }) => settingsPresetFilterColor === 'all' || (p.color || '#38bdf8') === settingsPresetFilterColor);
+
       if (state.presets.length === 0) {
         presetListEl.innerHTML = `<div class="helper-text" style="margin:0 0 8px 0;">プリセットはまだないぞ。下から追加してくれや。</div>`;
+      } else if (filteredSettingsEntries.length === 0) {
+        presetListEl.innerHTML = `<div class="helper-text" style="margin:0 0 8px 0;">この色のプリセットはまだないぜ。下から追加してや。</div>`;
       } else {
-        presetListEl.innerHTML = state.presets.map((p, idx) => {
-          const isFirst = idx === 0;
-          const isLast = idx === state.presets.length - 1;
+        presetListEl.innerHTML = filteredSettingsEntries.map(({ p, origIdx }, viewIdx) => {
+          const isFirst = origIdx === 0;
+          const isLast = origIdx === state.presets.length - 1;
           const pColor = p.color || '#38bdf8';
           return `
-            <div class="preset-manage-row" data-preset-idx="${idx}">
+            <div class="preset-manage-row" data-preset-idx="${origIdx}">
               <span class="preset-drag-handle" title="長押しでスライド並べ替え">⋮⋮</span>
-              <span class="preset-color-dot" style="background:${pColor};" onclick="cyclePresetColor(${idx})" title="タップで色変更"></span>
-              <span class="preset-manage-name">${idx + 1}. ${p.name}</span>
+              <span class="preset-color-dot" style="background:${pColor};" onclick="cyclePresetColor(${origIdx})" title="タップで色変更"></span>
+              <span class="preset-manage-name">${viewIdx + 1}. ${p.name}</span>
               <div class="preset-manage-actions">
-                <button type="button" class="preset-edit-btn" onclick="editPreset(${idx})" title="名前・色を修正">修正</button>
-                <button type="button" class="preset-move-btn" onclick="movePreset(${idx}, -1)" ${isFirst ? 'disabled' : ''} title="上へ移動">↑</button>
-                <button type="button" class="preset-move-btn" onclick="movePreset(${idx}, 1)" ${isLast ? 'disabled' : ''} title="下へ移動">↓</button>
-                <button type="button" class="preset-del-btn" onclick="removePreset(${idx})" title="削除">×</button>
+                <button type="button" class="preset-edit-btn" onclick="editPreset(${origIdx})" title="名前・色を修正">修正</button>
+                <button type="button" class="preset-move-btn" onclick="movePreset(${origIdx}, -1)" ${isFirst ? 'disabled' : ''} title="上へ移動">↑</button>
+                <button type="button" class="preset-move-btn" onclick="movePreset(${origIdx}, 1)" ${isLast ? 'disabled' : ''} title="下へ移動">↓</button>
+                <button type="button" class="preset-del-btn" onclick="removePreset(${origIdx})" title="削除">×</button>
               </div>
             </div>
           `;
@@ -2573,6 +2738,27 @@
       return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
     }
 
+    function openWaterRecordModal() {
+      const modal = document.getElementById('waterRecordModal');
+      if (!modal) return;
+      const dateInputEl = document.getElementById('dateInput');
+      if (dateInputEl && !dateInputEl.value) {
+        dateInputEl.value = getTodayInputValue();
+      }
+      renderPresetColorTabs();
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        const stockEl = document.getElementById('stockInput');
+        if (stockEl && !stockEl.value) stockEl.focus();
+      }, 60);
+    }
+
+    function closeWaterRecordModal(event) {
+      if (event && event.target && event.target.id !== 'waterRecordModal') return;
+      const modal = document.getElementById('waterRecordModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
     function recordDividend() {
       const stock = document.getElementById('stockInput').value.trim() || '配当金';
       const amount = Number(document.getElementById('amountInput').value);
@@ -2589,6 +2775,7 @@
 
       document.getElementById('amountInput').value = '';
       document.getElementById('dateInput').value = getTodayInputValue();
+      closeWaterRecordModal();
       renderAll();
       playWaterAnimation();
 
@@ -2704,6 +2891,117 @@
       state.seasonMode = mode;
       saveState();
       renderAll();
+    }
+
+    let recordPresetFilterColor = 'all';
+    let settingsPresetFilterColor = 'all';
+
+    function getFilteredPresets(filterHex) {
+      if (!filterHex || filterHex === 'all') return state.presets;
+      return state.presets.filter(p => (p.color || '#38bdf8') === filterHex);
+    }
+
+    function setRecordPresetFilter(hex) {
+      recordPresetFilterColor = hex;
+      renderAll();
+    }
+
+    function setSettingsPresetFilter(hex) {
+      settingsPresetFilterColor = hex;
+      if (hex !== 'all') {
+        selectedNewPresetColor = hex;
+      }
+      renderAll();
+    }
+
+    function getColorTabDisplayTitle(hex, fallbackLabel = '') {
+      const custom = (state.presetColorTitles && typeof state.presetColorTitles[hex] === 'string')
+        ? state.presetColorTitles[hex].trim()
+        : '';
+      if (custom) return custom;
+      return fallbackLabel;
+    }
+
+    function toggleColorTitleEditor() {
+      colorTitleEditorOpen = !colorTitleEditorOpen;
+      renderColorTitleEditor();
+    }
+
+    function updateColorTabTitle(hex, value) {
+      if (!state.presetColorTitles) state.presetColorTitles = {};
+      state.presetColorTitles[hex] = String(value || '').trim();
+      saveState();
+      renderPresetColorTabs();
+    }
+
+    function clearColorTabTitle(hex) {
+      updateColorTabTitle(hex, '');
+      renderColorTitleEditor();
+      showToast('🧹 色タイトルを空欄にしたぜ（未入力色は非表示になるぞ）');
+    }
+
+    function renderColorTitleEditor() {
+      const box = document.getElementById('presetColorTitleEditor');
+      if (!box) return;
+      box.classList.toggle('hidden', !colorTitleEditorOpen);
+      if (!colorTitleEditorOpen) return;
+
+      box.innerHTML = PRESET_COLOR_PALETTE.map(c => {
+        const curTitle = getColorTabDisplayTitle(c.hex, '');
+        return `
+          <div class="preset-color-title-row">
+            <span class="preset-tab-dot" style="background:${c.hex}; width:12px; height:12px;"></span>
+            <input type="text" class="preset-color-title-input" value="${curTitle.replace(/"/g, '&quot;')}" placeholder="${c.label}のタブ名（空欄なら非表示）" onchange="updateColorTabTitle('${c.hex}', this.value)" />
+            <button type="button" class="preset-color-clear-btn" onclick="clearColorTabTitle('${c.hex}')">空欄</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPresetColorTabs() {
+      const counts = {};
+      state.presets.forEach(p => {
+        const c = p.color || '#38bdf8';
+        counts[c] = (counts[c] || 0) + 1;
+      });
+
+      const isColorVisible = (hex) => {
+        const title = getColorTabDisplayTitle(hex, '');
+        const cnt = counts[hex] || 0;
+        return Boolean(title) || cnt > 0;
+      };
+
+      const recTabs = document.getElementById('recordPresetColorTabs');
+      if (recTabs) {
+        if (recordPresetFilterColor !== 'all' && !isColorVisible(recordPresetFilterColor)) {
+          recordPresetFilterColor = 'all';
+        }
+        const allBtn = `<button type="button" class="preset-filter-tab ${recordPresetFilterColor === 'all' ? 'active' : ''}" onclick="setRecordPresetFilter('all')">すべて (${state.presets.length})</button>`;
+        const colorBtns = PRESET_COLOR_PALETTE.filter(c => isColorVisible(c.hex)).map(c => {
+          const cnt = counts[c.hex] || 0;
+          const title = getColorTabDisplayTitle(c.hex, c.label);
+          const isAct = recordPresetFilterColor === c.hex;
+          return `<button type="button" class="preset-filter-tab ${isAct ? 'active' : ''}" style="${isAct ? `border-color:${c.hex};` : ''}" onclick="setRecordPresetFilter('${c.hex}')"><span class="preset-tab-dot" style="background:${c.hex};"></span>${title} (${cnt})</button>`;
+        }).join('');
+        recTabs.innerHTML = allBtn + colorBtns;
+      }
+
+      const setTabs = document.getElementById('settingsPresetColorTabs');
+      if (setTabs) {
+        if (settingsPresetFilterColor !== 'all' && !isColorVisible(settingsPresetFilterColor)) {
+          settingsPresetFilterColor = 'all';
+        }
+        const allBtn = `<button type="button" class="preset-filter-tab ${settingsPresetFilterColor === 'all' ? 'active' : ''}" onclick="setSettingsPresetFilter('all')">すべて (${state.presets.length})</button>`;
+        const colorBtns = PRESET_COLOR_PALETTE.filter(c => isColorVisible(c.hex)).map(c => {
+          const cnt = counts[c.hex] || 0;
+          const title = getColorTabDisplayTitle(c.hex, c.label);
+          const isAct = settingsPresetFilterColor === c.hex;
+          return `<button type="button" class="preset-filter-tab ${isAct ? 'active' : ''}" style="${isAct ? `border-color:${c.hex};` : ''}" onclick="setSettingsPresetFilter('${c.hex}')"><span class="preset-tab-dot" style="background:${c.hex};"></span>${title} (${cnt})</button>`;
+        }).join('');
+        setTabs.innerHTML = allBtn + colorBtns;
+      }
+
+      renderColorTitleEditor();
     }
 
     function selectNewPresetColor(hex) {
