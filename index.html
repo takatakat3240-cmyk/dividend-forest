@@ -1186,6 +1186,21 @@
       background: rgba(30, 41, 59, 0.72);
     }
 
+    .history-modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
+    }
+    .history-modal-card .history-list {
+      max-height: 62vh;
+    }
+
   </style>
 </head>
 <body>
@@ -1562,13 +1577,14 @@
         <div id="contribList"></div>
       </div>
 
-      <div class="card">
-        <h3 class="card-title">
+      <div class="card water-trigger-card" style="margin:0;" onclick="openHistoryModal()" role="button" tabindex="0" aria-label="水やり履歴の窓を開く" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openHistoryModal();}">
+        <h3 class="card-title" style="margin-bottom:4px;">
           <span>📜 水やり履歴</span>
           <span id="historyCount" style="font-size:12px; color:#94a3b8;">0件</span>
         </h3>
-        <div id="historyList" class="history-list">
-          <div class="helper-text" style="text-align:center; padding:16px 0;">まだ記録がありません。最初の配当を記録しよう！</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span class="helper-text" style="margin:0;">タイトルをタップして履歴窓を開く（修正・削除）</span>
+          <span class="badge-pill" style="opacity:1; background:rgba(56,189,248,0.16); border-color:rgba(56,189,248,0.4); color:#7dd3fc;">開く ＋</span>
         </div>
       </div>
 
@@ -1765,6 +1781,21 @@
         <div class="input-row" style="grid-template-columns: 2fr 1fr; margin-bottom:0;">
           <input id="newPresetInput" type="text" class="field" placeholder="追加する銘柄名" />
           <button type="button" class="secondary-btn" onclick="addPreset()">＋ 追加</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="historyManagerModal" class="modal-backdrop hidden" onclick="closeHistoryModal(event)">
+      <div class="history-modal-card" onclick="event.stopPropagation()">
+        <h3 class="card-title" style="margin-bottom:10px;">
+          <span>📜 水やり履歴</span>
+          <span style="display:flex; align-items:center; gap:8px;">
+            <span id="historyModalCount" style="font-size:12px; color:#94a3b8;">0件</span>
+            <button type="button" class="del-btn" onclick="closeHistoryModal()">✕</button>
+          </span>
+        </h3>
+        <div id="historyList" class="history-list">
+          <div class="helper-text" style="text-align:center; padding:16px 0;">まだ記録がありません。最初の配当を記録しよう！</div>
         </div>
       </div>
     </div>
@@ -2459,6 +2490,8 @@
 
       const historyList = document.getElementById('historyList');
       document.getElementById('historyCount').textContent = `${state.records.length}件`;
+      const histModalCount = document.getElementById('historyModalCount');
+      if (histModalCount) histModalCount.textContent = `${state.records.length}件`;
       if (state.records.length === 0) {
         historyList.innerHTML = `<div class="helper-text" style="text-align:center; padding:16px 0;">まだ記録がありません。最初の配当を記録しよう！</div>`;
       } else {
@@ -2850,6 +2883,19 @@
         return `${y}-${m}-${d}`;
       }
       return getTodayInputValue();
+    }
+
+
+    function openHistoryModal() {
+      renderAll();
+      const modal = document.getElementById('historyManagerModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeHistoryModal(event) {
+      if (event && event.target && event.target.id !== 'historyManagerModal') return;
+      const modal = document.getElementById('historyManagerModal');
+      if (modal) modal.classList.add('hidden');
     }
 
     function openEditModal(index) {
