@@ -1201,238 +1201,6 @@
     .water-trigger-card:active {
       transform: scale(0.99);
     }
-    /* ===== 記録タイプ（3種類）===== */
-    .type-seg {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      background: rgba(2, 6, 23, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 13px;
-      padding: 4px;
-      margin-bottom: 8px;
-    }
-    .type-seg-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1px;
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      color: #94a3b8;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 2px;
-      cursor: pointer;
-      transition: all 0.15s;
-      line-height: 1.25;
-    }
-    .type-seg-btn .type-seg-icon { font-size: 15px; line-height: 1; }
-    .type-seg-btn .type-seg-sub { font-size: 9px; font-weight: 600; opacity: 0.7; }
-    .type-seg-btn.active { color: #f8fafc; }
-    .type-seg-btn.active[data-type="cash"] { background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.5); }
-    .type-seg-btn.active[data-type="reinvest"] { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.5); }
-    .type-seg-btn.active[data-type="contribution"] { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.5); }
-    .type-hint {
-      font-size: 11px;
-      line-height: 1.5;
-      color: #94a3b8;
-      margin: 0 0 10px 0;
-      padding: 6px 9px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.04);
-      border-left: 3px solid rgba(255, 255, 255, 0.18);
-    }
-
-    /* 折りたたみ見出し */
-    .collapse-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-      user-select: none;
-    }
-    .collapse-caret {
-      font-size: 11px;
-      color: #94a3b8;
-      transition: transform 0.18s;
-    }
-    .collapse-head.is-open .collapse-caret { transform: rotate(180deg); }
-    .collapse-body { margin-top: 10px; }
-
-    /* 3種類の成績 */
-    .stat-item { margin-bottom: 10px; }
-    .stat-item:last-child { margin-bottom: 0; }
-    .stat-line {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 3px;
-    }
-    .stat-name {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #e2e8f0;
-      min-width: 0;
-    }
-    .stat-name small { font-size: 9.5px; font-weight: 600; color: #94a3b8; }
-    .stat-amount {
-      font-size: 13px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: #f8fafc;
-      white-space: nowrap;
-    }
-    .stat-sub {
-      font-size: 10px;
-      color: #94a3b8;
-      font-weight: 600;
-      margin-top: 2px;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .stat-bar-bg {
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-      margin-top: 4px;
-    }
-    .stat-bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.35s ease;
-      min-width: 2px;
-    }
-    .type-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
-      flex: 0 0 auto;
-    }
-    .stat-total-box {
-      margin-top: 12px;
-      padding: 9px 11px;
-      border-radius: 11px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.26);
-    }
-    .stat-total-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #cbd5e1;
-    }
-    .stat-total-row + .stat-total-row { margin-top: 4px; }
-    .stat-total-row strong {
-      font-size: 12.5px;
-      color: #e0f2fe;
-      font-variant-numeric: tabular-nums;
-    }
-    .stat-note {
-      font-size: 10px;
-      color: #94a3b8;
-      line-height: 1.5;
-      margin-top: 6px;
-    }
-
-    /* 目標金額（種類別） */
-    .goal-type-row {
-      padding: 10px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .goal-type-row:first-child { border-top: none; padding-top: 0; }
-    .goal-type-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .goal-type-name {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #e2e8f0;
-    }
-    .goal-type-period {
-      font-size: 9.5px;
-      font-weight: 700;
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 999px;
-      padding: 1px 7px;
-      white-space: nowrap;
-    }
-    .goal-type-input-row {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 6px;
-      align-items: center;
-    }
-    .goal-type-input-row .field { padding: 8px 10px; font-size: 13px; }
-    .goal-type-input-row .chip-btn { padding: 7px 10px; font-size: 11px; }
-    .goal-type-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 3px 8px;
-      font-size: 10px;
-      font-weight: 600;
-      color: #94a3b8;
-      margin-top: 5px;
-    }
-    .goal-type-meta b { color: #e2e8f0; font-variant-numeric: tabular-nums; }
-
-    /* 履歴の種類フィルタ */
-    .hist-filter {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 9px;
-    }
-    .hist-filter .chip-btn { padding: 4px 9px; font-size: 10.5px; }
-    .type-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-size: 9px;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .type-badge.is-cash { background: rgba(251, 191, 36, 0.16); border: 1px solid rgba(251, 191, 36, 0.42); color: #fcd34d; }
-    .type-badge.is-reinvest { background: rgba(52, 211, 153, 0.16); border: 1px solid rgba(52, 211, 153, 0.42); color: #6ee7b7; }
-    .type-badge.is-contribution { background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.42); color: #7dd3fc; }
-    .history-memo {
-      font-size: 10px;
-      color: #94a3b8;
-      margin-top: 3px;
-      line-height: 1.4;
-      overflow-wrap: anywhere;
-    }
-    .contrib-split-head {
-      font-size: 11px;
-      font-weight: 700;
-      color: #cbd5e1;
-      margin: 2px 0 6px 0;
-    }
-
     /* 記録・履歴のトリガーカード共通レイアウト */
     .trigger-head {
       display: flex;
@@ -2065,40 +1833,12 @@
     <div id="tab-record" class="content-area">
       <div class="card water-trigger-card" style="margin:0;" onclick="openWaterRecordModal()" role="button" tabindex="0" aria-label="配当金で水やりする窓を開く" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWaterRecordModal();}">
         <div class="trigger-head">
-          <span class="trigger-title">🌱 記録して樹を育てる</span>
+          <span class="trigger-title">💧 配当金で水やりする</span>
           <span id="todayDateLabel" class="trigger-meta"></span>
         </div>
         <div class="trigger-foot">
-          <span class="trigger-hint">現金配当・再投資分配金・積立投資を記録</span>
+          <span class="trigger-hint">タップで入力窓を開く（銘柄・金額・日付）</span>
           <span class="trigger-open is-green">開く ＋</span>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:12px;">
-        <div class="collapse-head" onclick="toggleCollapse('perfCardBody', this)" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCollapse('perfCardBody', this);}">
-          <span class="trigger-title" style="font-size:13px;">📊 成績・目標達成率</span>
-          <span style="display:inline-flex; align-items:center; gap:6px;">
-            <span id="perfSummaryBadge" class="trigger-meta">未設定</span>
-            <span class="collapse-caret">▼</span>
-          </span>
-        </div>
-        <div id="perfCardBody" class="collapse-body hidden">
-          <div id="perfList"></div>
-          <div class="stat-total-box" id="perfTotalBox"></div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:12px;">
-        <div class="collapse-head" onclick="toggleCollapse('growthCardBody', this)" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCollapse('growthCardBody', this);}">
-          <span class="trigger-title" style="font-size:13px;">🌿 成長への貢献度</span>
-          <span style="display:inline-flex; align-items:center; gap:6px;">
-            <span id="growthSummaryBadge" class="trigger-meta">0pt</span>
-            <span class="collapse-caret">▼</span>
-          </span>
-        </div>
-        <div id="growthCardBody" class="collapse-body hidden">
-          <div id="growthContribList"></div>
-          <div class="stat-note" id="growthFormulaNote"></div>
         </div>
       </div>
 
@@ -2156,9 +1896,26 @@
 
     <div id="tab-settings" class="content-area hidden">
       <div class="card">
-        <h3 class="card-title">🎯 目標金額（年間）</h3>
-        <p class="helper-text" style="margin-top:0;">現金配当・再投資型分配金・積立投資それぞれの年間目標を設定できます。金額を入れて「変更」を押すか、下のボタンで加算してください。</p>
-        <div id="goalTypeList"></div>
+        <h3 class="card-title">🎯 目標金額（Lv.10 伝説の黄金樹ライン）</h3>
+        <p class="helper-text" style="margin-top:0;">ボタンをタップするたびに、現在の目標金額に加算されます。入力欄から直接変更することもできます。</p>
+        <div class="goal-now-row">
+          <span class="goal-now-label">いまの目標</span>
+          <span id="goalCurrentValue" class="goal-now-val">¥120,000</span>
+        </div>
+        <div class="preset-grid">
+          <button type="button" class="chip-btn goal-add-btn" onclick="addGoal(10000)">＋1万円</button>
+          <button type="button" class="chip-btn goal-add-btn" onclick="addGoal(50000)">＋5万円</button>
+          <button type="button" class="chip-btn goal-add-btn" onclick="addGoal(100000)">＋10万円</button>
+          <button type="button" class="chip-btn goal-add-btn" onclick="addGoal(500000)">＋50万円</button>
+          <button type="button" class="chip-btn goal-add-btn" onclick="addGoal(1000000)">＋100万円</button>
+        </div>
+        <div class="preset-grid" style="margin-bottom:8px;">
+          <button type="button" class="chip-btn goal-reset-btn" onclick="resetGoal()">↩️ 目標を0円にリセット</button>
+        </div>
+        <div class="input-row" style="grid-template-columns: 2fr 1fr; margin-bottom:0;">
+          <input id="goalInput" type="number" inputmode="numeric" class="field" placeholder="任意の目標金額 (円)" />
+          <button type="button" class="secondary-btn" onclick="applyCustomGoal()">変更</button>
+        </div>
       </div>
 
       <div class="card">
@@ -2269,25 +2026,12 @@
           <span>✏️ 履歴の修正</span>
           <button type="button" class="del-btn" onclick="closeEditModal()">✕</button>
         </h3>
-        <div class="type-seg" id="editTypeSeg">
-          <button type="button" class="type-seg-btn" data-type="cash" onclick="setEditRecordType('cash')">
-            <span class="type-seg-icon">💰</span><span>現金配当</span><span class="type-seg-sub">実り</span>
-          </button>
-          <button type="button" class="type-seg-btn" data-type="reinvest" onclick="setEditRecordType('reinvest')">
-            <span class="type-seg-icon">🌿</span><span>再投資分配金</span><span class="type-seg-sub">枝葉</span>
-          </button>
-          <button type="button" class="type-seg-btn" data-type="contribution" onclick="setEditRecordType('contribution')">
-            <span class="type-seg-icon">🌱</span><span>積立投資</span><span class="type-seg-sub">幹と根</span>
-          </button>
-        </div>
         <div style="font-size:11px; color:#94a3b8; margin-bottom:4px;">銘柄名</div>
         <input id="editStockInput" type="text" class="field" style="margin-bottom:8px;" placeholder="銘柄名" />
         <div style="font-size:11px; color:#94a3b8; margin-bottom:4px;">金額 (円)</div>
         <input id="editAmountInput" type="number" inputmode="numeric" class="field" style="margin-bottom:8px;" placeholder="金額 (円)" />
-        <div style="font-size:11px; color:#94a3b8; margin-bottom:4px;">日付</div>
-        <input id="editDateInput" type="date" class="field" style="margin-bottom:8px;" />
-        <div style="font-size:11px; color:#94a3b8; margin-bottom:4px;">メモ（任意）</div>
-        <input id="editMemoInput" type="text" class="field" placeholder="メモ" maxlength="120" />
+        <div style="font-size:11px; color:#94a3b8; margin-bottom:4px;">もらった日付</div>
+        <input id="editDateInput" type="date" class="field" />
         <div class="modal-actions">
           <button type="button" class="secondary-btn" onclick="closeEditModal()">キャンセル</button>
           <button type="button" class="primary-btn" style="padding:10px; font-size:13px;" onclick="saveEditedRecord()">保存する</button>
@@ -2302,25 +2046,6 @@
           <button type="button" class="del-btn" onclick="closeWaterRecordModal()">✕</button>
         </h3>
 
-        <div class="type-seg" id="recordTypeSeg">
-          <button type="button" class="type-seg-btn active" data-type="cash" onclick="setRecordType('cash')">
-            <span class="type-seg-icon">💰</span>
-            <span>現金配当</span>
-            <span class="type-seg-sub">実り</span>
-          </button>
-          <button type="button" class="type-seg-btn" data-type="reinvest" onclick="setRecordType('reinvest')">
-            <span class="type-seg-icon">🌿</span>
-            <span>再投資分配金</span>
-            <span class="type-seg-sub">枝葉</span>
-          </button>
-          <button type="button" class="type-seg-btn" data-type="contribution" onclick="setRecordType('contribution')">
-            <span class="type-seg-icon">🌱</span>
-            <span>積立投資</span>
-            <span class="type-seg-sub">幹と根</span>
-          </button>
-        </div>
-        <p class="type-hint" id="recordTypeHint"></p>
-
         <div id="recordPresetColorTabs" class="preset-filter-tabs"></div>
         <div id="presetChips" class="preset-grid"></div>
 
@@ -2329,22 +2054,17 @@
           <input id="amountInput" type="number" inputmode="numeric" class="field" placeholder="金額 (円)" />
         </div>
         <div class="input-row" style="grid-template-columns: 1fr;">
-          <input id="dateInput" type="date" class="field" aria-label="日付" />
+          <input id="dateInput" type="date" class="field" aria-label="もらった日付" />
         </div>
 
         <div class="quick-amounts">
           <button type="button" class="quick-btn" onclick="addQuickAmount(500)">+500円</button>
           <button type="button" class="quick-btn" onclick="addQuickAmount(1000)">+1,000円</button>
           <button type="button" class="quick-btn" onclick="addQuickAmount(3000)">+3,000円</button>
-          <button type="button" class="quick-btn" onclick="addQuickAmount(10000)">+10000円</button>
-          <button type="button" class="quick-btn" onclick="addQuickAmount(50000)">+50000円</button>
+          <button type="button" class="quick-btn" onclick="addQuickAmount(10000)">+1万円</button>
         </div>
 
-        <div class="input-row" style="grid-template-columns: 1fr; margin-bottom:10px;">
-          <input id="memoInput" type="text" class="field" placeholder="メモ（任意）例: 2026年 中間配当" maxlength="120" aria-label="メモ（任意）" />
-        </div>
-
-        <button type="button" id="recordSubmitBtn" class="primary-btn" onclick="recordDividend()">🌱 現金配当を記録して樹を育てる</button>
+        <button type="button" class="primary-btn" onclick="recordDividend()">🌱 配当を記録して樹を育てる</button>
       </div>
     </div>
 
@@ -2384,12 +2104,6 @@
             <button type="button" class="del-btn" onclick="closeHistoryModal()">✕</button>
           </span>
         </h3>
-        <div class="hist-filter" id="historyTypeFilter">
-          <button type="button" class="chip-btn active" data-tfilter="all" onclick="setHistoryTypeFilter('all')">すべて</button>
-          <button type="button" class="chip-btn" data-tfilter="cash" onclick="setHistoryTypeFilter('cash')">💰 現金配当</button>
-          <button type="button" class="chip-btn" data-tfilter="reinvest" onclick="setHistoryTypeFilter('reinvest')">🌿 再投資</button>
-          <button type="button" class="chip-btn" data-tfilter="contribution" onclick="setHistoryTypeFilter('contribution')">🌱 積立</button>
-        </div>
         <div id="historyList" class="history-list">
           <div class="helper-text" style="text-align:center; padding:16px 0;">まだ記録がありません。最初の配当を記録しよう！</div>
         </div>
@@ -2515,7 +2229,6 @@
 
     let state = {
       goal: 120000,
-      goals: { cash: 120000, reinvest: 0, contribution: 0 },
       timeMode: 'auto',
       seasonMode: 'auto',
       showCreatures: true,
@@ -2544,73 +2257,6 @@
       records: []
     };
 
-    /* ===== 記録タイプ定義（ここを変えれば重み・色・文言を後から調整できる） ===== */
-    const RECORD_TYPES = {
-      cash: {
-        key: 'cash',
-        label: '現金配当',
-        short: '現金',
-        icon: '💰',
-        color: '#fbbf24',
-        barColor: 'rgba(251, 191, 36, 0.85)',
-        hint: '株式などから実際に受け取った配当金。樹の「実り」になります。',
-        buttonLabel: '🌱 現金配当を記録して樹を育てる'
-      },
-      reinvest: {
-        key: 'reinvest',
-        label: '再投資型分配金',
-        short: '再投資',
-        icon: '🌿',
-        color: '#34d399',
-        barColor: 'rgba(52, 211, 153, 0.85)',
-        hint: '投資信託などで実際に発生して再投資された分配金。樹の「枝葉」になります（積立元本や値上がり益は含めません）。',
-        buttonLabel: '🌿 再投資分配金を記録して樹を育てる'
-      },
-      contribution: {
-        key: 'contribution',
-        label: '積立投資',
-        short: '積立',
-        icon: '🌱',
-        color: '#38bdf8',
-        barColor: 'rgba(56, 189, 248, 0.85)',
-        hint: 'オルカンなどの毎月の積立額。樹の「幹と根」になります。積立元本は配当・分配金の累計には含めません。',
-        buttonLabel: '🌱 積立を記録して樹を育てる'
-      }
-    };
-    const RECORD_TYPE_KEYS = ['cash', 'reinvest', 'contribution'];
-
-    /* 成長ポイントの重み（1円あたりのpt。あとから調整できる） */
-    const GROWTH_WEIGHTS = { cash: 1.0, reinvest: 0.8, contribution: 0.25 };
-
-    let currentRecordType = 'cash';
-    let goalEditType = 'cash';
-    let editRecordType = 'cash';
-    let historyTypeFilter = 'all';
-
-    function getRecordType(rec) {
-      const t = rec && rec.type;
-      return RECORD_TYPE_KEYS.includes(t) ? t : 'cash';
-    }
-
-    /** 既存データ・旧バックアップを新しい形へ安全に変換する */
-    function migrateState() {
-      const legacyGoal = Number(state.goal || 0);
-      const rawGoals = (state.goals && typeof state.goals === 'object') ? state.goals : null;
-      state.goals = {
-        cash: rawGoals && isFinite(Number(rawGoals.cash)) ? Math.max(0, Number(rawGoals.cash)) : legacyGoal,
-        reinvest: rawGoals && isFinite(Number(rawGoals.reinvest)) ? Math.max(0, Number(rawGoals.reinvest)) : 0,
-        contribution: rawGoals && isFinite(Number(rawGoals.contribution)) ? Math.max(0, Number(rawGoals.contribution)) : 0
-      };
-      // 旧goal（単一の目標金額）は現金配当の目標として引き継ぎ、既存の木の成長ラインを維持する
-      state.goal = state.goals.cash;
-      state.records = Array.isArray(state.records) ? state.records : [];
-      state.records.forEach(r => {
-        if (!RECORD_TYPE_KEYS.includes(r.type)) r.type = 'cash';
-        if (typeof r.memo !== 'string') r.memo = '';
-        r.amount = Number(r.amount || 0);
-      });
-    }
-
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -2620,7 +2266,6 @@
           state.presets = (Array.isArray(state.presets) ? state.presets : [])
             .map(normalizePresetItem)
             .filter(p => p && p.name);
-          migrateState();
           if (typeof state.showCreatures !== 'boolean') {
             state.showCreatures = true;
           }
@@ -3160,23 +2805,20 @@
     }
 
     function renderAll() {
-      const totals = getTotalsByType();
-      const earnTotal = totals.cash + totals.reinvest;   // 投資収益（配当＋再投資分配金）
-      const principalTotal = totals.contribution;        // 積立元本
-      const growthPoints = getGrowthPoints();            // 樹の成長判定に使うポイント
-      const { current, next, levels } = getCurrentLevelInfo(growthPoints);
-      const goalReached = Number(state.goal || 0) > 0 && totals.cash >= Number(state.goal);
+      const total = state.records.reduce((acc, r) => acc + Number(r.amount || 0), 0);
+      const { current, next, levels } = getCurrentLevelInfo(total);
+      const goalReached = state.goal > 0 && total >= state.goal;
 
       if (initializedLevelTracking) {
         if (current.lv > prevRenderedLevel) {
           showLevelUpBanner(
             `Lv.${current.lv}「${current.name}」に成長！`,
-            `仲間・景色も少しずつ育ってきたな（成長 ${Math.round(growthPoints).toLocaleString()}pt）`
+            `仲間・景色も少しずつ育ってきたぜ（累計 ¥${total.toLocaleString()}）`
           );
         } else if (goalReached && !prevGoalReached) {
           showLevelUpBanner(
             `🏆 目標 ¥${state.goal.toLocaleString()} 達成！`,
-            `現金配当がひとつの節目を超えたな。おつかれさん！`
+            `積み上げた配当がひとつの節目を超えたな。おつかれさん！`
           );
         }
       }
@@ -3186,7 +2828,7 @@
 
       let displayStage = current;
       if (previewStageLevel !== null) {
-        const foundPreview = levels.find(l => l.lv === previewStageLevel && growthPoints >= l.minAmount);
+        const foundPreview = levels.find(l => l.lv === previewStageLevel && total >= l.minAmount);
         if (foundPreview) {
           displayStage = foundPreview;
         } else {
@@ -3201,23 +2843,23 @@
       document.getElementById('levelTitle').textContent = isPreviewing
         ? `👁️ Lv.${displayStage.lv} ${displayStage.name}（表示中 / 現在Lv.${current.lv}）`
         : `Lv.${current.lv} ${current.name}`;
-      document.getElementById('totalAmount').textContent = `¥${earnTotal.toLocaleString()}`;
+      document.getElementById('totalAmount').textContent = `¥${total.toLocaleString()}`;
 
       if (next) {
         const span = Math.max(1, next.minAmount - current.minAmount);
-        const prog = Math.min(100, Math.max(0, ((growthPoints - current.minAmount) / span) * 100));
+        const prog = Math.min(100, Math.max(0, ((total - current.minAmount) / span) * 100));
         document.getElementById('progressFill').style.width = `${prog}%`;
-        document.getElementById('nextLevelLabel').textContent = `次の成長まで: ${Math.max(0, Math.round(next.minAmount - growthPoints)).toLocaleString()}pt`;
+        document.getElementById('nextLevelLabel').textContent = `次の成長まで: ¥${Math.max(0, next.minAmount - total).toLocaleString()}`;
       } else {
         document.getElementById('progressFill').style.width = `100%`;
         document.getElementById('nextLevelLabel').textContent = `最高ランク到達！`;
       }
 
-      const cashAch = getAchievement('cash', totals);
-      if (cashAch.pct !== null) {
-        document.getElementById('goalPercentLabel').textContent = `現金配当 目標達成率: ${Math.min(999, cashAch.pct)}%`;
+      if (Number(state.goal || 0) > 0) {
+        const goalPct = Math.min(999, Math.round((total / Number(state.goal)) * 100));
+        document.getElementById('goalPercentLabel').textContent = `目標達成率: ${goalPct}%`;
       } else {
-        document.getElementById('goalPercentLabel').textContent = '現金配当の目標: 未設定';
+        document.getElementById('goalPercentLabel').textContent = '目標: 未設定';
       }
 
       const milestoneBox = document.getElementById('goalMilestoneBox');
@@ -3226,8 +2868,8 @@
       if (milestoneBox && milestoneText && excessLabel) {
         if (goalReached) {
           milestoneBox.classList.remove('hidden');
-          const excess = totals.cash - Number(state.goal);
-          milestoneText.textContent = `🏆 現金配当の目標達成（¥${Number(state.goal).toLocaleString()}突破）`;
+          const excess = total - state.goal;
+          milestoneText.textContent = `🏆 目標達成（¥${state.goal.toLocaleString()}突破）`;
           excessLabel.textContent = excess > 0 ? `+¥${excess.toLocaleString()} 積み上げ中` : 'ぴったり到達！';
         } else {
           milestoneBox.classList.add('hidden');
@@ -3251,8 +2893,7 @@
 
       const contribCard = document.getElementById('contribCard');
       const contribList = document.getElementById('contribList');
-      const allTotal = totals.cash + totals.reinvest + totals.contribution;
-      if (state.records.length > 0 && allTotal > 0) {
+      if (state.records.length > 0 && total > 0) {
         contribCard.classList.remove('hidden');
         const map = {};
         state.records.forEach(r => {
@@ -3262,7 +2903,7 @@
         const colorMap = getPresetColorMap();
         const sorted = Object.entries(map).sort((a, b) => b[1] - a[1]);
         contribList.innerHTML = sorted.map(([name, val]) => {
-          const pct = Math.round((val / allTotal) * 100);
+          const pct = Math.round((val / total) * 100);
           const barColor = colorMap[name] || '#38bdf8';
           return `
             <div class="contrib-item">
@@ -3284,29 +2925,16 @@
       document.getElementById('historyCount').textContent = `${state.records.length}件`;
       const histModalCount = document.getElementById('historyModalCount');
       if (histModalCount) histModalCount.textContent = `${state.records.length}件`;
-      document.querySelectorAll('#historyTypeFilter .chip-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.tfilter === historyTypeFilter);
-      });
-
-      const visibleEntries = state.records
-        .map((r, origIdx) => ({ r, origIdx }))
-        .filter(({ r }) => historyTypeFilter === 'all' || getRecordType(r) === historyTypeFilter)
-        .reverse();
-
       if (state.records.length === 0) {
         historyList.innerHTML = `<div class="helper-text" style="text-align:center; padding:16px 0;">まだ記録がありません。最初の配当を記録しよう！</div>`;
-      } else if (visibleEntries.length === 0) {
-        historyList.innerHTML = `<div class="helper-text" style="text-align:center; padding:16px 0;">この種類の記録はまだありません。</div>`;
       } else {
-        historyList.innerHTML = visibleEntries.map(({ r, origIdx }) => {
-          const t = RECORD_TYPES[getRecordType(r)];
-          const memoHtml = r.memo ? `<div class="history-memo">📝 ${String(r.memo).replace(/</g, '&lt;')}</div>` : '';
+        historyList.innerHTML = state.records.slice().reverse().map((r, revIdx) => {
+          const origIdx = state.records.length - 1 - revIdx;
           return `
             <div class="history-item">
               <div class="history-meta">
-                <span class="history-stock">${String(r.stock || '').replace(/</g, '&lt;')} <span class="type-badge is-${t.key}">${t.icon} ${t.short}</span></span>
+                <span class="history-stock">${r.stock}</span>
                 <span class="history-date">${r.date}</span>
-                ${memoHtml}
               </div>
               <div class="history-right">
                 <span class="history-val">+¥${Number(r.amount).toLocaleString()}</span>
@@ -3319,10 +2947,10 @@
       }
 
       document.getElementById('dexGoalCaption').textContent = Number(state.goal || 0) > 0
-        ? `現金配当の年間目標: ¥${Number(state.goal).toLocaleString()}`
-        : '現金配当の目標: 未設定';
+        ? `目標: ¥${Number(state.goal).toLocaleString()}`
+        : '目標: 未設定';
       document.getElementById('dexList').innerHTML = levels.map(l => {
-        const unlocked = growthPoints >= l.minAmount;
+        const unlocked = total >= l.minAmount;
         const isShownNow = unlocked && displayStage.lv === l.lv;
         const creatureText = state.showCreatures ? l.creature : `${l.creature}（現在：設定で非表示中）`;
         const statusTag = !unlocked
@@ -3338,16 +2966,16 @@
                 <span style="font-size:13px; font-weight:700; color:#f8fafc;">Lv.${l.lv} ${l.name}</span>
                 ${statusTag}
               </div>
-              <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">解放条件: ${l.minAmount.toLocaleString()}pt〜</div>
+              <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">解放条件: ¥${l.minAmount.toLocaleString()}〜</div>
               <div style="font-size:11px; color:#fbbf24; margin-top:2px;">仲間: ${creatureText}</div>
             </div>
           </div>
         `;
       }).join('');
 
-      renderGoalTypeList();
-      renderPerformanceCard(totals, earnTotal, principalTotal);
-      renderGrowthContribCard(growthPoints);
+      document.getElementById('goalInput').value = state.goal;
+      const goalNowValEl = document.getElementById('goalCurrentValue');
+      if (goalNowValEl) goalNowValEl.textContent = `¥${Number(state.goal || 0).toLocaleString()}`;
       const topBadgesEl = document.getElementById('topStatusBadges');
       const bottomHudEl = document.querySelector('.stage-hud-bottom');
       const stageWrapEl = document.getElementById('stageWrapper');
@@ -3431,166 +3059,6 @@
         }).join('');
         attachPresetLongPressSort(presetListEl);
       }
-    }
-
-    /* ===== 折りたたみ ===== */
-    function toggleCollapse(bodyId, headEl) {
-      const body = document.getElementById(bodyId);
-      if (!body) return;
-      const willShow = body.classList.contains('hidden');
-      body.classList.toggle('hidden', !willShow);
-      if (headEl) {
-        headEl.classList.toggle('is-open', willShow);
-        headEl.setAttribute('aria-expanded', willShow ? 'true' : 'false');
-      }
-    }
-
-    /* ===== 目標金額（3種類）の編集UI ===== */
-    function renderGoalTypeList() {
-      const box = document.getElementById('goalTypeList');
-      if (!box) return;
-      if (!state.goals) state.goals = { cash: 0, reinvest: 0, contribution: 0 };
-      const totals = getTotalsByType();
-
-      box.innerHTML = RECORD_TYPE_KEYS.map(k => {
-        const t = RECORD_TYPES[k];
-        const goal = Number(state.goals[k] || 0);
-        const val = totals[k];
-        const pct = goal > 0 ? Math.round((val / goal) * 100) : null;
-        const monthlyGoal = goal > 0 ? Math.round(goal / 12) : 0;
-        const monthlyNow = Math.round(val / 12);
-        const metaRight = k === 'contribution'
-          ? `元本 ${val > 0 ? `¥${val.toLocaleString()}` : '¥0'}`
-          : `累計 ${val > 0 ? `¥${val.toLocaleString()}` : '¥0'}`;
-        return `
-          <div class="goal-type-row">
-            <div class="goal-type-head">
-              <span class="goal-type-name">
-                <span class="type-dot" style="background:${t.color};"></span>${t.icon} ${t.label}
-              </span>
-              <span class="goal-type-period">年間目標</span>
-            </div>
-            <div class="goal-type-input-row">
-              <input id="goalInput_${k}" type="number" inputmode="numeric" class="field" value="${goal || ''}" placeholder="0（未設定）" />
-              <button type="button" class="chip-btn goal-add-btn" onclick="applyCustomGoal('${k}')">変更</button>
-              <button type="button" class="chip-btn goal-reset-btn" onclick="resetGoal('${k}')">0</button>
-            </div>
-            <div class="preset-grid" style="margin:6px 0 0 0;">
-              <button type="button" class="chip-btn goal-add-btn" onclick="addGoal(10000, '${k}')">＋1万</button>
-              <button type="button" class="chip-btn goal-add-btn" onclick="addGoal(50000, '${k}')">＋5万</button>
-              <button type="button" class="chip-btn goal-add-btn" onclick="addGoal(100000, '${k}')">＋10万</button>
-              <button type="button" class="chip-btn goal-add-btn" onclick="addGoal(500000, '${k}')">＋50万</button>
-            </div>
-            <div class="goal-type-meta">
-              <span>月あたり目安 <b>¥${monthlyGoal.toLocaleString()}</b> / 現在 <b>¥${monthlyNow.toLocaleString()}</b></span>
-              <span>${metaRight}${pct === null ? '' : ` ・ 達成率 <b>${pct}%</b>`}</span>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    /* ===== 成績・目標達成率カード ===== */
-    function renderPerformanceCard(totals, earnTotal, principalTotal) {
-      const listEl = document.getElementById('perfList');
-      const totalBox = document.getElementById('perfTotalBox');
-      const badge = document.getElementById('perfSummaryBadge');
-      if (!listEl || !totalBox) return;
-
-      const cashAch = getAchievement('cash', totals);
-      const reAch = getAchievement('reinvest', totals);
-      const conAch = getAchievement('contribution', totals);
-
-      const row = (k, val, ach, noteLabel) => {
-        const t = RECORD_TYPES[k];
-        const pctText = ach.pct === null ? '目標未設定' : `達成率 ${ach.pct}%`;
-        const barW = ach.pct === null ? 0 : Math.min(100, Math.max(0, ach.pct));
-        const remainText = ach.pct === null
-          ? noteLabel
-          : (ach.remaining > 0 ? `あと ¥${ach.remaining.toLocaleString()}` : '目標クリア！');
-        return `
-          <div class="stat-item">
-            <div class="stat-line">
-              <span class="stat-name"><span class="type-dot" style="background:${t.color};"></span>${t.icon} ${t.label}</span>
-              <span class="stat-amount">¥${Number(val || 0).toLocaleString()}</span>
-            </div>
-            <div class="stat-bar-bg">
-              <div class="stat-bar-fill" style="width:${barW}%; background:${t.barColor};"></div>
-            </div>
-            <div class="stat-sub">
-              <span>${pctText}</span>
-              <span>${remainText}</span>
-            </div>
-          </div>
-        `;
-      };
-
-      listEl.innerHTML =
-        row('cash', totals.cash, cashAch, '年間目標を設定できます') +
-        row('reinvest', totals.reinvest, reAch, '年間目標を設定できます') +
-        row('contribution', totals.contribution, conAch, '積立元本（配当ではありません）');
-
-      const earnGoal = getAnnualGoal('cash') + getAnnualGoal('reinvest');
-      const earnPct = earnGoal > 0 ? Math.round((earnTotal / earnGoal) * 100) : null;
-      totalBox.innerHTML = `
-        <div class="stat-total-row"><span>🍎 投資収益の合計（現金配当＋再投資分配金）</span><strong>¥${earnTotal.toLocaleString()}</strong></div>
-        <div class="stat-total-row"><span>🏦 積立元本の合計（収益とは別枠）</span><strong>¥${principalTotal.toLocaleString()}</strong></div>
-        <div class="stat-total-row"><span>🌳 樹の成長ポイント</span><strong>${Math.round(getGrowthPoints()).toLocaleString()}pt</strong></div>
-        <div class="stat-note">収益と元本は別物として集計しています。積立元本は配当・分配金の累計には含めていません。${earnPct === null ? '' : `（収益の合計は年間目標の ${earnPct}%）`}</div>
-      `;
-
-      if (badge) {
-        const doneCount = [cashAch, reAch, conAch].filter(a => a.pct !== null && a.pct >= 100).length;
-        const setCount = [cashAch, reAch, conAch].filter(a => a.pct !== null).length;
-        badge.textContent = setCount === 0 ? '目標未設定' : `${doneCount}/${setCount} 達成`;
-      }
-    }
-
-    /* ===== 成長への貢献度カード ===== */
-    function renderGrowthContribCard(growthPoints) {
-      const listEl = document.getElementById('growthContribList');
-      const noteEl = document.getElementById('growthFormulaNote');
-      const badge = document.getElementById('growthSummaryBadge');
-      if (!listEl) return;
-
-      const totals = getTotalsByType();
-      const parts = RECORD_TYPE_KEYS.map(k => ({
-        key: k,
-        pt: totals[k] * (GROWTH_WEIGHTS[k] || 0),
-        money: totals[k]
-      }));
-      const sumPt = parts.reduce((a, b) => a + b.pt, 0);
-
-      const roleLabels = {
-        cash: '果実（実り）',
-        reinvest: '枝葉',
-        contribution: '幹と根'
-      };
-
-      listEl.innerHTML = parts.map(p => {
-        const t = RECORD_TYPES[p.key];
-        const pct = sumPt > 0 ? Math.round((p.pt / sumPt) * 100) : 0;
-        return `
-          <div class="stat-item">
-            <div class="stat-line">
-              <span class="stat-name"><span class="type-dot" style="background:${t.color};"></span>${t.icon} ${t.label} <small>→ ${roleLabels[p.key]}</small></span>
-              <span class="stat-amount">${Math.round(p.pt).toLocaleString()}pt</span>
-            </div>
-            <div class="stat-bar-bg">
-              <div class="stat-bar-fill" style="width:${pct}%; background:${t.barColor};"></div>
-            </div>
-            <div class="stat-sub">
-              <span>貢献度 ${pct}%</span>
-              <span>¥${Number(p.money || 0).toLocaleString()} × ${GROWTH_WEIGHTS[p.key]}</span>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      if (noteEl) {
-        noteEl.textContent = `成長ポイント = 現金配当×${GROWTH_WEIGHTS.cash} + 再投資分配金×${GROWTH_WEIGHTS.reinvest} + 積立投資×${GROWTH_WEIGHTS.contribution}（合計 ${Math.round(sumPt).toLocaleString()}pt）。重みは1カ所の設定で変更できます。`;
-      }
-      if (badge) badge.textContent = `${Math.round(growthPoints).toLocaleString()}pt`;
     }
 
     let summaryPeriodMode = 'month';
@@ -3829,7 +3297,6 @@
         dateInputEl.value = getTodayInputValue();
       }
       renderPresetColorTabs();
-      renderRecordTypeUI();
       modal.classList.remove('hidden');
       setTimeout(() => {
         const stockEl = document.getElementById('stockInput');
@@ -3843,76 +3310,6 @@
       if (modal) modal.classList.add('hidden');
     }
 
-    /* ===== 記録タイプ切替 ===== */
-    function setRecordType(type) {
-      if (!RECORD_TYPE_KEYS.includes(type)) return;
-      currentRecordType = type;
-      renderRecordTypeUI();
-    }
-
-    function setEditRecordType(type) {
-      if (!RECORD_TYPE_KEYS.includes(type)) return;
-      editRecordType = type;
-      renderEditTypeUI();
-    }
-
-    function setHistoryTypeFilter(type) {
-      if (type !== 'all' && !RECORD_TYPE_KEYS.includes(type)) return;
-      historyTypeFilter = type;
-      renderAll();
-    }
-
-    function renderRecordTypeUI() {
-      const t = RECORD_TYPES[currentRecordType];
-      document.querySelectorAll('#recordTypeSeg .type-seg-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.type === currentRecordType);
-      });
-      const hintEl = document.getElementById('recordTypeHint');
-      if (hintEl) hintEl.textContent = t.hint;
-      const btn = document.getElementById('recordSubmitBtn');
-      if (btn) btn.textContent = t.buttonLabel;
-      const amountEl = document.getElementById('amountInput');
-      if (amountEl) amountEl.placeholder = currentRecordType === 'contribution' ? '積立額 (円)' : '金額 (円)';
-      const dateEl = document.getElementById('dateInput');
-      if (dateEl) dateEl.setAttribute('aria-label', currentRecordType === 'contribution' ? '積立日' : '受け取った日付');
-    }
-
-    function renderEditTypeUI() {
-      document.querySelectorAll('#editTypeSeg .type-seg-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.type === editRecordType);
-      });
-    }
-
-    /* ===== 集計（種類別） ===== */
-    function getTotalsByType() {
-      const totals = { cash: 0, reinvest: 0, contribution: 0 };
-      state.records.forEach(r => {
-        totals[getRecordType(r)] += Number(r.amount || 0);
-      });
-      return totals;
-    }
-
-    /** 樹の成長ポイント（配当・分配金・積立を重み付けして合算） */
-    function getGrowthPoints() {
-      const totals = getTotalsByType();
-      return RECORD_TYPE_KEYS.reduce((acc, k) => acc + totals[k] * (GROWTH_WEIGHTS[k] || 0), 0);
-    }
-
-    /** 目標を年額換算した値（現金配当の目標は旧state.goalと同期） */
-    function getAnnualGoal(type) {
-      const raw = Number((state.goals && state.goals[type]) || 0);
-      return raw > 0 ? raw : 0;
-    }
-
-    function getAchievement(type, totalsOverride) {
-      const totals = totalsOverride || getTotalsByType();
-      const goal = getAnnualGoal(type);
-      if (goal <= 0) return { goal: 0, pct: null, remaining: null };
-      const val = totals[type] || 0;
-      const pct = Math.round((val / goal) * 100);
-      return { goal, pct, remaining: Math.max(0, goal - val) };
-    }
-
     function recordDividend() {
       const stock = document.getElementById('stockInput').value.trim() || '配当金';
       const amount = Number(document.getElementById('amountInput').value);
@@ -3924,26 +3321,10 @@
       const now = new Date();
       const fallbackDate = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')}`;
       const dateStr = rawDate ? rawDate.replace(/-/g, '/') : fallbackDate;
-      const memoEl = document.getElementById('memoInput');
-      const memo = memoEl ? memoEl.value.trim().slice(0, 120) : '';
-
-      // 同じ内容（種類・銘柄・金額・日付）の二重登録を防ぐ
-      const dup = state.records.find(r =>
-        getRecordType(r) === currentRecordType &&
-        String(r.stock || '') === stock &&
-        Number(r.amount || 0) === amount &&
-        String(r.date || '') === dateStr
-      );
-      if (dup) {
-        showToast('⚠️ 同じ内容がすでに登録されています');
-        return;
-      }
-
-      state.records.push({ type: currentRecordType, stock, amount, date: dateStr, memo });
+      state.records.push({ stock, amount, date: dateStr });
       saveState();
 
       document.getElementById('amountInput').value = '';
-      if (memoEl) memoEl.value = '';
       document.getElementById('dateInput').value = getTodayInputValue();
       closeWaterRecordModal();
       renderAll();
@@ -3952,7 +3333,7 @@
       if (state.androidOptimized && navigator.vibrate) {
         try { navigator.vibrate(18); } catch (_) {}
       }
-      showToast(`${RECORD_TYPES[currentRecordType].icon} ${stock} +¥${amount.toLocaleString()} を記録したよ！`);
+      showToast(`💧 ${stock} +¥${amount.toLocaleString()} を記録したよ！`);
     }
 
     let editingRecordIndex = null;
@@ -3986,13 +3367,9 @@
       const rec = state.records[index];
       if (!rec) return;
       editingRecordIndex = index;
-      editRecordType = getRecordType(rec);
       document.getElementById('editStockInput').value = rec.stock || '';
       document.getElementById('editAmountInput').value = Number(rec.amount || 0);
       document.getElementById('editDateInput').value = toDateInputValue(rec.date);
-      const editMemoEl = document.getElementById('editMemoInput');
-      if (editMemoEl) editMemoEl.value = rec.memo || '';
-      renderEditTypeUI();
       document.getElementById('editModal').classList.remove('hidden');
     }
 
@@ -4011,29 +3388,11 @@
         return;
       }
       const dateStr = rawDate ? rawDate.replace(/-/g, '/') : state.records[editingRecordIndex].date;
-      const editMemoEl = document.getElementById('editMemoInput');
-      const memo = editMemoEl ? editMemoEl.value.trim().slice(0, 120) : '';
-
-      // 修正後に他行とまったく同じ内容にならないかチェック（二重登録の防止）
-      const dup = state.records.some((r, i) =>
-        i !== editingRecordIndex &&
-        getRecordType(r) === editRecordType &&
-        String(r.stock || '') === stock &&
-        Number(r.amount || 0) === amount &&
-        String(r.date || '') === dateStr
-      );
-      if (dup) {
-        showToast('⚠️ 同じ内容の記録がすでにあります');
-        return;
-      }
-
       state.records[editingRecordIndex] = {
         ...state.records[editingRecordIndex],
-        type: editRecordType,
         stock,
         amount,
-        date: dateStr,
-        memo
+        date: dateStr
       };
       saveState();
       closeEditModal();
@@ -4055,51 +3414,34 @@
       showToast(state.androidOptimized ? '🤖 Androidスマホ向けに最適化したぜ' : '💻 標準表示に切り替えたぜ');
     }
 
-    function setGoal(val, silent = false, type = null) {
-      const targetType = type || goalEditType || 'cash';
-      const num = Math.max(0, Number(val || 0));
-      if (!state.goals) state.goals = { cash: 0, reinvest: 0, contribution: 0 };
-      state.goals[targetType] = num;
-      // 現金配当の目標は、樹の成長ライン計算に使う state.goal と同期させる
-      if (targetType === 'cash') state.goal = num;
+    function setGoal(val, silent = false) {
+      state.goal = val;
       saveState();
       renderAll();
       if (!silent) {
-        showToast(`🎯 ${RECORD_TYPES[targetType].label}の年間目標を ¥${num.toLocaleString()} にしました`);
+        showToast(`🎯 目標を ¥${val.toLocaleString()} に設定しました`);
       }
     }
 
-    function setGoalEditType(type) {
-      if (!RECORD_TYPE_KEYS.includes(type)) return;
-      goalEditType = type;
+    function addGoal(val) {
+      const next = Math.max(0, Number(state.goal || 0) + Number(val || 0));
+      state.goal = next;
+      saveState();
       renderAll();
-      const el = document.getElementById(`goalInput_${type}`);
-      if (el) el.focus();
+      showToast(`＋¥${Number(val).toLocaleString()} → 目標 ¥${next.toLocaleString()}`);
     }
 
-    function addGoal(val, type = null) {
-      const targetType = type || goalEditType || 'cash';
-      const current = Number((state.goals && state.goals[targetType]) || 0);
-      const next = Math.max(0, current + Number(val || 0));
-      setGoal(next, true, targetType);
-      showToast(`＋¥${Number(val).toLocaleString()} → ${RECORD_TYPES[targetType].label} 目標 ¥${next.toLocaleString()}`);
+    function resetGoal() {
+      state.goal = 0;
+      saveState();
+      renderAll();
+      showToast('↩️ 目標金額を ¥0 にリセットしました');
     }
 
-    function resetGoal(type = null) {
-      const targetType = type || goalEditType || 'cash';
-      setGoal(0, true, targetType);
-      showToast(`↩️ ${RECORD_TYPES[targetType].label}の目標を ¥0 にリセットしました`);
-    }
-
-    function applyCustomGoal(type = null) {
-      const targetType = type || goalEditType || 'cash';
-      const el = document.getElementById(`goalInput_${targetType}`) || document.getElementById('goalInput');
-      const val = Number(el ? el.value : 0);
+    function applyCustomGoal() {
+      const val = Number(document.getElementById('goalInput').value);
       if (val >= 1000) {
-        setGoal(val, false, targetType);
-      } else if (val === 0) {
-        setGoal(0, true, targetType);
-        showToast(`↩️ ${RECORD_TYPES[targetType].label}の目標を ¥0 にしました`);
+        setGoal(val);
       } else {
         showToast('⚠️ 1,000円以上を入力してね');
       }
@@ -4558,13 +3900,9 @@
       const base = Math.round(getGoalBase() * 0.92);
       const year = new Date().getFullYear();
       state.records = [
-        { type: 'cash', stock: 'NTT', amount: Math.round(base * 0.25), date: `${year}/03/15`, memo: '中間配当' },
-        { type: 'cash', stock: '三菱HCキャピタル', amount: Math.round(base * 0.35), date: `${year}/06/20`, memo: '期末配当' },
-        { type: 'cash', stock: 'JT', amount: Math.round(base * 0.40), date: `${year}/09/18`, memo: '中間配当' },
-        { type: 'reinvest', stock: 'オルカン', amount: Math.round(base * 0.12), date: `${year}/04/25`, memo: '再投資分配金' },
-        { type: 'reinvest', stock: '楽天SCHD', amount: Math.round(base * 0.09), date: `${year}/07/25`, memo: '再投資分配金' },
-        { type: 'contribution', stock: 'オルカン', amount: 33333, date: `${year}/01/25`, memo: '毎月積立' },
-        { type: 'contribution', stock: 'オルカン', amount: 33333, date: `${year}/02/25`, memo: '毎月積立' }
+        { stock: 'NTT', amount: Math.round(base * 0.25), date: `${year}/03/15` },
+        { stock: '三菱HCキャピタル', amount: Math.round(base * 0.35), date: `${year}/06/20` },
+        { stock: 'JT', amount: Math.round(base * 0.40), date: `${year}/09/18` }
       ];
       saveState();
       renderAll();
@@ -4574,7 +3912,7 @@
     }
 
     function resetAllData() {
-      if (!confirm('現金配当・再投資分配金・積立投資の記録をすべて消去して、最初の種に戻しますか？')) return;
+      if (!confirm('すべての配当記録を消去して、最初の種（0円）に戻しますか？')) return;
       state.records = [];
       saveState();
       renderAll();
@@ -4608,8 +3946,6 @@
           if (parsed && Array.isArray(parsed.records)) {
             state = { ...state, ...parsed };
             if (typeof state.showCreatures !== 'boolean') state.showCreatures = true;
-            // 旧形式のバックアップ（種類・メモ・種類別目標がない）も安全に受け入れる
-            migrateState();
             saveState();
             renderAll();
             showToast('📥 バックアップから復元しました！');
