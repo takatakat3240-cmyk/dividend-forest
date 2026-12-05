@@ -1,17 +1,16 @@
 {
   "name": "配当の樹 - Dividend Forest",
   "short_name": "配当の樹",
-  "description": "配当金を受け取るたびに木と自然が育つ癒やし系資産管理アプリ",
+  "description": "もらった配当金で小さな島に樹を育てる配当記録アプリ",
   "start_url": "./index.html",
-  "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#090d16",
   "theme_color": "#0f172a",
+  "orientation": "portrait",
   "icons": [
     {
       "src": "./icon.svg",
-      "sizes": "192x192 512x512 any",
+      "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
