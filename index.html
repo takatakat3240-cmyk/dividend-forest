@@ -56,7 +56,7 @@
     .stage-wrapper {
       position: relative;
       width: 100%;
-      height: 350px;
+      height: 310px;
       overflow: hidden;
       border-bottom-left-radius: 26px;
       border-bottom-right-radius: 26px;
@@ -707,115 +707,382 @@
       flex-direction: column;
       gap: 8px;
     }
-  </style>
+  
+    @keyframes swayGentle {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(1.3deg); }
+    }
+    @keyframes treeTapBounce {
+      0% { transform: scale(1, 1); }
+      30% { transform: scale(1.05, 0.95); }
+      60% { transform: scale(0.98, 1.03); }
+      100% { transform: scale(1, 1); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes cloudDrift {
+      0% { transform: translateX(-14px); }
+      50% { transform: translateX(14px); }
+      100% { transform: translateX(-14px); }
+    }
+    @keyframes twinkleStar {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    @keyframes waterDropFall {
+      0% { opacity: 1; transform: translateY(-42px) scale(0.85); }
+      80% { opacity: 1; transform: translateY(10px) scale(1.1); }
+      100% { opacity: 0; transform: translateY(20px) scale(0.3); }
+    }
+    @keyframes rippleExpand {
+      0% { transform: scale(0.6); opacity: 0.75; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.8; filter: drop-shadow(0 0 4px rgba(253, 224, 71, 0.75)); }
+      50% { opacity: 1; filter: drop-shadow(0 0 12px rgba(253, 224, 71, 1)); }
+    }
+    @keyframes auraPulse {
+      0%, 100% { opacity: 0.25; transform: scale(0.96); }
+      50% { opacity: 0.55; transform: scale(1.04); }
+    }
+    .tree-sway { transform-origin: 200px 236px; animation: swayGentle 5.5s ease-in-out infinite; }
+    .tree-tapped { transform-origin: 200px 236px; animation: treeTapBounce 0.55s ease-out; }
+    .bird-float { animation: floatSlow 4s ease-in-out infinite; }
+    .cloud-drift { animation: cloudDrift 15s ease-in-out infinite; }
+    .star-twinkle { animation: twinkleStar 3s ease-in-out infinite; }
+    .fruit-glow { animation: glowPulse 3s ease-in-out infinite; }
+    .legend-aura { transform-origin: 200px 140px; animation: auraPulse 4s ease-in-out infinite; }
+    .water-drop-anim { animation: waterDropFall 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; }
+    .ripple-anim { transform-origin: 200px 255px; animation: rippleExpand 1.3s ease-out forwards; }
+
+    #forestSvg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      object-position: center 36%;
+      padding-bottom: 42px;
+    }
+
+</style>
 </head>
 <body>
   <div class="app-shell">
     <div id="toast" class="toast">通知</div>
 
-    <!-- Scenic Canvas Area -->
     <div id="stageWrapper" class="stage-wrapper sky-evening-winter">
       <div class="stage-hud-top">
         <span id="sceneBadge" class="badge-pill">🕒 自動・冬 / 夜</span>
-        <span id="creatureBadge" class="badge-pill">🌱 生き物: 0種</span>
+        <span id="creatureBadge" class="badge-pill">🐾 仲間: あり</span>
       </div>
 
       <div id="particleLayer" class="particle-layer"></div>
 
-      <!-- SVG Illustration -->
-      <svg id="forestSvg" viewBox="0 0 400 350" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95" />
-            <stop offset="55%" stop-color="#fde047" stop-opacity="0.35" />
-            <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
-          </radialGradient>
-          <radialGradient id="auroraGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#a855f7" stop-opacity="0.45" />
-            <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.25" />
-            <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
-          </radialGradient>
-          <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop id="oceanStop1" offset="0%" stop-color="#1e3a8a" />
-            <stop id="oceanStop2" offset="100%" stop-color="#090d16" />
-          </linearGradient>
-        </defs>
+      <svg id="forestSvg" viewBox="0 0 400 280" class="w-full h-auto block">
+          <defs>
+            <!-- 空のグラデーション -->
+            <linearGradient id="skyMorning" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#4a7c9b" />
+              <stop offset="48%" stop-color="#8ecae6" />
+              <stop offset="82%" stop-color="#f7cad0" />
+              <stop offset="100%" stop-color="#ffe5b4" />
+            </linearGradient>
+            <linearGradient id="skyDay" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1d70b8" />
+              <stop offset="50%" stop-color="#56b4e9" />
+              <stop offset="100%" stop-color="#b3e5fc" />
+            </linearGradient>
+            <linearGradient id="skyEvening" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1e294b" />
+              <stop offset="45%" stop-color="#58426d" />
+              <stop offset="78%" stop-color="#c46d6e" />
+              <stop offset="100%" stop-color="#f2a663" />
+            </linearGradient>
+            <linearGradient id="skyNight" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#050814" />
+              <stop offset="50%" stop-color="#0f172a" />
+              <stop offset="100%" stop-color="#1e293b" />
+            </linearGradient>
 
-        <!-- Stars (Night) -->
-        <g id="starsGroup" opacity="0">
-          <circle cx="45" cy="40" r="1.4" fill="#fff" />
-          <circle cx="95" cy="25" r="1.8" fill="#fef08a" />
-          <circle cx="150" cy="52" r="1.2" fill="#fff" />
-          <circle cx="240" cy="30" r="1.7" fill="#fff" />
-          <circle cx="310" cy="45" r="1.3" fill="#bae6fd" />
-          <circle cx="355" cy="28" r="1.9" fill="#fff" />
-          <circle cx="70" cy="80" r="1.1" fill="#fff" />
-          <circle cx="330" cy="85" r="1.4" fill="#fef08a" />
-        </g>
+            <!-- 海のグラデーション -->
+            <linearGradient id="seaMorning" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#4895ef" />
+              <stop offset="45%" stop-color="#2a6f97" />
+              <stop offset="100%" stop-color="#184e77" />
+            </linearGradient>
+            <linearGradient id="seaDay" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0096c7" />
+              <stop offset="45%" stop-color="#0077b6" />
+              <stop offset="100%" stop-color="#023e8a" />
+            </linearGradient>
+            <linearGradient id="seaEvening" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#31496e" />
+              <stop offset="40%" stop-color="#1e3150" />
+              <stop offset="100%" stop-color="#111d33" />
+            </linearGradient>
+            <linearGradient id="seaNight" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0f172a" />
+              <stop offset="50%" stop-color="#090d16" />
+              <stop offset="100%" stop-color="#03050a" />
+            </linearGradient>
 
-        <!-- Celestial Body (Sun / Moon) -->
-        <g id="celestialGroup">
-          <circle id="celestialHalo" cx="315" cy="70" r="38" fill="url(#sunGlow)" />
-          <circle id="celestialDisc" cx="315" cy="70" r="16" fill="#fef08a" />
-        </g>
+            <!-- 太陽・月・伝説オーラの後光 -->
+            <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff3b0" stop-opacity="0.95" />
+              <stop offset="45%" stop-color="#f9a03f" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#f9a03f" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.55" />
+              <stop offset="60%" stop-color="#93c5fd" stop-opacity="0.15" />
+              <stop offset="100%" stop-color="#93c5fd" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="legendTreeAura" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fde047" stop-opacity="0.65" />
+              <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+            </radialGradient>
 
-        <!-- Lv.10 World Tree Aura -->
-        <ellipse id="worldAura" cx="200" cy="165" rx="145" ry="95" fill="url(#auroraGlow)" opacity="0" />
+            <!-- 島の地面（季節で色が変わる） -->
+            <linearGradient id="groundGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop id="ground-stop-1" offset="0%" stop-color="#5e8c61" />
+              <stop id="ground-stop-2" offset="100%" stop-color="#385a43" />
+            </linearGradient>
 
-        <!-- Ocean -->
-        <g id="oceanGroup">
-          <rect x="0" y="218" width="400" height="132" fill="url(#oceanGrad)" />
-          <!-- Horizon shimmer -->
-          <line id="horizonGlow" x1="0" y1="219" x2="400" y2="219" stroke="rgba(255,255,255,0.32)" stroke-width="1.5" />
-          <!-- Soft sun/moon reflection path on water -->
-          <ellipse id="waterReflection" cx="315" cy="246" rx="22" ry="4.5" fill="rgba(254,240,138,0.20)" />
-          <ellipse cx="315" cy="264" rx="34" ry="5" fill="rgba(254,240,138,0.12)" />
-          <ellipse cx="315" cy="286" rx="46" ry="6" fill="rgba(254,240,138,0.07)" />
+            <!-- 樹の葉グラデーション（季節で色が変わる） -->
+            <linearGradient id="leafGradMain" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop id="leaf-main-1" offset="0%" stop-color="#74b472" />
+              <stop id="leaf-main-2" offset="100%" stop-color="#356847" />
+            </linearGradient>
+            <linearGradient id="leafGradLight" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop id="leaf-light-1" offset="0%" stop-color="#9ad489" />
+              <stop id="leaf-light-2" offset="100%" stop-color="#4e8a59" />
+            </linearGradient>
+          </defs>
 
-          <!-- Choppy / Lively Wave Crests & Whitecaps -->
-          <path d="M 8 231 Q 22 225, 36 231 T 64 231 T 92 231 T 120 231 T 148 231" stroke="rgba(255,255,255,0.34)" stroke-width="1.6" stroke-linecap="round" fill="none" />
-          <path d="M 248 233 Q 264 227, 280 233 T 312 233 T 344 233 T 376 233 T 394 233" stroke="rgba(255,255,255,0.28)" stroke-width="1.6" stroke-linecap="round" fill="none" />
+          <!-- 背景の空 -->
+          <rect id="svg-sky-rect" x="0" y="0" width="400" height="205" fill="url(#skyNight)" />
 
-          <path d="M 16 254 Q 36 246, 56 254 T 96 254 T 136 254 T 172 254" stroke="rgba(255,255,255,0.30)" stroke-width="1.8" stroke-linecap="round" fill="none" />
-          <path d="M 226 258 Q 248 250, 270 258 T 314 258 T 356 258 T 386 258" stroke="rgba(255,255,255,0.26)" stroke-width="1.8" stroke-linecap="round" fill="none" />
+          <!-- 【夜限定】満天の星空 -->
+          <g id="sky-stars" fill="#ffffff">
+            <circle cx="45" cy="35" r="1.4" class="star-twinkle" />
+            <circle cx="92" cy="58" r="1.1" class="star-twinkle" style="animation-delay: 0.7s;" />
+            <circle cx="145" cy="28" r="1.6" class="star-twinkle" style="animation-delay: 1.2s;" />
+            <circle cx="215" cy="42" r="1.2" class="star-twinkle" style="animation-delay: 0.4s;" />
+            <circle cx="268" cy="25" r="1.5" class="star-twinkle" style="animation-delay: 1.8s;" />
+            <circle cx="348" cy="48" r="1.3" class="star-twinkle" style="animation-delay: 0.9s;" />
+            <circle cx="372" cy="88" r="1.1" class="star-twinkle" style="animation-delay: 1.5s;" />
+            <circle cx="65" cy="105" r="1.2" class="star-twinkle" style="animation-delay: 2.1s;" />
+            <circle cx="178" cy="76" r="1.0" class="star-twinkle" style="animation-delay: 0.3s;" />
+          </g>
 
-          <path d="M 10 282 Q 34 273, 58 282 T 106 282 T 154 282 T 196 282" stroke="rgba(255,255,255,0.24)" stroke-width="2.0" stroke-linecap="round" fill="none" />
-          <path d="M 212 288 Q 238 279, 264 288 T 316 288 T 364 288 T 392 288" stroke="rgba(255,255,255,0.22)" stroke-width="2.0" stroke-linecap="round" fill="none" />
+          <!-- 天体（朝夕の太陽 / 昼の高い太陽 / 夜の三日月） -->
+          <g id="celestial-sun-low" class="hidden">
+            <circle cx="295" cy="175" r="65" fill="url(#sunGlow)" />
+            <circle id="sun-disc-circle" cx="295" cy="178" r="24" fill="#ffe599" opacity="0.92" />
+          </g>
+          <g id="celestial-sun-high" class="hidden">
+            <circle cx="315" cy="58" r="55" fill="url(#sunGlow)" />
+            <circle cx="315" cy="58" r="20" fill="#fffbeb" opacity="0.96" />
+          </g>
+          <g id="celestial-moon">
+            <circle cx="305" cy="65" r="48" fill="url(#moonGlow)" />
+            <path d="M 305 46 A 18 18 0 1 0 321 74 A 15 15 0 1 1 305 46 Z" fill="#fef08a" />
+          </g>
 
-          <path d="M 38 312 Q 70 302, 102 312 T 166 312 T 230 312 T 294 312 T 354 312" stroke="rgba(255,255,255,0.18)" stroke-width="2.1" stroke-linecap="round" fill="none" />
+          <!-- 雲（夏は入道雲がモクモク） -->
+          <g id="sky-clouds" class="cloud-drift" fill="#ffffff" opacity="0.3">
+            <rect x="45" y="65" width="75" height="9" rx="4.5" />
+            <rect x="65" y="58" width="45" height="9" rx="4.5" />
+            <rect x="230" y="95" width="85" height="8" rx="4" />
+            <rect x="250" y="88" width="48" height="8" rx="4" />
+            <g id="summer-cumulus" class="hidden">
+              <circle cx="78" cy="148" r="24" />
+              <circle cx="102" cy="136" r="28" />
+              <circle cx="126" cy="148" r="22" />
+              <circle cx="102" cy="116" r="20" />
+            </g>
+          </g>
 
-          <!-- Subtle sea foam / splash dots -->
-          <circle cx="48" cy="228" r="1.4" fill="rgba(255,255,255,0.45)" />
-          <circle cx="112" cy="228" r="1.6" fill="rgba(255,255,255,0.40)" />
-          <circle cx="292" cy="230" r="1.5" fill="rgba(255,255,255,0.42)" />
-          <circle cx="76" cy="250" r="1.7" fill="rgba(255,255,255,0.38)" />
-          <circle cx="334" cy="254" r="1.6" fill="rgba(255,255,255,0.35)" />
-        </g>
+          <!-- 海 -->
+          <rect id="svg-sea-rect" x="0" y="192" width="400" height="95" fill="url(#seaNight)" />
+          <g id="island-scene-group" transform="translate(0, -10)">
 
-        <!-- Natural Island (Sandbank + Grassy Mound) -->
-        <g id="islandGroup">
-          <!-- Water contact / subtle foam shadow -->
-          <ellipse cx="200" cy="247" rx="124" ry="15" fill="rgba(255,255,255,0.14)" />
-          <!-- Sandy beach base with organic taper -->
-          <path id="islandSand" d="M 80 238 C 86 254, 142 263, 200 263 C 258 263, 314 254, 320 238 C 314 229, 260 225, 200 225 C 140 225, 86 229, 80 238 Z" fill="#dec08a" />
-          <!-- Warm sand lower shading -->
-          <path id="islandSandShade" d="M 85 241 C 102 256, 150 263, 200 263 C 250 263, 298 256, 315 241 C 285 249, 240 252, 200 252 C 160 252, 115 249, 85 241 Z" fill="#c49d62" opacity="0.72" />
-          <!-- Curved grassy hillock rising naturally above the beach -->
-          <path id="islandTurf" d="M 94 237 C 108 223, 152 217, 200 217 C 248 217, 292 223, 306 237 C 282 245, 240 247, 200 247 C 160 247, 118 245, 94 237 Z" fill="#16a34a" />
-          <!-- Subtle grass highlight ridge -->
-          <path id="islandTurfLight" d="M 118 232 C 142 222, 174 219, 204 219 C 234 219, 262 222, 282 230 C 252 225, 224 224, 198 224 C 168 224, 140 227, 118 232 Z" fill="#4ade80" opacity="0.38" />
-          <!-- Snow Cap on Island (Winter) -->
-          <path id="islandSnow" d="M 96 236 C 112 223, 154 218, 200 218 C 246 218, 288 223, 304 236 C 278 242, 238 244, 200 244 C 162 244, 122 242, 96 236 Z" fill="#f8fafc" opacity="0" />
-        </g>
+          <!-- 海面の光の反射 -->
+          <g id="sea-reflection" fill="#fef08a" opacity="0.28">
+            <rect x="275" y="204" width="40" height="2.5" rx="1.2" />
+            <rect x="282" y="211" width="28" height="2" rx="1" />
+            <rect x="278" y="219" width="34" height="2" rx="1" />
+            <rect x="286" y="228" width="18" height="1.8" rx="0.9" />
+          </g>
 
-        <!-- Dynamic Tree Layer -->
-        <g id="treeLayer" class="tree-sway"></g>
+          <!-- 波紋エフェクト -->
+          <ellipse id="water-ripple" cx="200" cy="252" rx="75" ry="12" fill="none" stroke="#93c5fd" stroke-width="2" opacity="0" />
 
-        <!-- Dynamic Creatures Layer -->
-        <g id="creaturesLayer"></g>
-      </svg>
+          <!-- 小さな島（砂浜と季節の地面） -->
+          <path d="M 110 245 Q 200 222 290 245 Q 275 262 200 262 Q 125 262 110 245 Z" fill="#c2a378" />
+          <path d="M 122 242 Q 200 218 278 242 Q 255 251 200 251 Q 145 251 122 242 Z" fill="url(#groundGrad)" />
 
-      <!-- Bottom HUD -->
+          <!-- 【冬限定】島に積もる雪のハイライト -->
+          <g id="winter-island-snow" class="hidden" fill="#f8fafc" opacity="0.92">
+            <path d="M 132 238 Q 165 227 192 233 Q 170 241 132 238 Z" />
+            <path d="M 208 233 Q 240 227 268 238 Q 235 241 208 233 Z" />
+          </g>
+
+          <!-- 島に咲く花・落ち葉（Lv.4以上で季節ごとに変化） -->
+          <g id="island-ground-accents" class="hidden">
+            <circle id="accent-1" cx="145" cy="239" r="2.6" fill="#fbcfe8" />
+            <circle id="accent-2" cx="153" cy="242" r="2.1" fill="#f472b6" />
+            <circle id="accent-3" cx="252" cy="240" r="2.6" fill="#fbcfe8" />
+            <circle id="accent-4" cx="243" cy="243" r="2.1" fill="#ffffff" />
+          </g>
+
+          <!-- 【Lv.6限定】伝説の黄金樹の祝福オーラ -->
+          <circle id="legend-aura-circle" cx="200" cy="140" r="105" fill="url(#legendTreeAura)" class="hidden legend-aura" />
+
+          <!-- 育つ樹のグループ（6段階レベル） -->
+          <g id="tree-group" class="tree-sway">
+            <!-- Lv.1 (0%〜9%): めばえの種 -->
+            <g id="tree-stage-1">
+              <ellipse cx="200" cy="234" rx="9" ry="4.5" fill="#785338" />
+              <path d="M 200 233 Q 200 226 202 223" stroke="#84cc16" stroke-width="2.6" stroke-linecap="round" fill="none" />
+              <path d="M 201 225 Q 209 220 210 226 Q 205 229 201 226 Z" fill="#a3e635" />
+            </g>
+
+            <!-- Lv.2 (10%〜24%): ふたばの苗木 -->
+            <g id="tree-stage-2" class="hidden">
+              <path d="M 198 235 L 199 206 L 201 206 L 202 235 Z" fill="#7c5338" />
+              <path d="M 200 212 Q 184 202 182 212 Q 190 218 200 214 Z" fill="#84cc16" />
+              <path d="M 200 212 Q 216 202 218 212 Q 210 218 200 214 Z" fill="#a3e635" />
+              <circle cx="200" cy="202" r="10" fill="url(#leafGradLight)" />
+            </g>
+
+            <!-- Lv.3 (25%〜49%): わかばの若木 -->
+            <g id="tree-stage-3" class="hidden">
+              <path d="M 196 235 L 198 186 L 202 186 L 204 235 Z" fill="#7c5338" />
+              <path d="M 200 205 L 184 192" stroke="#7c5338" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M 200 200 L 215 188" stroke="#7c5338" stroke-width="3.2" stroke-linecap="round" />
+              <circle cx="200" cy="176" r="24" fill="url(#leafGradMain)" />
+              <circle cx="182" cy="187" r="16" fill="url(#leafGradLight)" />
+              <circle cx="218" cy="185" r="16" fill="url(#leafGradLight)" />
+              <path class="winter-tree-snow hidden" d="M 181 163 Q 200 150 219 163 Q 200 160 181 163 Z" fill="#f8fafc" />
+            </g>
+
+            <!-- Lv.4 (50%〜74%): もりもり中木 -->
+            <g id="tree-stage-4" class="hidden">
+              <path d="M 192 236 Q 195 205 196 164 L 204 164 Q 205 205 208 236 Z" fill="#6d4730" />
+              <path d="M 198 195 L 170 174" stroke="#6d4730" stroke-width="5" stroke-linecap="round" />
+              <path d="M 202 190 L 230 171" stroke="#6d4730" stroke-width="5" stroke-linecap="round" />
+              <circle cx="200" cy="148" r="38" fill="url(#leafGradMain)" />
+              <circle cx="168" cy="165" r="27" fill="url(#leafGradLight)" />
+              <circle cx="232" cy="164" r="27" fill="url(#leafGradLight)" />
+              <circle cx="185" cy="136" r="25" fill="url(#leafGradLight)" />
+              <circle cx="216" cy="138" r="25" fill="url(#leafGradMain)" />
+              <g class="winter-tree-snow hidden" fill="#f8fafc">
+                <path d="M 171 124 Q 200 108 229 124 Q 200 119 171 124 Z" />
+                <path d="M 148 153 Q 168 143 187 153 Q 168 150 148 153 Z" />
+                <path d="M 213 152 Q 232 142 252 152 Q 232 149 213 152 Z" />
+              </g>
+            </g>
+
+            <!-- Lv.5 (75%〜99%): 堂々たる大木 -->
+            <g id="tree-stage-5" class="hidden">
+              <path d="M 188 237 Q 194 200 194 144 L 206 144 Q 206 200 212 237 Z" fill="#5c3a24" />
+              <path d="M 196 185 L 158 157" stroke="#5c3a24" stroke-width="6.5" stroke-linecap="round" />
+              <path d="M 204 180 L 242 154" stroke="#5c3a24" stroke-width="6.5" stroke-linecap="round" />
+              <circle cx="200" cy="130" r="48" fill="url(#leafGradMain)" />
+              <circle cx="156" cy="151" r="35" fill="url(#leafGradLight)" />
+              <circle cx="244" cy="149" r="35" fill="url(#leafGradLight)" />
+              <circle cx="175" cy="116" r="31" fill="url(#leafGradLight)" />
+              <circle cx="225" cy="118" r="31" fill="url(#leafGradMain)" />
+              <g class="tree-seasonal-dots" fill="#fbcfe8">
+                <circle cx="172" cy="135" r="4" />
+                <circle cx="225" cy="128" r="4.5" />
+                <circle cx="198" cy="108" r="4" />
+                <circle cx="150" cy="156" r="3.5" />
+                <circle cx="248" cy="146" r="4" />
+              </g>
+              <g class="winter-tree-snow hidden" fill="#f8fafc">
+                <path d="M 161 101 Q 200 82 239 101 Q 200 95 161 101 Z" />
+                <path d="M 130 137 Q 156 123 181 137 Q 156 133 130 137 Z" />
+                <path d="M 219 135 Q 244 121 270 135 Q 244 131 219 135 Z" />
+              </g>
+            </g>
+
+            <!-- Lv.6 (100%以上): 伝説の黄金樹 -->
+            <g id="tree-stage-6" class="hidden">
+              <path d="M 182 238 Q 192 195 192 128 L 208 128 Q 208 195 218 238 Z" fill="#4e301d" />
+              <path d="M 194 175 L 144 140" stroke="#4e301d" stroke-width="8.5" stroke-linecap="round" />
+              <path d="M 206 170 L 256 138" stroke="#4e301d" stroke-width="8.5" stroke-linecap="round" />
+              <circle cx="200" cy="114" r="58" fill="url(#leafGradMain)" />
+              <circle cx="146" cy="137" r="43" fill="url(#leafGradLight)" />
+              <circle cx="254" cy="135" r="43" fill="url(#leafGradLight)" />
+              <circle cx="169" cy="95" r="37" fill="url(#leafGradLight)" />
+              <circle cx="231" cy="97" r="37" fill="url(#leafGradMain)" />
+              <g class="winter-tree-snow hidden" fill="#f8fafc">
+                <path d="M 151 78 Q 200 56 249 78 Q 200 71 151 78 Z" />
+                <path d="M 114 121 Q 146 103 177 121 Q 146 116 114 121 Z" />
+                <path d="M 223 119 Q 254 101 286 119 Q 254 114 223 119 Z" />
+              </g>
+              <!-- 黄金の配当の実 -->
+              <g class="fruit-glow" fill="#fde047">
+                <circle cx="165" cy="125" r="5.5" />
+                <circle cx="235" cy="118" r="6" />
+                <circle cx="200" cy="86" r="6" />
+                <circle cx="138" cy="145" r="5.5" />
+                <circle cx="260" cy="142" r="5.5" />
+                <circle cx="205" cy="135" r="5.5" />
+                <circle cx="182" cy="108" r="4.8" />
+                <circle cx="218" cy="106" r="4.8" />
+              </g>
+            </g>
+          </g>
+
+          <!-- 生き物たち（Lv連動で段階的に登場） -->
+          <!-- Lv.3以上で登場：海鳥たち -->
+          <g id="creature-birds" class="hidden bird-float">
+            <path d="M 85 88 Q 92 82 98 88 Q 104 82 111 88" fill="none" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" />
+            <path d="M 118 72 Q 123 67 128 72 Q 133 67 138 72" fill="none" stroke="#f8fafc" stroke-width="1.8" stroke-linecap="round" />
+          </g>
+
+          <!-- Lv.4以上で登場：エゾリス -->
+          <g id="creature-squirrel" class="hidden" transform="translate(154, 224)">
+            <path d="M 4 10 Q -6 2 0 -4 Q 6 -6 6 4 Z" fill="#d97706" />
+            <ellipse cx="8" cy="9" rx="5" ry="6" fill="#b45309" />
+            <circle cx="10" cy="3" r="4.2" fill="#d97706" />
+            <circle cx="8" cy="-1" r="1.5" fill="#b45309" />
+            <circle cx="11.5" cy="2.5" r="0.9" fill="#1e293b" />
+            <circle cx="13" cy="8" r="2.2" fill="#fde047" />
+          </g>
+
+          <!-- Lv.5以上で登場：白フクロウ -->
+          <g id="creature-owl" class="hidden" transform="translate(232, 222)">
+            <ellipse cx="8" cy="9" rx="5.5" ry="7" fill="#f1f5f9" />
+            <circle cx="8" cy="3.5" r="4.5" fill="#ffffff" />
+            <circle cx="6.5" cy="3" r="1.1" fill="#f59e0b" />
+            <circle cx="9.5" cy="3" r="1.1" fill="#f59e0b" />
+            <polygon points="8,4 7,5.5 9,5.5" fill="#f97316" />
+          </g>
+
+          <!-- Lv.6で登場：海辺の黄金カメ（お祝いの仲間） -->
+          <g id="creature-turtle" class="hidden" transform="translate(182, 241)">
+            <path d="M 2 8 Q 10 0 18 8 Z" fill="#f59e0b" />
+            <path d="M 4 8 Q 10 2 16 8 Z" fill="#fde047" />
+            <circle cx="20" cy="7" r="2.3" fill="#84cc16" />
+            <ellipse cx="5" cy="9" rx="2" ry="1.2" fill="#84cc16" />
+            <ellipse cx="15" cy="9" rx="2" ry="1.2" fill="#84cc16" />
+          </g>
+
+          </g>
+          <!-- 水やりアニメーション用の水滴 -->
+          <g id="water-drop" opacity="0">
+            <path d="M 200 75 C 200 75 210 90 210 96 A 10 10 0 1 1 190 96 C 190 90 200 75 200 75 Z" fill="#38bdf8" />
+          </g>
+        </svg>
+
       <div class="stage-hud-bottom">
         <div class="level-row">
           <span id="levelTitle" class="level-title">Lv.1 めばえの種</span>
@@ -831,7 +1098,6 @@
       </div>
     </div>
 
-    <!-- TAB 1: FOREST RECORD -->
     <div id="tab-record" class="content-area">
       <div class="card">
         <h3 class="card-title">
@@ -859,7 +1125,6 @@
         <button type="button" class="primary-btn" onclick="recordDividend()">🌱 配当を記録して樹を育てる</button>
       </div>
 
-      <!-- Monthly & Yearly Dividend Summary -->
       <div id="periodSummaryCard" class="card hidden">
         <h3 class="card-title">
           <span>📅 月別・年別の配当集計</span>
@@ -879,13 +1144,11 @@
         <div id="periodSummaryList" class="period-list"></div>
       </div>
 
-      <!-- Stock Contribution -->
       <div id="contribCard" class="card hidden">
         <h3 class="card-title">📊 銘柄別の貢献度</h3>
         <div id="contribList"></div>
       </div>
 
-      <!-- History -->
       <div class="card">
         <h3 class="card-title">
           <span>📜 水やり履歴</span>
@@ -897,7 +1160,6 @@
       </div>
     </div>
 
-    <!-- TAB 2: ENCYCLOPEDIA -->
     <div id="tab-dex" class="content-area hidden">
       <div class="card">
         <h3 class="card-title">
@@ -909,11 +1171,9 @@
       </div>
     </div>
 
-    <!-- TAB 3: SETTINGS -->
     <div id="tab-settings" class="content-area hidden">
-      <!-- Goal Setting -->
       <div class="card">
-        <h3 class="card-title">🎯 目標金額（Lv.10 世界樹ライン）</h3>
+        <h3 class="card-title">🎯 目標金額（Lv.10 伝説の黄金樹ライン）</h3>
         <div class="preset-grid">
           <button type="button" class="chip-btn" onclick="setGoal(50000)">5万円</button>
           <button type="button" class="chip-btn" onclick="setGoal(120000)">12万円</button>
@@ -927,7 +1187,15 @@
         </div>
       </div>
 
-      <!-- Scene Setting -->
+      <div class="card">
+        <h3 class="card-title">🐾 仲間の生き物表示</h3>
+        <p class="helper-text" style="margin-top:0;">海鳥・エゾリス・白フクロウ・黄金カメなどの仲間を表示するか選べます。</p>
+        <div id="creatureButtons" class="preset-grid" style="margin-bottom:0;">
+          <button type="button" class="chip-btn" data-val="on" onclick="setShowCreatures(true)">🐾 仲間あり（表示）</button>
+          <button type="button" class="chip-btn" data-val="off" onclick="setShowCreatures(false)">🌿 仲間なし（非表示）</button>
+        </div>
+      </div>
+
       <div class="card">
         <h3 class="card-title">🌅 情景設定（時間帯 × 四季）</h3>
         <p class="helper-text" style="margin-top:0;">「自動」にすると端末の時計とカレンダーに連動します。</p>
@@ -950,7 +1218,6 @@
         </div>
       </div>
 
-      <!-- Preset Stocks -->
       <div class="card">
         <h3 class="card-title">🏷️ マイ銘柄プリセット管理</h3>
         <div id="settingsPresetList" class="preset-grid"></div>
@@ -960,7 +1227,6 @@
         </div>
       </div>
 
-      <!-- Demo & Reset -->
       <div class="card">
         <h3 class="card-title">🧪 デモ体験・初期化</h3>
         <div class="btn-stack">
@@ -969,7 +1235,6 @@
         </div>
       </div>
 
-      <!-- Backup & Export -->
       <div class="card">
         <h3 class="card-title">💾 データ管理・アプリ保存</h3>
         <p class="helper-text" style="margin-top:0;">機種変更やキャッシュ消去に備えてバックアップファイルを保存・復元できます。</p>
@@ -982,7 +1247,6 @@
       </div>
     </div>
 
-    <!-- Edit History Modal -->
     <div id="editModal" class="modal-backdrop hidden" onclick="closeEditModal(event)">
       <div class="modal-card" onclick="event.stopPropagation()">
         <h3 class="card-title" style="margin-bottom:10px;">
@@ -1002,7 +1266,6 @@
       </div>
     </div>
 
-    <!-- Bottom Navigation -->
     <nav class="bottom-nav">
       <button type="button" id="nav-record" class="nav-btn active" onclick="switchTab('record')">
         <span class="nav-icon">🌳</span>
@@ -1022,23 +1285,71 @@
   <script>
     const STORAGE_KEY = 'dividend_forest_v2_data';
 
-    const LEVEL_DEFS = [
-      { lv: 1, ratio: 0,      name: 'めばえの種',         icon: '🌱', creature: 'なし（静かな島）' },
-      { lv: 2, ratio: 0.008,  name: 'ふたばの若芽',       icon: '🌿', creature: '🐞 テントウムシ' },
-      { lv: 3, ratio: 0.025,  name: '伸びゆく苗木',       icon: '🪴', creature: '🐦 青い小鳥' },
-      { lv: 4, ratio: 0.05,   name: '枝分かれの若木',     icon: '🌲', creature: '🐿️ エゾリス' },
-      { lv: 5, ratio: 0.085,  name: '葉茂る中木',         icon: '🌳', creature: '🦋 モンキチョウ' },
-      { lv: 6, ratio: 0.16,   name: 'つぼみ膨らむ樹',     icon: '🌸', creature: '🐇 白ウサギ' },
-      { lv: 7, ratio: 0.29,   name: '実りはじめの樹',     icon: '🍎', creature: '🕊️ 海鳥（カモメ）' },
-      { lv: 8, ratio: 0.42,   name: '堂々たる大木',       icon: '🏞️', creature: '🦉 白フクロウ' },
-      { lv: 9, ratio: 0.67,   name: '黄金実る神木',       icon: '✨', creature: '🦌 黄金の鹿' },
-      { lv: 10, ratio: 1.0,   name: '世界を照らす世界樹', icon: '👑', creature: '🔥 黄金フェニックス' }
+    const STAGES = [
+      { level: 1,  ratio: 0.00, name: 'めばえの種',     icon: '🌱', elementId: 'tree-stage-1', visualScale: 0.90, creature: 'なし（静かな島）' },
+      { level: 2,  ratio: 0.10, name: 'ふたばの芽',     icon: '🌿', elementId: 'tree-stage-2', visualScale: 0.94, creature: 'ふたばの芽（まだ仲間なし）' },
+      { level: 3,  ratio: 0.20, name: '若い苗木',       icon: '🪴', elementId: 'tree-stage-2', visualScale: 1.00, creature: '若い苗木（まだ仲間なし）' },
+      { level: 4,  ratio: 0.30, name: '枝葉の若木',     icon: '🕊️', elementId: 'tree-stage-3', visualScale: 0.96, creature: '🕊️ 海鳥たち（昼間）' },
+      { level: 5,  ratio: 0.40, name: '青葉の若木',     icon: '🌸', elementId: 'tree-stage-3', visualScale: 1.04, creature: '🕊️ 海鳥たち ＋ 島の草花' },
+      { level: 6,  ratio: 0.50, name: '育ち盛りの中木', icon: '🐿️', elementId: 'tree-stage-4', visualScale: 0.98, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス' },
+      { level: 7,  ratio: 0.60, name: '木陰の中木',     icon: '🌳', elementId: 'tree-stage-4', visualScale: 1.08, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス' },
+      { level: 8,  ratio: 0.70, name: '堂々たる大木',   icon: '🦉', elementId: 'tree-stage-5', visualScale: 1.00, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 白フクロウ' },
+      { level: 9,  ratio: 0.80, name: '実りの大木',     icon: '✨', elementId: 'tree-stage-5', visualScale: 1.10, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 白フクロウ' },
+      { level: 10, ratio: 0.90, name: '伝説の黄金樹',   icon: '🐢', elementId: 'tree-stage-6', visualScale: 1.12, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 白フクロウ ＋ 🐢 黄金カメ' }
     ];
+
+    const SEASON_THEMES = {
+      spring: {
+        name: '春',
+        leafMain1: '#fce7f3',
+        leafMain2: '#f9a8d4',
+        leafLight1: '#fff1f2',
+        leafLight2: '#fbcfe8',
+        ground1: '#86efac',
+        ground2: '#4ade80',
+        accents: ['#fbcfe8', '#f9a8d4', '#ffffff', '#fce7f3'],
+        treeDots: '#ffffff'
+      },
+      summer: {
+        name: '夏',
+        leafMain1: '#4ade80',
+        leafMain2: '#15803d',
+        leafLight1: '#86efac',
+        leafLight2: '#16a34a',
+        ground1: '#4d7c0f',
+        ground2: '#365314',
+        accents: ['#fde047', '#fb923c', '#38bdf8', '#fde047'],
+        treeDots: '#fef08a'
+      },
+      autumn: {
+        name: '秋',
+        leafMain1: '#fb923c',
+        leafMain2: '#b91c1c',
+        leafLight1: '#facc15',
+        leafLight2: '#ea580c',
+        ground1: '#b45309',
+        ground2: '#78350f',
+        accents: ['#ef4444', '#f59e0b', '#d97706', '#fde047'],
+        treeDots: '#fef08a'
+      },
+      winter: {
+        name: '冬',
+        leafMain1: '#94a3b8',
+        leafMain2: '#475569',
+        leafLight1: '#cbd5e1',
+        leafLight2: '#64748b',
+        ground1: '#cbd5e1',
+        ground2: '#64748b',
+        accents: ['#e0f2fe', '#ffffff', '#bae6fd', '#f8fafc'],
+        treeDots: '#e0f2fe'
+      }
+    };
 
     let state = {
       goal: 120000,
       timeMode: 'auto',
       seasonMode: 'auto',
+      showCreatures: true,
       presets: ['NTT', '三菱HCキャピタル', 'JT', 'アサヒGHD', 'オルカン', '楽天SCHD'],
       records: []
     };
@@ -1049,6 +1360,9 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           state = { ...state, ...parsed };
+          if (typeof state.showCreatures !== 'boolean') {
+            state.showCreatures = true;
+          }
         }
       } catch (e) {
         console.error(e);
@@ -1071,16 +1385,19 @@
     }
 
     function getLevelThresholds() {
-      return LEVEL_DEFS.map(def => ({
-        ...def,
-        minAmount: Math.round((state.goal * def.ratio) / 100) * 100
-      }));
+      return STAGES.map((def, idx) => {
+        const minAmount = idx === 0 ? 0 : Math.round((state.goal * def.ratio) / 100) * 100;
+        const nextMin = idx < STAGES.length - 1
+          ? Math.round((state.goal * STAGES[idx + 1].ratio) / 100) * 100
+          : null;
+        return { ...def, lv: def.level, minAmount, nextMin };
+      });
     }
 
     function getCurrentLevelInfo(total) {
       const levels = getLevelThresholds();
       let current = levels[0];
-      let next = levels[1];
+      let next = levels[1] || null;
       for (let i = 0; i < levels.length; i++) {
         if (total >= levels[i].minAmount) {
           current = levels[i];
@@ -1122,68 +1439,77 @@
       const autoTag = (state.timeMode === 'auto' && state.seasonMode === 'auto') ? '🕒 自動・' : '🎨 ';
       document.getElementById('sceneBadge').textContent = `${autoTag}${seasonLabels[season]} / ${timeLabels[time]}`;
 
-      // Stars & Celestial
-      const stars = document.getElementById('starsGroup');
-      const disc = document.getElementById('celestialDisc');
-      const halo = document.getElementById('celestialHalo');
-      const ocean1 = document.getElementById('oceanStop1');
-      const ocean2 = document.getElementById('oceanStop2');
+      const sInfo = SEASON_THEMES[season] || SEASON_THEMES.winter;
+      if (document.getElementById('leaf-main-1')) {
+        document.getElementById('leaf-main-1').setAttribute('stop-color', sInfo.leafMain1);
+        document.getElementById('leaf-main-2').setAttribute('stop-color', sInfo.leafMain2);
+        document.getElementById('leaf-light-1').setAttribute('stop-color', sInfo.leafLight1);
+        document.getElementById('leaf-light-2').setAttribute('stop-color', sInfo.leafLight2);
+        document.getElementById('ground-stop-1').setAttribute('stop-color', sInfo.ground1);
+        document.getElementById('ground-stop-2').setAttribute('stop-color', sInfo.ground2);
+      }
+      ['accent-1', 'accent-2', 'accent-3', 'accent-4'].forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('fill', sInfo.accents[idx]);
+      });
+      document.querySelectorAll('.tree-seasonal-dots').forEach((g) => {
+        g.setAttribute('fill', sInfo.treeDots);
+      });
 
-      const refl = document.getElementById('waterReflection');
-      if (time === 'night') {
-        stars.setAttribute('opacity', '0.9');
-        disc.setAttribute('fill', '#fef9c3');
-        disc.setAttribute('r', '14');
-        halo.setAttribute('opacity', '0.5');
-        ocean1.setAttribute('stop-color', '#172554');
-        ocean2.setAttribute('stop-color', '#04091a');
-        if (refl) refl.setAttribute('fill', 'rgba(254,249,195,0.14)');
-      } else if (time === 'evening') {
-        stars.setAttribute('opacity', '0.12');
-        disc.setAttribute('fill', '#fde68a');
-        disc.setAttribute('r', '16');
-        halo.setAttribute('opacity', '0.68');
-        ocean1.setAttribute('stop-color', '#4a6fa5');
-        ocean2.setAttribute('stop-color', '#1e3557');
-        if (refl) refl.setAttribute('fill', 'rgba(254,240,181,0.22)');
-      } else if (time === 'morning') {
-        stars.setAttribute('opacity', '0');
-        disc.setAttribute('fill', '#fef08a');
-        disc.setAttribute('r', '16');
-        halo.setAttribute('opacity', '0.75');
-        ocean1.setAttribute('stop-color', '#0ea5e9');
-        ocean2.setAttribute('stop-color', '#1d4ed8');
-        if (refl) refl.setAttribute('fill', 'rgba(254,240,138,0.22)');
-      } else {
-        stars.setAttribute('opacity', '0');
-        disc.setAttribute('fill', '#fef08a');
-        disc.setAttribute('r', '16');
-        halo.setAttribute('opacity', '0.75');
-        ocean1.setAttribute('stop-color', '#0284c7');
-        ocean2.setAttribute('stop-color', '#0c4a6e');
-        if (refl) refl.setAttribute('fill', 'rgba(255,255,255,0.22)');
+      const isWinter = season === 'winter';
+      if (document.getElementById('winter-island-snow')) {
+        document.getElementById('winter-island-snow').classList.toggle('hidden', !isWinter);
+      }
+      document.querySelectorAll('.winter-tree-snow').forEach((el) => {
+        el.classList.toggle('hidden', !isWinter);
+      });
+
+      const isSummerDay = season === 'summer' && (time === 'day' || time === 'morning');
+      if (document.getElementById('summer-cumulus')) {
+        document.getElementById('summer-cumulus').classList.toggle('hidden', !isSummerDay);
       }
 
-      // Island turf & snow
-      const turf = document.getElementById('islandTurf');
-      const snow = document.getElementById('islandSnow');
-      const turfLight = document.getElementById('islandTurfLight');
-      if (season === 'winter') {
-        turf.setAttribute('fill', '#334155');
-        if (turfLight) turfLight.setAttribute('opacity', '0.15');
-        snow.setAttribute('opacity', '0.92');
-      } else if (season === 'autumn') {
-        turf.setAttribute('fill', '#b45309');
-        if (turfLight) turfLight.setAttribute('opacity', '0.35');
-        snow.setAttribute('opacity', '0');
-      } else if (season === 'spring') {
-        turf.setAttribute('fill', '#22c55e');
-        if (turfLight) turfLight.setAttribute('opacity', '0.45');
-        snow.setAttribute('opacity', '0');
+      const skyRect = document.getElementById('svg-sky-rect');
+      const seaRect = document.getElementById('svg-sea-rect');
+      const stars = document.getElementById('sky-stars');
+      const sunLow = document.getElementById('celestial-sun-low');
+      const sunHigh = document.getElementById('celestial-sun-high');
+      const moon = document.getElementById('celestial-moon');
+      const clouds = document.getElementById('sky-clouds');
+      const reflection = document.getElementById('sea-reflection');
+
+      if (stars) stars.classList.add('hidden');
+      if (sunLow) sunLow.classList.add('hidden');
+      if (sunHigh) sunHigh.classList.add('hidden');
+      if (moon) moon.classList.add('hidden');
+
+      if (time === 'morning') {
+        if (skyRect) skyRect.setAttribute('fill', 'url(#skyMorning)');
+        if (seaRect) seaRect.setAttribute('fill', 'url(#seaMorning)');
+        if (sunLow) sunLow.classList.remove('hidden');
+        if (document.getElementById('sun-disc-circle')) document.getElementById('sun-disc-circle').setAttribute('fill', '#fff1c1');
+        if (clouds) { clouds.setAttribute('fill', '#ffe4e6'); clouds.setAttribute('opacity', '0.55'); }
+        if (reflection) { reflection.setAttribute('fill', '#fde68a'); reflection.setAttribute('opacity', '0.42'); }
+      } else if (time === 'day') {
+        if (skyRect) skyRect.setAttribute('fill', 'url(#skyDay)');
+        if (seaRect) seaRect.setAttribute('fill', 'url(#seaDay)');
+        if (sunHigh) sunHigh.classList.remove('hidden');
+        if (clouds) { clouds.setAttribute('fill', '#ffffff'); clouds.setAttribute('opacity', '0.8'); }
+        if (reflection) { reflection.setAttribute('fill', '#bae6fd'); reflection.setAttribute('opacity', '0.45'); }
+      } else if (time === 'evening') {
+        if (skyRect) skyRect.setAttribute('fill', 'url(#skyEvening)');
+        if (seaRect) seaRect.setAttribute('fill', 'url(#seaEvening)');
+        if (sunLow) sunLow.classList.remove('hidden');
+        if (document.getElementById('sun-disc-circle')) document.getElementById('sun-disc-circle').setAttribute('fill', '#ffe599');
+        if (clouds) { clouds.setAttribute('fill', '#f7b279'); clouds.setAttribute('opacity', '0.35'); }
+        if (reflection) { reflection.setAttribute('fill', '#ffcf7d'); reflection.setAttribute('opacity', '0.38'); }
       } else {
-        turf.setAttribute('fill', '#16a34a');
-        if (turfLight) turfLight.setAttribute('opacity', '0.38');
-        snow.setAttribute('opacity', '0');
+        if (skyRect) skyRect.setAttribute('fill', 'url(#skyNight)');
+        if (seaRect) seaRect.setAttribute('fill', 'url(#seaNight)');
+        if (stars) stars.classList.remove('hidden');
+        if (moon) moon.classList.remove('hidden');
+        if (clouds) { clouds.setAttribute('fill', '#334155'); clouds.setAttribute('opacity', '0.25'); }
+        if (reflection) { reflection.setAttribute('fill', '#fef08a'); reflection.setAttribute('opacity', '0.28'); }
       }
 
       const totalNow = state.records.reduce((acc, r) => acc + Number(r.amount || 0), 0);
@@ -1198,7 +1524,7 @@
       const lvFactor = Math.max(0.25, lv / 10);
 
       if (season === 'spring') {
-        const count = Math.min(48, Math.round(6 + lv * 3.8));
+        const count = Math.min(44, Math.round(6 + lv * 3.4));
         for (let i = 0; i < count; i++) {
           const p = document.createElement('div');
           p.className = 'particle';
@@ -1208,21 +1534,21 @@
           p.style.width = `${w}px`;
           p.style.height = `${h}px`;
           p.style.borderRadius = '60% 40%';
-          p.style.background = (i % 3 === 0) ? '#fbcfe8' : '#fce7f3';
-          p.style.opacity = String(Math.min(0.95, 0.55 + lvFactor * 0.4));
+          p.style.background = (i % 3 === 0) ? '#f9a8d4' : '#fce7f3';
+          p.style.opacity = String(Math.min(0.92, 0.5 + lvFactor * 0.4));
           p.style.animationDuration = `${4.2 + Math.random() * 4.2}s`;
           p.style.animationDelay = `${Math.random() * 4.5}s`;
           layer.appendChild(p);
         }
       } else if (season === 'summer') {
         if (time === 'night') {
-          const fireflyCount = Math.min(38, Math.round(4 + lv * 3.2));
+          const fireflyCount = Math.min(36, Math.round(4 + lv * 3.0));
           for (let i = 0; i < fireflyCount; i++) {
             const f = document.createElement('div');
             f.style.position = 'absolute';
             f.style.left = `${10 + Math.random() * 80}%`;
-            f.style.top = `${26 + Math.random() * 58}%`;
-            const fSize = 3.8 + Math.random() * 2.6 + lvFactor * 1.6;
+            f.style.top = `${22 + Math.random() * 55}%`;
+            const fSize = 3.8 + Math.random() * 2.6 + lvFactor * 1.5;
             f.style.width = `${fSize}px`;
             f.style.height = `${fSize}px`;
             f.style.borderRadius = '50%';
@@ -1233,52 +1559,52 @@
             layer.appendChild(f);
           }
         } else if (time === 'day') {
-          const leafCount = Math.min(42, Math.round(5 + lv * 3.4));
+          const leafCount = Math.min(38, Math.round(5 + lv * 3.0));
           const summerLeafColors = ['#4ade80', '#22c55e', '#16a34a', '#86efac'];
           for (let i = 0; i < leafCount; i++) {
             const p = document.createElement('div');
             p.className = 'particle';
             p.style.left = `${Math.random() * 100}%`;
-            const sz = 6 + Math.random() * 4 * Math.min(1.35, 0.75 + lvFactor * 0.55);
+            const sz = 6 + Math.random() * 4;
             p.style.width = `${sz}px`;
             p.style.height = `${sz * 0.68}px`;
             p.style.borderRadius = '75% 15%';
             p.style.background = summerLeafColors[i % summerLeafColors.length];
-            p.style.opacity = String(Math.min(0.95, 0.6 + lvFactor * 0.35));
+            p.style.opacity = '0.8';
             p.style.animationDuration = `${4.5 + Math.random() * 4.2}s`;
             p.style.animationDelay = `${Math.random() * 4.5}s`;
             layer.appendChild(p);
           }
         }
       } else if (season === 'autumn') {
-        const count = Math.min(44, Math.round(5 + lv * 3.5));
+        const count = Math.min(40, Math.round(5 + lv * 3.2));
         const colors = ['#f97316', '#dc2626', '#eab308', '#ea580c'];
         for (let i = 0; i < count; i++) {
           const p = document.createElement('div');
           p.className = 'particle';
           p.style.left = `${Math.random() * 100}%`;
-          const sz = 6 + Math.random() * 4 * Math.min(1.35, 0.75 + lvFactor * 0.55);
+          const sz = 6 + Math.random() * 4;
           p.style.width = `${sz}px`;
           p.style.height = `${sz * 0.75}px`;
           p.style.borderRadius = '50% 0';
           p.style.background = colors[i % colors.length];
-          p.style.opacity = String(Math.min(0.95, 0.55 + lvFactor * 0.4));
+          p.style.opacity = '0.85';
           p.style.animationDuration = `${4.5 + Math.random() * 4.2}s`;
           p.style.animationDelay = `${Math.random() * 4.5}s`;
           layer.appendChild(p);
         }
       } else if (season === 'winter') {
-        const count = Math.min(65, Math.round(8 + lv * 5.2));
+        const count = Math.min(55, Math.round(8 + lv * 4.5));
         for (let i = 0; i < count; i++) {
           const p = document.createElement('div');
           p.className = 'particle';
           p.style.left = `${Math.random() * 100}%`;
-          const size = (2.5 + Math.random() * 3.2) * Math.min(1.3, 0.8 + lvFactor * 0.45);
+          const size = 2.5 + Math.random() * 3.0;
           p.style.width = `${size}px`;
           p.style.height = `${size}px`;
           p.style.borderRadius = '50%';
           p.style.background = '#ffffff';
-          p.style.opacity = String(Math.min(0.95, 0.5 + lvFactor * 0.45));
+          p.style.opacity = '0.85';
           p.style.animationDuration = `${4.8 + Math.random() * 5.2}s`;
           p.style.animationDelay = `${Math.random() * 5}s`;
           layer.appendChild(p);
@@ -1304,92 +1630,76 @@
       }
     }
 
-    function getFoliageColors(season) {
-      if (season === 'spring') return { main: '#f9a8d4', light: '#fce7f3', dark: '#f472b6' };
-      if (season === 'autumn') return { main: '#ea580c', light: '#fbbf24', dark: '#b91c1c' };
-      if (season === 'winter') return { main: '#475569', light: '#f8fafc', dark: '#334155' };
-      return { main: '#16a34a', light: '#4ade80', dark: '#15803d' };
-    }
-
-    function renderTreeAndCreatures(lv) {
+    function renderTreeAndCreatures(stageDef) {
       const { time, season } = getActiveTimeAndSeason();
+      const lv = stageDef.level;
       renderParticles(time, season, lv);
 
-      const col = getFoliageColors(season);
-      const treeLayer = document.getElementById('treeLayer');
-      const creaturesLayer = document.getElementById('creaturesLayer');
-      const worldAura = document.getElementById('worldAura');
-
-      worldAura.setAttribute('opacity', lv >= 10 ? '0.95' : (lv >= 9 ? '0.45' : '0'));
-
-      let svg = '';
-      if (lv === 1) {
-        // Sprout
-        svg += `<path d="M200 233 Q200 218 200 212" stroke="#4ade80" stroke-width="3.5" stroke-linecap="round" fill="none" />`;
-        svg += `<ellipse cx="193" cy="212" rx="7" ry="4" transform="rotate(-25 193 212)" fill="#4ade80" />`;
-        svg += `<ellipse cx="207" cy="212" rx="7" ry="4" transform="rotate(25 207 212)" fill="#22c55e" />`;
-      } else if (lv === 2) {
-        // Larger sprout
-        svg += `<path d="M200 234 Q198 210 200 196" stroke="#22c55e" stroke-width="4.5" stroke-linecap="round" fill="none" />`;
-        svg += `<ellipse cx="189" cy="202" rx="11" ry="6" transform="rotate(-25 189 202)" fill="${col.light}" />`;
-        svg += `<ellipse cx="211" cy="198" rx="11" ry="6" transform="rotate(25 211 198)" fill="${col.main}" />`;
-      } else {
-        // Trunk scales with level
-        const trunkW = Math.min(9 + lv * 2.1, 28);
-        const trunkTopY = Math.max(210 - lv * 9, 125);
-
-        // Trunk with flared base
-        svg += `<path d="M${200 - trunkW*0.62} 235 Q${200 - trunkW/3} ${(235+trunkTopY)/2} ${200 - trunkW/3} ${trunkTopY} L${200 + trunkW/3} ${trunkTopY} Q${200 + trunkW/3} ${(235+trunkTopY)/2} ${200 + trunkW*0.62} 235 Z" fill="#78350f" />`;
-
-        const rBase = 24 + lv * 5.2;
-
-        // Canopy clusters
-        svg += `<circle cx="${200 - rBase*0.58}" cy="${trunkTopY + 2}" r="${rBase*0.64}" fill="${col.dark}" />`;
-        svg += `<circle cx="${200 + rBase*0.58}" cy="${trunkTopY + 2}" r="${rBase*0.64}" fill="${col.dark}" />`;
-        svg += `<circle cx="200" cy="${trunkTopY - rBase*0.26}" r="${rBase*0.82}" fill="${col.main}" />`;
-        svg += `<circle cx="${200 - rBase*0.25}" cy="${trunkTopY - rBase*0.42}" r="${rBase*0.48}" fill="${col.light}" opacity="0.85" />`;
-
-        // Gradual extra leaves/blossoms/snow puffs around canopy as lv increases
-        const extraPuffs = Math.min(18, Math.max(0, (lv - 2) * 2));
-        for (let i = 0; i < extraPuffs; i++) {
-          const angle = (i / extraPuffs) * Math.PI * 2;
-          const distX = rBase * (0.58 + (i % 3) * 0.14);
-          const distY = rBase * (0.45 + ((i + 1) % 3) * 0.14);
-          const px = 200 + Math.cos(angle) * distX;
-          const py = (trunkTopY - rBase * 0.18) + Math.sin(angle) * distY * 0.72;
-          const pr = Math.max(3.2, rBase * (0.11 + (i % 3) * 0.03));
-          const pFill = (i % 2 === 0) ? col.light : col.main;
-          svg += `<ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="${(pr*1.2).toFixed(1)}" ry="${(pr*0.8).toFixed(1)}" transform="rotate(${Math.round(angle*57)} ${px.toFixed(1)} ${py.toFixed(1)})" fill="${pFill}" opacity="0.85" />`;
+      ['tree-stage-1', 'tree-stage-2', 'tree-stage-3', 'tree-stage-4', 'tree-stage-5', 'tree-stage-6'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.toggle('hidden', id !== stageDef.elementId);
+          el.style.transform = '';
         }
+      });
 
-
-
-        // Flowers / Buds (Lv.6+)
-        if (lv >= 6) {
-          const spots = [[-25, -8], [22, -12], [0, -34], [-35, 8], [32, 6]];
-          spots.forEach(([dx, dy]) => {
-            svg += `<circle cx="${200 + dx}" cy="${trunkTopY + dy}" r="3.5" fill="#fce7f3" />`;
-          });
-        }
-
-        // Fruits (Lv.7+) & Golden Fruits (Lv.9+)
-        if (lv >= 7) {
-          const fruitColor = lv >= 9 ? '#fbbf24' : '#ef4444';
-          const fruits = [[-18, 2], [20, 0], [-6, -20], [14, -24], [-30, -10], [28, -14]];
-          fruits.slice(0, lv >= 9 ? 6 : 4).forEach(([dx, dy]) => {
-            svg += `<circle cx="${200 + dx}" cy="${trunkTopY + dy}" r="4.5" fill="${fruitColor}" />`;
-            if (lv >= 9) {
-              svg += `<circle cx="${200 + dx}" cy="${trunkTopY + dy}" r="7.5" fill="#fde047" opacity="0.35" />`;
-            }
-          });
-        }
+      const activeTree = document.getElementById(stageDef.elementId);
+      if (activeTree) {
+        activeTree.style.transformBox = 'view-box';
+        activeTree.style.transformOrigin = '200px 235px';
+        activeTree.style.transform = `scale(${stageDef.visualScale})`;
       }
-      treeLayer.innerHTML = svg;
 
-      // Animals temporarily removed
-      creaturesLayer.innerHTML = '';
+      const accentsEl = document.getElementById('island-ground-accents');
+      if (accentsEl) accentsEl.classList.toggle('hidden', lv < 5);
 
-      document.getElementById('creatureBadge').textContent = `🌿 Lv.${lv} 自然演出`;
+      const auraEl = document.getElementById('legend-aura-circle');
+      if (auraEl) auraEl.classList.toggle('hidden', lv < 10);
+
+      const allowCreatures = Boolean(state.showCreatures);
+      const birdsEl = document.getElementById('creature-birds');
+      const squirrelEl = document.getElementById('creature-squirrel');
+      const owlEl = document.getElementById('creature-owl');
+      const turtleEl = document.getElementById('creature-turtle');
+
+      if (birdsEl) birdsEl.classList.toggle('hidden', !allowCreatures || lv < 4 || time === 'night');
+      if (squirrelEl) squirrelEl.classList.toggle('hidden', !allowCreatures || lv < 6);
+      if (owlEl) owlEl.classList.toggle('hidden', !allowCreatures || lv < 8);
+      if (turtleEl) turtleEl.classList.toggle('hidden', !allowCreatures || lv < 10);
+
+      const badge = document.getElementById('creatureBadge');
+      if (!allowCreatures) {
+        badge.textContent = '🐾 仲間: なし';
+      } else {
+        const activeList = [];
+        if (lv >= 4 && time !== 'night') activeList.push('🕊️');
+        if (lv >= 6) activeList.push('🐿️');
+        if (lv >= 8) activeList.push('🦉');
+        if (lv >= 10) activeList.push('🐢');
+        badge.textContent = activeList.length > 0 ? `🐾 仲間: ${activeList.join(' ')}` : '🐾 仲間: なし（Lv.4〜）';
+      }
+    }
+
+    function playWaterAnimation() {
+      const drop = document.getElementById('water-drop');
+      const ripple = document.getElementById('water-ripple');
+      const treeGroup = document.getElementById('tree-group');
+
+      if (drop) {
+        drop.classList.remove('water-drop-anim');
+        void drop.offsetWidth;
+        drop.classList.add('water-drop-anim');
+      }
+      if (ripple) {
+        ripple.classList.remove('ripple-anim');
+        void ripple.offsetWidth;
+        ripple.classList.add('ripple-anim');
+      }
+      if (treeGroup) {
+        treeGroup.classList.remove('tree-tapped');
+        void treeGroup.offsetWidth;
+        treeGroup.classList.add('tree-tapped');
+      }
     }
 
     function renderAll() {
@@ -1397,17 +1707,16 @@
       const { current, next, levels } = getCurrentLevelInfo(total);
 
       renderScene();
-      renderTreeAndCreatures(current.lv);
+      renderTreeAndCreatures(current);
 
-      // HUD
       document.getElementById('levelTitle').textContent = `Lv.${current.lv} ${current.name}`;
       document.getElementById('totalAmount').textContent = `¥${total.toLocaleString()}`;
 
       if (next) {
-        const span = next.minAmount - current.minAmount;
+        const span = Math.max(1, next.minAmount - current.minAmount);
         const prog = Math.min(100, Math.max(0, ((total - current.minAmount) / span) * 100));
         document.getElementById('progressFill').style.width = `${prog}%`;
-        document.getElementById('nextLevelLabel').textContent = `次の成長まで: ¥${(next.minAmount - total).toLocaleString()}`;
+        document.getElementById('nextLevelLabel').textContent = `次の成長まで: ¥${Math.max(0, next.minAmount - total).toLocaleString()}`;
       } else {
         document.getElementById('progressFill').style.width = `100%`;
         document.getElementById('nextLevelLabel').textContent = `最高ランク到達！`;
@@ -1416,16 +1725,13 @@
       const goalPct = Math.min(999, Math.round((total / state.goal) * 100));
       document.getElementById('goalPercentLabel').textContent = `目標達成率: ${goalPct}%`;
 
-      // Presets in Record Tab
       const presetChips = document.getElementById('presetChips');
       presetChips.innerHTML = state.presets.map(p =>
-        `<button type="button" class="chip-btn" onclick="selectPreset('${p.replace(/'/g, "\'")}')">${p}</button>`
+        `<button type="button" class="chip-btn" onclick="selectPreset('${p.replace(/'/g, "\\'")}')">${p}</button>`
       ).join('');
 
-      // Monthly & Yearly Dividend Summary
       renderPeriodSummary();
 
-      // Stock Contributions
       const contribCard = document.getElementById('contribCard');
       const contribList = document.getElementById('contribList');
       if (state.records.length > 0 && total > 0) {
@@ -1454,7 +1760,6 @@
         contribCard.classList.add('hidden');
       }
 
-      // History List
       const historyList = document.getElementById('historyList');
       document.getElementById('historyCount').textContent = `${state.records.length}件`;
       if (state.records.length === 0) {
@@ -1478,24 +1783,27 @@
         }).join('');
       }
 
-      // Encyclopedia
       document.getElementById('dexGoalCaption').textContent = `目標: ¥${state.goal.toLocaleString()}`;
       document.getElementById('dexList').innerHTML = levels.map(l => {
         const unlocked = total >= l.minAmount;
+        const creatureText = state.showCreatures ? l.creature : `${l.creature}（現在：設定で非表示中）`;
         return `
           <div class="dex-item ${unlocked ? 'unlocked' : 'locked'}">
             <div class="dex-icon">${unlocked ? l.icon : '🔒'}</div>
             <div style="flex:1;">
               <div style="font-size:13px; font-weight:700; color:#f8fafc;">Lv.${l.lv} ${l.name}</div>
               <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">解放条件: ¥${l.minAmount.toLocaleString()}〜</div>
-              <div style="font-size:11px; color:#fbbf24; margin-top:2px;">仲間: ${l.creature}</div>
+              <div style="font-size:11px; color:#fbbf24; margin-top:2px;">仲間: ${creatureText}</div>
             </div>
           </div>
         `;
       }).join('');
 
-      // Settings Tab Sync
       document.getElementById('goalInput').value = state.goal;
+      document.querySelectorAll('#creatureButtons .chip-btn').forEach(b => {
+        const isOn = b.dataset.val === 'on';
+        b.classList.toggle('active', isOn === Boolean(state.showCreatures));
+      });
       document.querySelectorAll('#timeButtons .chip-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.val === state.timeMode);
       });
@@ -1668,11 +1976,7 @@
       document.getElementById('amountInput').value = '';
       document.getElementById('dateInput').value = getTodayInputValue();
       renderAll();
-
-      const treeLayer = document.getElementById('treeLayer');
-      treeLayer.classList.remove('tree-bounce');
-      void treeLayer.offsetWidth;
-      treeLayer.classList.add('tree-bounce');
+      playWaterAnimation();
 
       showToast(`💧 ${stock} +¥${amount.toLocaleString()} を記録したよ！`);
     }
@@ -1751,6 +2055,13 @@
       }
     }
 
+    function setShowCreatures(flag) {
+      state.showCreatures = Boolean(flag);
+      saveState();
+      renderAll();
+      showToast(state.showCreatures ? '🐾 仲間の生き物を表示するよ！' : '🌿 仲間の生き物を非表示にしたよ');
+    }
+
     function setTimeMode(mode) {
       state.timeMode = mode;
       saveState();
@@ -1783,15 +2094,16 @@
     }
 
     function loadDemoData() {
-      const base = Math.round(state.goal * 0.72);
-      const today = new Date().toISOString().slice(0, 10).replace(/-/g, '/');
+      const base = Math.round(state.goal * 0.92);
+      const year = new Date().getFullYear();
       state.records = [
-        { stock: 'NTT', amount: Math.round(base * 0.25), date: today },
-        { stock: '三菱HCキャピタル', amount: Math.round(base * 0.35), date: today },
-        { stock: 'JT', amount: Math.round(base * 0.40), date: today }
+        { stock: 'NTT', amount: Math.round(base * 0.25), date: `${year}/03/15` },
+        { stock: '三菱HCキャピタル', amount: Math.round(base * 0.35), date: `${year}/06/20` },
+        { stock: 'JT', amount: Math.round(base * 0.40), date: `${year}/09/18` }
       ];
       saveState();
       renderAll();
+      playWaterAnimation();
       switchTab('record');
       showToast('✨ 成長デモデータを読み込みました！');
     }
@@ -1826,6 +2138,7 @@
           const parsed = JSON.parse(e.target.result);
           if (parsed && Array.isArray(parsed.records)) {
             state = { ...state, ...parsed };
+            if (typeof state.showCreatures !== 'boolean') state.showCreatures = true;
             saveState();
             renderAll();
             showToast('📥 バックアップから復元しました！');
@@ -1860,7 +2173,6 @@
       });
     }
 
-    // Init
     loadState();
     const now = new Date();
     document.getElementById('todayDateLabel').textContent = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日`;
