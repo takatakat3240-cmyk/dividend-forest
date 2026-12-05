@@ -98,18 +98,24 @@
     }
 
     .badge-pill {
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 5px 11px;
+      background: rgba(15, 23, 42, 0.22);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 3px 8px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
-      color: #fff;
+      color: rgba(255, 255, 255, 0.78);
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
+      opacity: 0.78;
+      transition: opacity 0.2s ease, background 0.2s ease;
+    }
+    .badge-pill:hover {
+      opacity: 1;
+      background: rgba(15, 23, 42, 0.52);
     }
 
     .stage-hud-bottom {
@@ -452,33 +458,58 @@
     }
     .period-list {
       display: flex;
-      flex-direction: column;
-      gap: 7px;
-      max-height: 230px;
-      overflow-y: auto;
+      align-items: flex-end;
+      gap: 8px;
+      min-height: 168px;
+      max-height: 210px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 20px 4px 6px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      scrollbar-width: thin;
     }
-    .period-row {
+    .vbar-col {
+      flex: 1 0 34px;
+      min-width: 34px;
+      max-width: 64px;
+      height: 136px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
-    }
-    .period-row-top {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 12px;
-      color: #e2e8f0;
+      justify-content: flex-end;
+      gap: 5px;
     }
-    .period-bar-bg {
-      height: 6px;
-      background: rgba(255, 255, 255, 0.09);
-      border-radius: 999px;
+    .vbar-val {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      white-space: nowrap;
+      line-height: 1;
+    }
+    .vbar-track {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px 8px 3px 3px;
+      padding: 2px 3px 0 3px;
       overflow: hidden;
     }
-    .period-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #34d399, #38bdf8);
-      border-radius: 999px;
+    .vbar-fill {
+      width: 100%;
+      min-height: 4px;
+      border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(180deg, #38bdf8 0%, #34d399 100%);
+      transition: height 0.35s ease;
+    }
+    .vbar-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+      line-height: 1.1;
     }
 
     /* Contribution Bar */
@@ -765,6 +796,10 @@
       object-fit: contain;
       object-position: center 36%;
       padding-bottom: 42px;
+      transition: padding-bottom 0.25s ease;
+    }
+    .stage-wrapper.hud-bottom-hidden #forestSvg {
+      padding-bottom: 6px;
     }
 
 </style>
@@ -775,8 +810,10 @@
 
     <div id="stageWrapper" class="stage-wrapper sky-evening-winter">
       <div class="stage-hud-top">
-        <span id="sceneBadge" class="badge-pill">🕒 自動・冬 / 夜</span>
-        <span id="creatureBadge" class="badge-pill">🐾 仲間: あり</span>
+        <div id="topStatusBadges" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span id="sceneBadge" class="badge-pill">🕒 自動・冬 / 夜</span>
+        </div>
+        <button type="button" id="quickHudToggleBtn" class="badge-pill" onclick="toggleAllStageHud()" title="上下の窓の表示/非表示を切り替え" style="cursor:pointer;">窓隠す</button>
       </div>
 
       <div id="particleLayer" class="particle-layer"></div>
@@ -1188,6 +1225,15 @@
       </div>
 
       <div class="card">
+        <h3 class="card-title">🖼️ 画面の窓（バッジ・レベル＆金額）表示</h3>
+        <p class="helper-text" style="margin-top:0;">上の状態バッジと、下のレベル・金額窓をまとめて表示／非表示にできます（画面右上のボタンでもワンタップ切替可能）。</p>
+        <div id="topHudButtons" class="preset-grid" style="margin-bottom:0;">
+          <button type="button" class="chip-btn" data-val="on" onclick="setShowTopHud(true)">🪟 すべて表示する</button>
+          <button type="button" class="chip-btn" data-val="off" onclick="setShowTopHud(false)">🫧 窓を消す（非表示）</button>
+        </div>
+      </div>
+
+      <div class="card">
         <h3 class="card-title">🐾 仲間の生き物表示</h3>
         <p class="helper-text" style="margin-top:0;">海鳥・エゾリス・白フクロウ・黄金カメなどの仲間を表示するか選べます。</p>
         <div id="creatureButtons" class="preset-grid" style="margin-bottom:0;">
@@ -1350,6 +1396,7 @@
       timeMode: 'auto',
       seasonMode: 'auto',
       showCreatures: true,
+      showTopHud: true,
       presets: ['NTT', '三菱HCキャピタル', 'JT', 'アサヒGHD', 'オルカン', '楽天SCHD'],
       records: []
     };
@@ -1362,6 +1409,9 @@
           state = { ...state, ...parsed };
           if (typeof state.showCreatures !== 'boolean') {
             state.showCreatures = true;
+          }
+          if (typeof state.showTopHud !== 'boolean') {
+            state.showTopHud = true;
           }
         }
       } catch (e) {
@@ -1668,15 +1718,17 @@
       if (turtleEl) turtleEl.classList.toggle('hidden', !allowCreatures || lv < 10);
 
       const badge = document.getElementById('creatureBadge');
-      if (!allowCreatures) {
-        badge.textContent = '🐾 仲間: なし';
-      } else {
-        const activeList = [];
-        if (lv >= 4 && time !== 'night') activeList.push('🕊️');
-        if (lv >= 6) activeList.push('🐿️');
-        if (lv >= 8) activeList.push('🦉');
-        if (lv >= 10) activeList.push('🐢');
-        badge.textContent = activeList.length > 0 ? `🐾 仲間: ${activeList.join(' ')}` : '🐾 仲間: なし（Lv.4〜）';
+      if (badge) {
+        if (!allowCreatures) {
+          badge.textContent = '🐾 仲間: なし';
+        } else {
+          const activeList = [];
+          if (lv >= 4 && time !== 'night') activeList.push('🕊️');
+          if (lv >= 6) activeList.push('🐿️');
+          if (lv >= 8) activeList.push('🦉');
+          if (lv >= 10) activeList.push('🐢');
+          badge.textContent = activeList.length > 0 ? `🐾 仲間: ${activeList.join(' ')}` : '🐾 仲間: なし（Lv.4〜）';
+        }
       }
     }
 
@@ -1800,6 +1852,22 @@
       }).join('');
 
       document.getElementById('goalInput').value = state.goal;
+      const topBadgesEl = document.getElementById('topStatusBadges');
+      const bottomHudEl = document.querySelector('.stage-hud-bottom');
+      const stageWrapEl = document.getElementById('stageWrapper');
+      const quickBtnEl = document.getElementById('quickHudToggleBtn');
+      const visible = Boolean(state.showTopHud);
+      if (topBadgesEl) topBadgesEl.classList.toggle('hidden', !visible);
+      if (bottomHudEl) bottomHudEl.classList.toggle('hidden', !visible);
+      if (stageWrapEl) stageWrapEl.classList.toggle('hud-bottom-hidden', !visible);
+      if (quickBtnEl) {
+        quickBtnEl.textContent = visible ? '窓隠す' : '窓出す';
+        quickBtnEl.style.opacity = visible ? '0.78' : '0.95';
+      }
+      document.querySelectorAll('#topHudButtons .chip-btn').forEach(b => {
+        const isOn = b.dataset.val === 'on';
+        b.classList.toggle('active', isOn === Boolean(state.showTopHud));
+      });
       document.querySelectorAll('#creatureButtons .chip-btn').forEach(b => {
         const isOn = b.dataset.val === 'on';
         b.classList.toggle('active', isOn === Boolean(state.showCreatures));
@@ -1893,21 +1961,20 @@
         highlightLabel.textContent = `${selectedSummaryYear}年の受取合計`;
         highlightVal.textContent = `¥${selectedYearSum.toLocaleString()}`;
 
-        const monthsDesc = Object.keys(monthTotals).sort((a, b) => b.localeCompare(a));
-        const maxMonthVal = Math.max(...Object.values(monthTotals), 1);
+        const allMonths = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'));
+        const maxMonthVal = Math.max(...allMonths.map(m => monthTotals[m] || 0), 1);
 
-        listEl.innerHTML = monthsDesc.map(m => {
-          const val = monthTotals[m];
-          const pct = Math.round((val / maxMonthVal) * 100);
+        listEl.innerHTML = allMonths.map(m => {
+          const val = monthTotals[m] || 0;
+          const pct = val > 0 ? Math.max(5, Math.round((val / maxMonthVal) * 100)) : 0;
+          const shortVal = val >= 10000 ? `${(val / 10000).toFixed(val % 10000 === 0 ? 0 : 1)}万` : (val > 0 ? `${Math.round(val / 100) / 10}k` : '0');
           return `
-            <div class="period-row">
-              <div class="period-row-top">
-                <span>${selectedSummaryYear}年${Number(m)}月</span>
-                <span style="font-weight:700; color:#f8fafc;">¥${val.toLocaleString()}</span>
+            <div class="vbar-col" title="${selectedSummaryYear}年${Number(m)}月: ¥${val.toLocaleString()}">
+              <span class="vbar-val">${val > 0 ? shortVal : ''}</span>
+              <div class="vbar-track">
+                <div class="vbar-fill" style="height:${pct}%; opacity:${val > 0 ? '1' : '0.12'};"></div>
               </div>
-              <div class="period-bar-bg">
-                <div class="period-bar-fill" style="width:${pct}%"></div>
-              </div>
+              <span class="vbar-label">${Number(m)}月</span>
             </div>
           `;
         }).join('');
@@ -1917,19 +1984,19 @@
         highlightLabel.textContent = `全期間（${yearsDesc.length}年分）の合計`;
         highlightVal.textContent = `¥${allSum.toLocaleString()}`;
 
+        const yearsAsc = Object.keys(yearTotals).sort((a, b) => a.localeCompare(b));
         const maxYearVal = Math.max(...Object.values(yearTotals), 1);
-        listEl.innerHTML = yearsDesc.map(y => {
+        listEl.innerHTML = yearsAsc.map(y => {
           const val = yearTotals[y];
-          const pct = Math.round((val / maxYearVal) * 100);
+          const pct = val > 0 ? Math.max(6, Math.round((val / maxYearVal) * 100)) : 0;
+          const shortVal = val >= 10000 ? `${(val / 10000).toFixed(val % 10000 === 0 ? 0 : 1)}万` : `¥${val.toLocaleString()}`;
           return `
-            <div class="period-row">
-              <div class="period-row-top">
-                <span>${y}年</span>
-                <span style="font-weight:700; color:#f8fafc;">¥${val.toLocaleString()}</span>
+            <div class="vbar-col" style="flex: 1 0 54px; max-width: 84px;" title="${y}年: ¥${val.toLocaleString()}">
+              <span class="vbar-val">${shortVal}</span>
+              <div class="vbar-track">
+                <div class="vbar-fill" style="height:${pct}%;"></div>
               </div>
-              <div class="period-bar-bg">
-                <div class="period-bar-fill" style="width:${pct}%"></div>
-              </div>
+              <span class="vbar-label">${y}年</span>
             </div>
           `;
         }).join('');
@@ -2053,6 +2120,17 @@
       } else {
         showToast('⚠️ 1,000円以上を入力してね');
       }
+    }
+
+    function setShowTopHud(flag) {
+      state.showTopHud = Boolean(flag);
+      saveState();
+      renderAll();
+      showToast(state.showTopHud ? '🪟 窓を表示するよ' : '🫧 窓を隠したよ');
+    }
+
+    function toggleAllStageHud() {
+      setShowTopHud(!Boolean(state.showTopHud));
     }
 
     function setShowCreatures(flag) {
