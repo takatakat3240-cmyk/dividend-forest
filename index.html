@@ -1339,11 +1339,11 @@
             <!-- 樹の葉グラデーション（季節で色が変わる） -->
             <linearGradient id="leafGradMain" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop id="leaf-main-1" offset="0%" stop-color="#74b472" />
-              <stop offset="100%" stop-color="#356847" />
+              <stop id="leaf-main-2" offset="100%" stop-color="#356847" />
             </linearGradient>
             <linearGradient id="leafGradLight" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop id="leaf-light-1" offset="0%" stop-color="#9ad489" />
-              <stop offset="100%" stop-color="#4e8a59" />
+              <stop id="leaf-light-2" offset="100%" stop-color="#4e8a59" />
             </linearGradient>
           </defs>
 
@@ -1671,13 +1671,12 @@
     <div id="tab-settings" class="content-area hidden">
       <div class="card">
         <h3 class="card-title">🎯 目標金額（Lv.10 伝説の黄金樹ライン）</h3>
-        <p class="helper-text" style="margin-top:0;">ボタンをタップするたびに目標金額に足していくぜ。下の入力欄で直接変更もできるで。</p>
         <div class="preset-grid">
-          <button type="button" class="chip-btn" onclick="addGoal(10000)">＋1万円</button>
-          <button type="button" class="chip-btn" onclick="addGoal(50000)">＋5万円</button>
-          <button type="button" class="chip-btn" onclick="addGoal(100000)">＋10万円</button>
-          <button type="button" class="chip-btn" onclick="addGoal(500000)">＋50万円</button>
-          <button type="button" class="chip-btn" onclick="addGoal(1000000)">＋100万円</button>
+          <button type="button" class="chip-btn" onclick="setGoal(50000)">5万円</button>
+          <button type="button" class="chip-btn" onclick="setGoal(120000)">12万円</button>
+          <button type="button" class="chip-btn" onclick="setGoal(300000)">30万円</button>
+          <button type="button" class="chip-btn" onclick="setGoal(600000)">60万円</button>
+          <button type="button" class="chip-btn" onclick="setGoal(1200000)">120万円</button>
         </div>
         <div class="input-row" style="grid-template-columns: 2fr 1fr; margin-bottom:0;">
           <input id="goalInput" type="number" inputmode="numeric" class="field" placeholder="任意の目標金額 (円)" />
@@ -1759,7 +1758,12 @@
         </div>
       </div>
 
-      
+      <div class="card">
+        <h3 class="card-title">📦 TWA / 公開チェック</h3>
+        <p class="helper-text" style="margin-top:0;">HTTPS配信・Service Worker・Manifest・アイコンの存在をブラウザ上で簡易チェックするぜ。</p>
+        <div id="twaCheckResult" class="backup-status-box" style="margin-bottom:8px;">未チェック（ボタンを押して確認）</div>
+        <button type="button" class="secondary-btn" onclick="runTwaReadinessCheck()">🔍 TWA前提条件をチェックする</button>
+      </div>
 
       <div class="card">
         <h3 class="card-title">🤖 Androidスマホ最適化</h3>
@@ -1901,7 +1905,7 @@
       { level: 1,  ratio: 0.00, name: 'めばえの種',     icon: '🌱', elementId: 'tree-stage-1', visualScale: 0.92, creature: 'なし（静かな島）' },
       { level: 2,  ratio: 0.10, name: 'ふたばの苗木',   icon: '🌿', elementId: 'tree-stage-2', visualScale: 0.90, creature: 'ふたばの苗木（まだ仲間なし）' },
       { level: 3,  ratio: 0.20, name: 'わかばの小さな木', icon: '🪴', elementId: 'tree-stage-3', visualScale: 0.86, creature: 'わかばの小さな木（まだ仲間なし）' },
-      { level: 4,  ratio: 0.30, name: '枝葉の中木',     icon: '🕊️', elementId: 'tree-stage-4', visualScale: 0.78, creature: '🕊️ 海鳥たち（昼間）' },
+      { level: 4,  ratio: 0.30, name: '枝葉の中木',     icon: '🕊️', elementId: 'tree-stage-4', visualScale: 0.96, creature: '🕊️ 海鳥たち（昼間）' },
       { level: 5,  ratio: 0.40, name: '青葉の中木',     icon: '🌸', elementId: 'tree-stage-4', visualScale: 1.04, creature: '🕊️ 海鳥たち ＋ 島の草花' },
       { level: 6,  ratio: 0.50, name: '育ち盛りの木',   icon: '🐿️', elementId: 'tree-stage-5', visualScale: 0.98, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス' },
       { level: 7,  ratio: 0.60, name: '木陰のしっかり木', icon: '🌳', elementId: 'tree-stage-5', visualScale: 1.06, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス' },
@@ -3137,7 +3141,17 @@
       showToast('🗑️ 1件削除しました');
     }
 
-    async 
+    async function runTwaReadinessCheck() {
+      const box = document.getElementById('twaCheckResult');
+      if (!box) return;
+      const isHttps = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      const hasSwApi = ('serviceWorker' in navigator);
+      let swActive = false;
+      if (hasSwApi) {
+        try {
+          const reg = await navigator.serviceWorker.getRegistration();
+          swActive = Boolean(reg && (reg.active || reg.installing || reg.waiting));
+        } catch (_) {}
       }
       let manifestOk = false;
       try {
@@ -3175,12 +3189,6 @@
       saveState();
       renderAll();
       showToast(`🎯 目標を ¥${val.toLocaleString()} に設定しました`);
-    }
-
-    function addGoal(val) {
-      const newGoal = state.goal + val;
-      setGoal(newGoal);
-      showToast(`➕ ¥${val.toLocaleString()} を足して、目標 ¥${newGoal.toLocaleString()} にしたぜ`);
     }
 
     function applyCustomGoal() {
