@@ -755,6 +755,62 @@
       flex-direction: column;
       gap: 8px;
     }
+    .preset-manage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .preset-manage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 7px 10px;
+    }
+    .preset-manage-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .preset-manage-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .preset-move-btn {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #bae6fd;
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .preset-move-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+    .preset-del-btn {
+      background: rgba(248, 113, 113, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      color: #fca5a5;
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
   
     @keyframes swayGentle {
       0%, 100% { transform: rotate(0deg); }
@@ -1301,7 +1357,8 @@
 
       <div class="card">
         <h3 class="card-title">🏷️ マイ銘柄プリセット管理</h3>
-        <div id="settingsPresetList" class="preset-grid"></div>
+        <p class="helper-text" style="margin-top:0;">↑↓で順番を変えられ、水やり画面のチップ順にもすぐ反映されるぜ。</p>
+        <div id="settingsPresetList" class="preset-manage-list"></div>
         <div class="input-row" style="grid-template-columns: 2fr 1fr; margin-bottom:0;">
           <input id="newPresetInput" type="text" class="field" placeholder="追加する銘柄名" />
           <button type="button" class="secondary-btn" onclick="addPreset()">＋ 追加</button>
@@ -1928,12 +1985,25 @@
       document.querySelectorAll('#seasonButtons .chip-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.val === state.seasonMode);
       });
-      document.getElementById('settingsPresetList').innerHTML = state.presets.map((p, idx) =>
-        `<span class="chip-btn" style="display:inline-flex; align-items:center; gap:6px;">
-          ${p}
-          <span onclick="removePreset(${idx})" style="color:#fca5a5; cursor:pointer; font-weight:800;">×</span>
-        </span>`
-      ).join('');
+      const presetListEl = document.getElementById('settingsPresetList');
+      if (state.presets.length === 0) {
+        presetListEl.innerHTML = `<div class="helper-text" style="margin:0 0 8px 0;">プリセットはまだないぞ。下から追加してくれや。</div>`;
+      } else {
+        presetListEl.innerHTML = state.presets.map((p, idx) => {
+          const isFirst = idx === 0;
+          const isLast = idx === state.presets.length - 1;
+          return `
+            <div class="preset-manage-row">
+              <span class="preset-manage-name">${idx + 1}. ${p}</span>
+              <div class="preset-manage-actions">
+                <button type="button" class="preset-move-btn" onclick="movePreset(${idx}, -1)" ${isFirst ? 'disabled' : ''} title="上へ移動">↑</button>
+                <button type="button" class="preset-move-btn" onclick="movePreset(${idx}, 1)" ${isLast ? 'disabled' : ''} title="下へ移動">↓</button>
+                <button type="button" class="preset-del-btn" onclick="removePreset(${idx})" title="削除">×</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
     }
 
     let summaryPeriodMode = 'month';
@@ -2298,6 +2368,17 @@
         showToast(`🏷️ 「${val}」を追加しました`);
       }
       input.value = '';
+    }
+
+    function movePreset(idx, delta) {
+      const targetIdx = idx + delta;
+      if (idx < 0 || idx >= state.presets.length) return;
+      if (targetIdx < 0 || targetIdx >= state.presets.length) return;
+      const temp = state.presets[idx];
+      state.presets[idx] = state.presets[targetIdx];
+      state.presets[targetIdx] = temp;
+      saveState();
+      renderAll();
     }
 
     function removePreset(idx) {
