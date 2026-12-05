@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dividend-forest-v35';
+const CACHE_NAME = 'dividend-forest-v36';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

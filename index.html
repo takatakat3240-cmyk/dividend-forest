@@ -1261,9 +1261,10 @@
           <button type="button" class="chip-btn" data-val="off" onclick="setShowConversion(false)">🙈 非表示にする</button>
         </div>
         <div id="conversionModeButtons" class="preset-grid" style="margin-bottom:0;">
-          <button type="button" class="chip-btn" data-val="both" onclick="setConversionDisplayMode('both')">両方（時給＋日給）</button>
+          <button type="button" class="chip-btn" data-val="both" onclick="setConversionDisplayMode('both')">全部（時給・日給・月給）</button>
           <button type="button" class="chip-btn" data-val="hourly" onclick="setConversionDisplayMode('hourly')">⏰ 時給だけ</button>
           <button type="button" class="chip-btn" data-val="daily" onclick="setConversionDisplayMode('daily')">☀️ 日給だけ</button>
+          <button type="button" class="chip-btn" data-val="monthly" onclick="setConversionDisplayMode('monthly')">🗓️ 月給（月平均）だけ</button>
         </div>
       </div>
 
@@ -1451,8 +1452,8 @@
           if (typeof state.showConversion !== 'boolean') {
             state.showConversion = true;
           }
-          if (!['both', 'hourly', 'daily'].includes(state.conversionDisplayMode)) {
-            state.conversionDisplayMode = state.showConversion ? 'both' : 'both';
+          if (!['both', 'hourly', 'daily', 'monthly'].includes(state.conversionDisplayMode)) {
+            state.conversionDisplayMode = 'both';
           }
         }
       } catch (e) {
@@ -1965,14 +1966,16 @@
       return '0.01未満';
     }
 
-    function getEncouragingCaption(hourlyVal, dailyVal, mode = 'both') {
+    function getEncouragingCaption(hourlyVal, dailyVal, monthlyVal, mode = 'both') {
       const prefix = mode === 'hourly'
         ? '1時間寝てても生まれた分。'
         : mode === 'daily'
           ? '一日寝てても生まれた分。'
-          : '1時間寝てても生まれた分。一日寝てても生まれた分。';
+          : mode === 'monthly'
+            ? '月平均で生まれた分。'
+            : '1時間寝てても・一日寝てても・月平均で生まれた分。';
 
-      if (hourlyVal < 1 && dailyVal < 15) {
+      if (hourlyVal < 1 && dailyVal < 15 && monthlyVal < 300) {
         return `${prefix}今はまだ種から芽へ伸ばす助走だぜ`;
       }
       if (dailyVal < 150) {
@@ -1998,25 +2001,35 @@
       const days = periodType === 'year' ? 365 : 30;
       const hourly = amt / hours;
       const daily = amt / days;
+      const monthly = periodType === 'year' ? (amt / 12) : amt;
+
       const hText = hourly >= 0.01 ? `約${formatAmountCompact(hourly)}円` : '0.01円未満';
       const dText = daily >= 0.01 ? `約${formatAmountCompact(daily)}円` : '0.01円未満';
-      const mode = state.conversionDisplayMode || 'both';
-      const msg = getEncouragingCaption(hourly, daily, mode);
+      const mText = monthly >= 0.01 ? `約${formatAmountCompact(monthly)}円` : '0.01円未満';
 
-      let ratePart = `時給 ${hText} ／ 日給 ${dText}`;
+      const mode = state.conversionDisplayMode || 'both';
+      const msg = getEncouragingCaption(hourly, daily, monthly, mode);
+
+      let ratePart = `時給 ${hText} ／ 日給 ${dText} ／ 月給 ${mText}`;
       if (mode === 'hourly') ratePart = `時給 ${hText}`;
       if (mode === 'daily') ratePart = `日給 ${dText}`;
+      if (mode === 'monthly') ratePart = `月給（月平均） ${mText}`;
 
       subEl.innerHTML = `<span style="color:#e2e8f0; font-weight:700;">${ratePart}</span><br><span style="color:#94a3b8;">${msg}</span>`;
     }
 
     function setConversionDisplayMode(mode) {
-      if (!['both', 'hourly', 'daily'].includes(mode)) return;
+      if (!['both', 'hourly', 'daily', 'monthly'].includes(mode)) return;
       state.conversionDisplayMode = mode;
       state.showConversion = true;
       saveState();
       renderAll();
-      const labels = { both: '時給＋日給', hourly: '時給だけ', daily: '日給だけ' };
+      const labels = {
+        both: '時給・日給・月給',
+        hourly: '時給だけ',
+        daily: '日給だけ',
+        monthly: '月給（月平均）だけ'
+      };
       showToast(`⏱️ ${labels[mode]}を表示するよ`);
     }
 
