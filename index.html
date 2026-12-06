@@ -889,6 +889,11 @@
       padding: 16px;
     }
 
+    /* 履歴画面の上に編集フォームを重ねて、修正ボタンからすぐ入力できるようにする */
+    #editModal {
+      z-index: 140;
+    }
+
     .modal-card {
       width: 100%;
       max-width: 400px;
@@ -1991,7 +1996,7 @@
           <span id="todayDateLabel" class="trigger-meta"></span>
         </div>
         <div class="trigger-foot">
-          <span class="trigger-hint">現金配当・再投資型分配金・積立投資を切替入力</span>
+          <span class="trigger-hint">現金配当・再投資型分配金・投資元本を切替入力</span>
           <span class="trigger-open is-green">開く ＋</span>
         </div>
       </div>
@@ -2040,7 +2045,7 @@
 
             <div class="kpi-box">
               <div class="kpi-top">
-                <span class="kpi-label">🪵 積立投資元本累計（幹・根）</span>
+                <span class="kpi-label">🪵 投資元本累計（幹・根）</span>
                 <span id="kpiInstallmentAmount" class="kpi-amount" style="color:#7dd3fc;">¥0</span>
               </div>
               <div class="kpi-sub">
@@ -2059,7 +2064,7 @@
               <strong id="overallIncomeTotal" style="color:#fef08a;">¥0</strong>
             </div>
             <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:4px;">
-              <span style="color:#7dd3fc; font-weight:700;">🌱 積立投資元本合計（配当・分配金とは別管理）</span>
+              <span style="color:#7dd3fc; font-weight:700;">🌱 投資元本合計（配当・分配金とは別管理）</span>
               <strong id="overallPrincipalTotal" style="color:#bae6fd;">¥0</strong>
             </div>
             <div style="display:flex; justify-content:space-between; gap:8px; padding-top:4px; border-top:1px solid rgba(255,255,255,0.1);">
@@ -2155,9 +2160,9 @@
         </div>
 
         <div class="kpi-box" style="margin-bottom:8px;">
-          <div style="font-size:12px; font-weight:700; color:#7dd3fc; margin-bottom:6px;">🪵 積立投資の年間目標金額（元本ベース）</div>
+          <div style="font-size:12px; font-weight:700; color:#7dd3fc; margin-bottom:6px;">🪵 投資元本の年間目標金額（元本ベース）</div>
           <div class="input-row" style="grid-template-columns: 2fr 1fr; margin-bottom:0;">
-            <input id="goalInstallmentInput" type="number" inputmode="numeric" class="field" placeholder="積立投資の目標 (円)" />
+            <input id="goalInstallmentInput" type="number" inputmode="numeric" class="field" placeholder="投資元本の目標 (円)" />
             <button type="button" class="secondary-btn" onclick="applyIndividualGoals()">反映</button>
           </div>
         </div>
@@ -2169,7 +2174,7 @@
 
       <div class="card">
         <h3 class="card-title">⚖️ 成長ポイント配分比率（合計100%）</h3>
-        <p class="helper-text" style="margin-top:0;">各目標に対する達成率に掛ける重み付けです。実際の金額集計は変わらず、成長ポイントの計算だけに適用されます（初期値: 現金配当30% / 再投資分配金20% / 積立投資50%）。</p>
+        <p class="helper-text" style="margin-top:0;">各目標に対する達成率に掛ける重み付けです。実際の金額集計は変わらず、成長ポイントの計算だけに適用されます（初期値: 現金配当30% / 再投資分配金20% / 投資元本50%）。</p>
         <div class="input-row" style="grid-template-columns: repeat(3, 1fr); margin-bottom:8px;">
           <div>
             <div style="font-size:11px; color:#fde047; font-weight:700; margin-bottom:4px;">現金配当 (%)</div>
@@ -2180,7 +2185,7 @@
             <input id="weightReinvestInput" type="number" inputmode="numeric" min="0" max="100" class="field" />
           </div>
           <div>
-            <div style="font-size:11px; color:#7dd3fc; font-weight:700; margin-bottom:4px;">積立投資 (%)</div>
+            <div style="font-size:11px; color:#7dd3fc; font-weight:700; margin-bottom:4px;">投資元本 (%)</div>
             <input id="weightInstallmentInput" type="number" inputmode="numeric" min="0" max="100" class="field" />
           </div>
         </div>
@@ -2257,6 +2262,66 @@
         </div>
       </div>
 
+      <div class="card" id="recurringPlanCard">
+        <h3 class="card-title">🗓️ 定期積立スケジュール</h3>
+        <p class="helper-text" style="margin-top:0;">毎月の積立予定を登録できます。予定日を過ぎたら、証券会社で約定を確認してから「積立済み」を押してください。アプリが自動で投資記録を作ることはありません。</p>
+        <div class="input-row">
+          <input id="planStockInput" type="text" class="field" placeholder="銘柄名（例：オルカン）" />
+          <input id="planAmountInput" type="number" min="1" inputmode="numeric" class="field" placeholder="毎月の金額（円）" />
+        </div>
+        <div class="input-row" style="grid-template-columns:1fr 1fr;">
+          <label class="helper-text">毎月の積立日
+            <select id="planDayInput" class="field">
+              <option value="1">1日</option>
+              <option value="2">2日</option>
+              <option value="3">3日</option>
+              <option value="4">4日</option>
+              <option value="5">5日</option>
+              <option value="6">6日</option>
+              <option value="7">7日</option>
+              <option value="8">8日</option>
+              <option value="9">9日</option>
+              <option value="10">10日</option>
+              <option value="11">11日</option>
+              <option value="12">12日</option>
+              <option value="13">13日</option>
+              <option value="14">14日</option>
+              <option value="15">15日</option>
+              <option value="16">16日</option>
+              <option value="17">17日</option>
+              <option value="18">18日</option>
+              <option value="19">19日</option>
+              <option value="20">20日</option>
+              <option value="21">21日</option>
+              <option value="22">22日</option>
+              <option value="23">23日</option>
+              <option value="24">24日</option>
+              <option value="25">25日</option>
+              <option value="26">26日</option>
+              <option value="27">27日</option>
+              <option value="28">28日</option>
+              <option value="29">29日</option>
+              <option value="30">30日</option>
+              <option value="31">31日</option>
+            </select>
+          </label>
+          <label class="helper-text">開始月
+            <input id="planStartInput" type="month" class="field" />
+          </label>
+        </div>
+        <div class="input-row" style="grid-template-columns:1fr 1fr;">
+          <label class="helper-text">終了月（任意）
+            <input id="planEndInput" type="month" class="field" />
+          </label>
+          <div style="display:flex;align-items:end;">
+            <button type="button" id="planSaveBtn" class="primary-btn" style="margin:0;" onclick="saveRecurringPlan()">＋ 積立予定を追加</button>
+          </div>
+        </div>
+        <div id="recurringPlanSummary" class="helper-text" style="margin:8px 0 10px;"></div>
+        <div id="recurringPlanList"></div>
+        <div id="recurringDueList" style="margin-top:12px;"></div>
+      </div>
+
       <div class="card">
         <h3 class="card-title">🧪 デモ体験・初期化</h3>
         <p class="helper-text" style="margin-top:0;">3種類のサンプルデータを一括入力して成長を試したり、すべての記録を消して最初からやり直せます。</p>
@@ -2303,7 +2368,7 @@
         <select id="editTypeSelect" class="field" style="margin-bottom:8px;">
           <option value="cash">🍎 現金配当（実り）</option>
           <option value="reinvest">🍃 再投資型分配金（枝葉）</option>
-          <option value="installment">🪵 積立投資（幹・根・元本）</option>
+          <option value="installment">🪵 投資元本（幹・根・元本）</option>
         </select>
         <div style="font-size:11px; color:#94a3b8; margin-bottom:4px;">銘柄名</div>
         <input id="editStockInput" type="text" class="field" style="margin-bottom:8px;" placeholder="銘柄名" />
@@ -2337,7 +2402,7 @@
             <span style="font-size:9px; opacity:0.85;">再投資分・枝葉</span>
           </button>
           <button type="button" id="typeTabInstallment" class="type-tab-btn" data-type="installment" onclick="selectRecordType('installment')">
-            <span>🪵 積立投資</span>
+            <span>🪵 投資元本</span>
             <span style="font-size:9px; opacity:0.85;">毎月の元本・幹根</span>
           </button>
         </div>
@@ -2461,12 +2526,12 @@
       },
       installment: {
         key: 'installment',
-        label: '積立投資',
-        shortBadge: '🪵 積立投資',
+        label: '投資元本',
+        shortBadge: '🪵 投資元本',
         cssClass: 'installment',
         imagery: '幹・根',
-        guide: 'オルカンなどの積立投資元本を記録します（配当金・分配金の累計には含めず、幹・根の成長に反映）。',
-        submitLabel: '🪵 積立投資を記録して樹を育てる'
+        guide: 'オルカンなどの投資元本を記録します（配当金・分配金の累計には含めず、幹・根の成長に反映）。',
+        submitLabel: '🪵 投資元本を記録して樹を育てる'
       }
     };
 
@@ -2576,7 +2641,9 @@
         stock: String(rec.stock || '配当金').trim() || '配当金',
         amount: Number(rec.amount || 0),
         date: String(rec.date || '').trim(),
-        memo: String(rec.memo || '').trim()
+        memo: String(rec.memo || '').trim(),
+        recurringPlanId: rec.recurringPlanId ? String(rec.recurringPlanId) : null,
+        scheduledMonth: rec.scheduledMonth ? String(rec.scheduledMonth) : null
       };
     }
 
@@ -2629,7 +2696,8 @@
         { name: 'オルカン', color: '#34d399' },
         { name: '楽天SCHD', color: '#34d399' }
       ],
-      records: []
+      records: [],
+      recurringPlans: []
     };
 
     function sanitizeState(parsed) {
@@ -2642,6 +2710,27 @@
       merged.records = (Array.isArray(merged.records) ? merged.records : [])
         .map(normalizeRecordItem)
         .filter(r => r && r.amount > 0);
+
+      merged.recurringPlans = (Array.isArray(merged.recurringPlans) ? merged.recurringPlans : [])
+        .map((plan, index) => {
+          if (!plan || typeof plan !== 'object') return null;
+          const name = String(plan.stock || '').trim();
+          const amount = Number(plan.amount || 0);
+          const day = Math.min(31, Math.max(1, Math.floor(Number(plan.day || 1))));
+          const startMonth = String(plan.startMonth || '').trim();
+          const endMonth = String(plan.endMonth || '').trim();
+          if (!name || !Number.isFinite(amount) || amount <= 0 || !/^\\d{4}-\\d{2}$/.test(startMonth)) return null;
+          return {
+            id: String(plan.id || `plan_${Date.now()}_${index}`),
+            stock: name,
+            amount,
+            day,
+            startMonth,
+            endMonth: /^\\d{4}-\\d{2}$/.test(endMonth) ? endMonth : '',
+            active: plan.active !== false
+          };
+        })
+        .filter(Boolean);
 
       const baseGoal = Number(merged.goal || 120000);
       merged.goals = {
@@ -3395,6 +3484,7 @@
       }
       renderBackupStatus();
       renderPerformanceSummary(metrics);
+      renderRecurringPlans();
 
       renderPresetColorTabs();
       const filteredRecordPresets = getFilteredPresets(recordPresetFilterColor);
@@ -3882,6 +3972,188 @@
       if (modal) modal.classList.add('hidden');
     }
 
+    let editingRecurringPlanId = null;
+
+    function currentMonthKey(date = new Date()) {
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function monthDateForPlan(monthKey, day) {
+      const [year, month] = monthKey.split('-').map(Number);
+      const lastDay = new Date(year, month, 0).getDate();
+      const actualDay = Math.min(Number(day), lastDay);
+      return `${year}/${String(month).padStart(2, '0')}/${String(actualDay).padStart(2, '0')}`;
+    }
+
+    function getPlanMonths(plan, throughMonth = currentMonthKey()) {
+      const months = [];
+      let cursor = plan.startMonth;
+      const end = plan.endMonth && plan.endMonth < throughMonth ? plan.endMonth : throughMonth;
+      while (cursor <= end && months.length < 60) {
+        months.push(cursor);
+        const [y, m] = cursor.split('-').map(Number);
+        const next = new Date(y, m, 1);
+        cursor = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}`;
+      }
+      return months;
+    }
+
+    function getPlanRecord(planId, monthKey) {
+      return state.records.find(r => r.recurringPlanId === planId && r.scheduledMonth === monthKey);
+    }
+
+    function saveRecurringPlan() {
+      const stock = document.getElementById('planStockInput').value.trim();
+      const amount = Number(document.getElementById('planAmountInput').value);
+      const day = Number(document.getElementById('planDayInput').value);
+      const startMonth = document.getElementById('planStartInput').value;
+      const endMonth = document.getElementById('planEndInput').value;
+      if (!stock || !Number.isFinite(amount) || amount <= 0 || !startMonth) {
+        showToast('銘柄名・金額・開始月を入力してね');
+        return;
+      }
+      if (endMonth && endMonth < startMonth) {
+        showToast('終了月は開始月以降にしてね');
+        return;
+      }
+      if (editingRecurringPlanId) {
+        const plan = state.recurringPlans.find(p => p.id === editingRecurringPlanId);
+        if (plan) Object.assign(plan, { stock, amount, day, startMonth, endMonth });
+      } else {
+        state.recurringPlans.push({
+          id: `plan_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+          stock, amount, day, startMonth, endMonth, active: true
+        });
+      }
+      editingRecurringPlanId = null;
+      document.getElementById('planStockInput').value = '';
+      document.getElementById('planAmountInput').value = '';
+      document.getElementById('planDayInput').value = '1';
+      document.getElementById('planStartInput').value = currentMonthKey();
+      document.getElementById('planEndInput').value = '';
+      document.getElementById('planSaveBtn').textContent = '＋ 積立予定を追加';
+      saveState();
+      renderRecurringPlans();
+      showToast('🗓️ 積立予定を保存したぜ');
+    }
+
+    function editRecurringPlan(id) {
+      const plan = state.recurringPlans.find(p => p.id === id);
+      if (!plan) return;
+      editingRecurringPlanId = id;
+      document.getElementById('planStockInput').value = plan.stock;
+      document.getElementById('planAmountInput').value = plan.amount;
+      document.getElementById('planDayInput').value = String(plan.day);
+      document.getElementById('planStartInput').value = plan.startMonth;
+      document.getElementById('planEndInput').value = plan.endMonth || '';
+      document.getElementById('planSaveBtn').textContent = '変更を保存';
+      document.getElementById('recurringPlanCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function toggleRecurringPlan(id) {
+      const plan = state.recurringPlans.find(p => p.id === id);
+      if (!plan) return;
+      plan.active = !plan.active;
+      saveState();
+      renderRecurringPlans();
+    }
+
+    function deleteRecurringPlan(id) {
+      const plan = state.recurringPlans.find(p => p.id === id);
+      if (!plan || !confirm(`「${plan.stock}」の積立予定を削除する？\\n過去の積立記録は残るぜ。`)) return;
+      state.recurringPlans = state.recurringPlans.filter(p => p.id !== id);
+      saveState();
+      renderRecurringPlans();
+    }
+
+    function confirmRecurringContribution(planId, monthKey) {
+      const plan = state.recurringPlans.find(p => p.id === planId);
+      if (!plan || getPlanRecord(planId, monthKey)) return;
+      const dueDate = monthDateForPlan(monthKey, plan.day);
+      const today = getTodayInputValue().replace(/-/g, '/');
+      if (dueDate > today) {
+        showToast('積立予定日になってから確認できるぜ');
+        return;
+      }
+      if (!confirm(`${plan.stock} の ${monthKey} 分、¥${plan.amount.toLocaleString()} は証券会社で約定済み？\\n確認後に投資元本へ記録するぜ。`)) return;
+      state.records.push({
+        type: 'installment',
+        stock: plan.stock,
+        amount: plan.amount,
+        date: dueDate,
+        memo: `定期積立（${monthKey}）`,
+        recurringPlanId: plan.id,
+        scheduledMonth: monthKey
+      });
+      saveState();
+      renderAll();
+      showToast(`🪵 ${plan.stock} ${monthKey}分を記録したぜ`);
+    }
+
+    function renderRecurringPlans() {
+      const list = document.getElementById('recurringPlanList');
+      const dueList = document.getElementById('recurringDueList');
+      const summary = document.getElementById('recurringPlanSummary');
+      if (!list || !dueList || !summary) return;
+      const activePlans = state.recurringPlans.filter(p => p.active);
+      const monthlyTotal = activePlans.reduce((sum, p) => sum + p.amount, 0);
+      summary.textContent = `稼働中の毎月予定額：¥${monthlyTotal.toLocaleString()} ／ ${activePlans.length}件`;
+      if (!state.recurringPlans.length) {
+        list.innerHTML = '<p class="helper-text">まだ積立予定はありません。上から銘柄・金額・日付を登録してね。</p>';
+      } else {
+        list.innerHTML = state.recurringPlans.map(plan => `
+          <div class="history-item" style="align-items:center;">
+            <div class="history-meta" style="flex:1;">
+              <span class="history-stock">${escapeHtml(plan.stock)} <span class="type-badge installment">${plan.active ? '稼働中' : '停止中'}</span></span>
+              <span class="history-date">毎月${plan.day}日・¥${Number(plan.amount).toLocaleString()} ／ ${escapeHtml(plan.startMonth)}${plan.endMonth ? `〜${escapeHtml(plan.endMonth)}` : '〜'}</span>
+            </div>
+            <div class="history-right">
+              <button type="button" class="edit-btn" onclick="editRecurringPlan('${plan.id}')">編集</button>
+              <button type="button" class="edit-btn" onclick="toggleRecurringPlan('${plan.id}')">${plan.active ? '停止' : '再開'}</button>
+              <button type="button" class="del-btn" onclick="deleteRecurringPlan('${plan.id}')">✕</button>
+            </div>
+          </div>`).join('');
+      }
+
+      const now = new Date();
+      const today = getTodayInputValue().replace(/-/g, '/');
+      const pending = [];
+      state.recurringPlans.filter(p => p.active).forEach(plan => {
+        getPlanMonths(plan).forEach(monthKey => {
+          if (getPlanRecord(plan.id, monthKey)) return;
+          const dueDate = monthDateForPlan(monthKey, plan.day);
+          pending.push({ plan, monthKey, dueDate, overdue: dueDate <= today });
+        });
+      });
+      pending.sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+      const currentMonthPending = pending.filter(x => x.monthKey === currentMonthKey());
+      const currentMonthConfirmed = state.records.filter(r =>
+        r.type === 'installment' && r.scheduledMonth === currentMonthKey()
+      ).reduce((sum, r) => sum + Number(r.amount || 0), 0);
+      const currentMonthPlanned = activePlans.reduce((sum, p) => {
+        const inRange = currentMonthKey() >= p.startMonth && (!p.endMonth || currentMonthKey() <= p.endMonth);
+        return sum + (inRange ? p.amount : 0);
+      }, 0);
+      const currentMonthPendingAmount = currentMonthPending.reduce((sum, x) => sum + x.plan.amount, 0);
+      const monthInfo = `<div class="total-split-box" style="margin-bottom:10px;">
+        <div>今月の予定：<strong>¥${currentMonthPlanned.toLocaleString()}</strong></div>
+        <div>今月の確認済み：<strong>¥${currentMonthConfirmed.toLocaleString()}</strong></div>
+        <div>今月の未確認：<strong>¥${currentMonthPendingAmount.toLocaleString()}</strong></div>
+      </div>`;
+      const pendingHtml = pending.length ? pending.map(item => `
+        <div class="history-item" style="align-items:center;">
+          <div class="history-meta" style="flex:1;">
+            <span class="history-stock">${escapeHtml(item.plan.stock)} <span class="type-badge installment">${escapeHtml(item.monthKey)}</span></span>
+            <span class="history-date">予定日：${item.dueDate} ／ ¥${item.plan.amount.toLocaleString()}</span>
+            <span class="history-memo">${item.overdue ? '予定日を過ぎています。約定を確認してね。' : '予定日になったら確認できます。'}</span>
+          </div>
+          <div class="history-right">
+            ${item.overdue ? `<button type="button" class="edit-btn" onclick="confirmRecurringContribution('${item.plan.id}','${item.monthKey}')">積立済み</button>` : '<span class="helper-text">予定</span>'}
+          </div>
+        </div>`).join('') : '<p class="helper-text">未確認の積立予定はありません。</p>';
+      dueList.innerHTML = monthInfo + '<div class="helper-text" style="font-weight:800;margin-bottom:6px;">未確認の積立予定</div>' + pendingHtml;
+    }
+
     function recordDividend() {
       const type = normalizeRecordType(currentRecordType);
       const tInfo = RECORD_TYPES[type];
@@ -3974,6 +4246,7 @@
       document.getElementById('editDateInput').value = toDateInputValue(rec.date);
       document.getElementById('editMemoInput').value = rec.memo || '';
       document.getElementById('editModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('editStockInput')?.focus(), 50);
     }
 
     function closeEditModal() {
@@ -4312,10 +4585,41 @@
         showToast('⚠️ すでに同じ銘柄名があるぜ');
         return;
       }
+      const oldName = currentItem.name;
       state.presets[idx] = { name: trimmed, color: nextColor };
-      saveState();
-      renderAll();
-      showToast(`✏️ 「${trimmed}」に修正したよ！`);
+
+      // プリセット名を変えたら、同じ銘柄名で保存されている過去記録と
+      // 定期積立プランも一括更新する。金額・日付・メモなどは変更しない。
+      if (oldName !== trimmed) {
+        let updatedRecords = 0;
+        let updatedPlans = 0;
+        (state.records || []).forEach(record => {
+          if (record.stock === oldName) {
+            record.stock = trimmed;
+            updatedRecords++;
+          }
+        });
+        (state.recurringPlans || []).forEach(plan => {
+          if (plan.stock === oldName) {
+            plan.stock = trimmed;
+            updatedPlans++;
+          }
+        });
+
+        // 入力途中のフォームにも新しい名前を反映する。
+        ['stockInput', 'planStockInput'].forEach(id => {
+          const input = document.getElementById(id);
+          if (input && input.value.trim() === oldName) input.value = trimmed;
+        });
+
+        saveState();
+        renderAll();
+        showToast(`✏️「${oldName}」を「${trimmed}」に変更！過去記録${updatedRecords}件・積立予定${updatedPlans}件も更新したぜ`);
+      } else {
+        saveState();
+        renderAll();
+        showToast(`✏️「${trimmed}」の色を更新したよ！`);
+      }
     }
 
     let presetDragCleanup = null;
@@ -4596,6 +4900,8 @@
       document.getElementById('todayDateLabel').textContent =
         `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')}`;
       document.getElementById('dateInput').value = getTodayInputValue();
+      const planStart = document.getElementById('planStartInput');
+      if (planStart && !planStart.value) planStart.value = currentMonthKey();
       selectRecordType(currentRecordType);
       renderAll();
 
