@@ -381,6 +381,138 @@
       color: #7dd3fc;
     }
 
+
+    .type-badge.stock {
+      background: rgba(167, 139, 250, 0.16);
+      border: 1px solid rgba(167, 139, 250, 0.42);
+      color: #c4b5fd;
+    }
+    .type-badge.acct {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e2e8f0;
+    }
+    .stock-toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 10px 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(167, 139, 250, 0.10);
+      border: 1px solid rgba(167, 139, 250, 0.36);
+      color: #ddd6fe;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .stock-toggle-row input {
+      width: 20px;
+      height: 20px;
+      accent-color: #a78bfa;
+      flex-shrink: 0;
+    }
+    .stock-toggle-row small {
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      color: #c4b5fd;
+      opacity: 0.85;
+    }
+    .stock-fields {
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(167, 139, 250, 0.07);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+    }
+    .stock-fields .input-row { margin-bottom: 8px; }
+    .stock-field-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #c4b5fd;
+      margin: 0 0 3px 2px;
+    }
+    .acct-btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .acct-btn-row .chip-btn {
+      text-align: center;
+      padding: 9px 4px;
+    }
+    .stock-calc-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .stock-calc-box .calc-formula { font-size: 10px; color: #94a3b8; line-height: 1.4; }
+    .stock-calc-box .calc-total { font-size: 17px; font-weight: 800; color: #c4b5fd; white-space: nowrap; }
+    .stock-holding-preview { font-size: 11px; color: #c4b5fd; margin-top: 6px; min-height: 14px; }
+    .acct-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .acct-summary-box {
+      padding: 8px 6px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      text-align: center;
+    }
+    .acct-summary-box .acct-name { font-size: 10px; color: #cbd5e1; font-weight: 700; }
+    .acct-summary-box .acct-val { font-size: 13px; font-weight: 800; color: #c4b5fd; margin-top: 2px; word-break: break-all; }
+    .acct-summary-note {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .holding-item {
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 8px;
+    }
+    .holding-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .holding-head .holding-shares { color: #c4b5fd; white-space: nowrap; }
+    .holding-acct-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 5px;
+      flex-wrap: wrap;
+    }
+    .contrib-acct-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
     .input-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1211,6 +1343,13 @@
     }
     .tree-sway { transform-origin: 200px 236px; animation: swayGentle 5.5s ease-in-out infinite; }
     .tree-tapped { transform-origin: 200px 236px; animation: treeTapBounce 0.55s ease-out; }
+    @keyframes shoreBubble {
+      0%   { opacity: 0; transform: translate(0px, 0px) scale(0.5); }
+      14%  { opacity: 0.95; }
+      55%  { opacity: 0.7; }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.15); }
+    }
+    .shore-bubble { opacity: 0; animation: shoreBubble 4.4s ease-out infinite; }
     @keyframes shoreRing { 0% { opacity: 0; transform: scale(0.94); } 18% { opacity: 0.55; } 100% { opacity: 0; transform: scale(1.22); } }
     @keyframes shoreFoam { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -20; } }
     @keyframes shoreFoamBack { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 16; } }
@@ -1690,6 +1829,11 @@
               <stop offset="62%" stop-color="#f4f8fc" />
               <stop offset="100%" stop-color="#dae7f5" />
             </linearGradient>
+            <radialGradient id="bubbleGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+              <stop offset="45%" stop-color="#e0f7ff" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#bae6fd" stop-opacity="0" />
+            </radialGradient>
             <filter id="shoreBlur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="3" /></filter>
             <filter id="snowSoft" x="-25%" y="-60%" width="150%" height="240%">
               <feGaussianBlur stdDeviation="0.85" />
@@ -1831,8 +1975,82 @@
               <path d="M 109 245.5 Q 125 264 200 264 Q 275 264 291 245.5" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.2" filter="url(#shoreBlur)" />
               <path class="shore-foam" d="M 109 245.5 Q 125 264 200 264 Q 275 264 291 245.5" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="13 7" />
               <path class="shore-foam shore-foam-2" d="M 113 244.5 Q 128 258 200 259 Q 272 258 287 244.5" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="7 9" />
-              <circle class="shore-tip" cx="110" cy="245" r="3.2" fill="#ffffff" />
-              <circle class="shore-tip" style="animation-delay:-1.2s" cx="290" cy="245" r="3.2" fill="#ffffff" />
+              <circle class="shore-tip" cx="110" cy="245" r="2.6" fill="#ffffff" />
+              <circle class="shore-tip" style="animation-delay:-1.2s" cx="290" cy="245" r="2.6" fill="#ffffff" />
+            </g>
+            <g id="island-shore-bubbles">
+              <g transform="translate(112,246)">
+                <g class="shore-bubble" style="--dx:-30px; --dy:4px; animation-duration:4.2s; animation-delay:0.0s;">
+                  <circle r="5.8" fill="url(#bubbleGlow)" />
+                  <circle r="2.2" fill="#ffffff" />
+                </g>
+              </g>
+              <g transform="translate(110,249)">
+                <g class="shore-bubble" style="--dx:-38px; --dy:5px; animation-duration:4.8s; animation-delay:-1.4s;">
+                  <circle r="4.7" fill="url(#bubbleGlow)" />
+                  <circle r="1.8" fill="#ffffff" />
+                </g>
+              </g>
+              <g transform="translate(113,252)">
+                <g class="shore-bubble" style="--dx:-26px; --dy:3px; animation-duration:3.8s; animation-delay:-2.6s;">
+                  <circle r="6.6" fill="url(#bubbleGlow)" />
+                  <circle r="2.5" fill="#ffffff" />
+                </g>
+              </g>
+              <g transform="translate(111,247)">
+                <g class="shore-bubble" style="--dx:-44px; --dy:6px; animation-duration:5.2s; animation-delay:-3.3s;">
+                  <circle r="4.3" fill="url(#bubbleGlow)" />
+                  <circle r="1.7" fill="#ffffff" />
+                </g>
+              </g>
+              <g transform="translate(114,250)">
+                <g class="shore-bubble" style="--dx:-33px; --dy:4px; animation-duration:4.4s; animation-delay:-0.7s;">
+                  <circle r="5.4" fill="url(#bubbleGlow)" />
+                  <circle r="2.1" fill="#ffffff" />
+                </g>
+              </g>
+              <g transform="translate(112,254)">
+                <g class="shore-bubble" style="--dx:-22px; --dy:2px; animation-duration:3.6s; animation-delay:-1.9s;">
+                  <circle r="5.1" fill="url(#bubbleGlow)" />
+                  <circle r="2.0" fill="#ffffff" />
+                </g>
+              </g>
+              <g transform="translate(288,246)">
+                <g class="shore-bubble" style="--dx:30px; --dy:4px; animation-duration:4.4s; animation-delay:-0.5s;">
+                  <circle r="5.8" fill="url(#bubbleGlow)" />
+                  <circle r="2.2" fill="#ffffff" />
+                </g>
+              </g>
+              <g transform="translate(290,249)">
+                <g class="shore-bubble" style="--dx:38px; --dy:5px; animation-duration:4.9s; animation-delay:-2.0s;">
+                  <circle r="4.7" fill="url(#bubbleGlow)" />
+                  <circle r="1.8" fill="#ffffff" />
+                </g>
+              </g>
+              <g transform="translate(287,252)">
+                <g class="shore-bubble" style="--dx:26px; --dy:3px; animation-duration:3.9s; animation-delay:-3.1s;">
+                  <circle r="6.6" fill="url(#bubbleGlow)" />
+                  <circle r="2.5" fill="#ffffff" />
+                </g>
+              </g>
+              <g transform="translate(289,247)">
+                <g class="shore-bubble" style="--dx:44px; --dy:6px; animation-duration:5.3s; animation-delay:-1.1s;">
+                  <circle r="4.3" fill="url(#bubbleGlow)" />
+                  <circle r="1.7" fill="#ffffff" />
+                </g>
+              </g>
+              <g transform="translate(286,250)">
+                <g class="shore-bubble" style="--dx:33px; --dy:4px; animation-duration:4.5s; animation-delay:-3.8s;">
+                  <circle r="5.4" fill="url(#bubbleGlow)" />
+                  <circle r="2.1" fill="#ffffff" />
+                </g>
+              </g>
+              <g transform="translate(288,254)">
+                <g class="shore-bubble" style="--dx:22px; --dy:2px; animation-duration:3.7s; animation-delay:-2.4s;">
+                  <circle r="5.1" fill="url(#bubbleGlow)" />
+                  <circle r="2.0" fill="#ffffff" />
+                </g>
+              </g>
             </g>
 
             <g id="winter-island-snow" class="hidden">
@@ -2075,7 +2293,7 @@
           <span id="todayDateLabel" class="trigger-meta"></span>
         </div>
         <div class="trigger-foot">
-          <span class="trigger-hint">現金配当・再投資型分配金・投資元本を切替入力</span>
+          <span class="trigger-hint">現金配当・再投資型分配金・投資元本・個別株購入を入力</span>
           <span class="trigger-open is-green">開く ＋</span>
         </div>
       </div>
@@ -2134,6 +2352,7 @@
               <div class="kpi-bar-bg">
                 <div id="kpiInstallmentBar" class="kpi-bar-fill" style="width:0%; background:#38bdf8;"></div>
               </div>
+              <div id="kpiInstallmentBreakdown" class="helper-text hidden" style="margin:6px 0 0 0; font-size:10px; color:#c4b5fd;"></div>
             </div>
           </div>
 
@@ -2146,6 +2365,7 @@
               <span style="color:#7dd3fc; font-weight:700;">🌱 投資元本合計（配当・分配金とは別管理）</span>
               <strong id="overallPrincipalTotal" style="color:#bae6fd;">¥0</strong>
             </div>
+            <div id="overallStockBreakdown" class="hidden" style="font-size:11px; color:#c4b5fd; margin:-2px 0 6px 18px; line-height:1.5;"></div>
             <div style="display:flex; justify-content:space-between; gap:8px; padding-top:4px; border-top:1px solid rgba(255,255,255,0.1);">
               <span style="color:#cbd5e1; font-weight:700;">🌳 樹の総合成長ポイント</span>
               <strong id="overallGrowthSummary" style="color:#34d399;">0.0 / 100.0pt</strong>
@@ -2179,6 +2399,16 @@
       <div id="contribCard" class="card hidden">
         <h3 class="card-title">📊 銘柄別の貢献度（金額ベース）</h3>
         <div id="contribList"></div>
+      </div>
+
+      <div id="stockPortfolioCard" class="card hidden">
+        <h3 class="card-title">
+          <span>📈 個別株の保有・口座別元本</span>
+          <button type="button" id="purchaseHistoryToggleBtn" class="collapse-toggle-btn" onclick="togglePurchaseHistory()">購入履歴を開く</button>
+        </h3>
+        <div id="accountSummary"></div>
+        <div id="stockHoldingsList"></div>
+        <div id="stockPurchaseHistory" class="history-list hidden" style="margin-top:10px;"></div>
       </div>
 
       <div class="card water-trigger-card" style="margin:0;" onclick="openHistoryModal()" role="button" tabindex="0" aria-label="記録履歴の窓を開く" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openHistoryModal();}">
@@ -2454,7 +2684,28 @@
         </select>
         <div style="font-size:11px; color:#94a3b8; margin-bottom:4px;">銘柄名</div>
         <input id="editStockInput" type="text" class="field" style="margin-bottom:8px;" placeholder="銘柄名" />
-        <div style="font-size:11px; color:#94a3b8; margin-bottom:4px;">金額 (円)</div>
+        <div id="editPurchaseBlock" class="stock-fields hidden">
+          <div class="stock-field-label" style="font-size:12px; margin-bottom:6px;">📈 個別株購入の内訳（購入金額は自動計算）</div>
+          <div class="input-row">
+            <div>
+              <div class="stock-field-label">株数</div>
+              <input id="editSharesInput" type="number" inputmode="decimal" step="any" min="0" class="field" oninput="updateEditPurchasePreview()" />
+            </div>
+            <div>
+              <div class="stock-field-label">購入単価（円）</div>
+              <input id="editUnitPriceInput" type="number" inputmode="decimal" step="any" min="0" class="field" oninput="updateEditPurchasePreview()" />
+            </div>
+          </div>
+          <div class="stock-field-label">手数料（円）</div>
+          <input id="editFeeInput" type="number" inputmode="decimal" step="any" min="0" class="field" style="margin-bottom:8px;" oninput="updateEditPurchasePreview()" />
+          <div class="stock-field-label">口座区分</div>
+          <div id="editAccountButtons" class="acct-btn-row" style="margin-bottom:0;">
+            <button type="button" class="chip-btn" data-acct="nisa" onclick="selectEditAccount('nisa')">NISA</button>
+            <button type="button" class="chip-btn" data-acct="specific" onclick="selectEditAccount('specific')">特定口座</button>
+            <button type="button" class="chip-btn" data-acct="general" onclick="selectEditAccount('general')">一般口座</button>
+          </div>
+        </div>
+        <div id="editAmountLabel" style="font-size:11px; color:#94a3b8; margin-bottom:4px;">金額 (円)</div>
         <input id="editAmountInput" type="number" inputmode="numeric" class="field" style="margin-bottom:8px;" placeholder="金額 (円)" />
         <div style="font-size:11px; color:#94a3b8; margin-bottom:4px;">日付</div>
         <input id="editDateInput" type="date" class="field" style="margin-bottom:8px;" />
@@ -2493,12 +2744,52 @@
           株式などから実際に受け取った現金配当を記録します（樹の「実り」イメージ）。
         </p>
 
+        <label class="stock-toggle-row" for="stockPurchaseCheck">
+          <input id="stockPurchaseCheck" type="checkbox" onchange="toggleStockPurchaseMode()" />
+          <span>📈 個別株購入<small>株数×単価＋手数料を投資元本に反映（保有株数・口座別に自動集計）</small></span>
+        </label>
+
         <div id="recordPresetColorTabs" class="preset-filter-tabs"></div>
         <div id="presetChips" class="preset-grid"></div>
 
         <div class="input-row">
-          <input id="stockInput" type="text" class="field" placeholder="銘柄名 (例: NTT / オルカン)" />
+          <input id="stockInput" type="text" class="field" placeholder="銘柄名 (例: NTT / オルカン)" oninput="updateStockPurchasePreview()" />
           <input id="amountInput" type="number" inputmode="numeric" class="field" placeholder="金額 (円)" />
+        </div>
+
+        <div id="stockFields" class="stock-fields hidden">
+          <div class="input-row">
+            <div>
+              <div class="stock-field-label">株数</div>
+              <input id="stockSharesInput" type="number" inputmode="decimal" step="any" min="0" class="field" placeholder="例: 100" oninput="updateStockPurchasePreview()" />
+            </div>
+            <div>
+              <div class="stock-field-label">1株あたりの購入単価（円）</div>
+              <input id="stockUnitPriceInput" type="number" inputmode="decimal" step="any" min="0" class="field" placeholder="例: 1234.5" oninput="updateStockPurchasePreview()" />
+            </div>
+          </div>
+          <div class="input-row">
+            <div>
+              <div class="stock-field-label">手数料（任意・円）</div>
+              <input id="stockFeeInput" type="number" inputmode="decimal" step="any" min="0" value="0" class="field" oninput="updateStockPurchasePreview()" />
+            </div>
+            <div>
+              <div class="stock-field-label">口座区分</div>
+              <div id="purchaseAccountButtons" class="acct-btn-row" style="grid-template-columns: repeat(3, 1fr); margin-bottom:0;">
+                <button type="button" class="chip-btn active" data-acct="nisa" onclick="selectPurchaseAccount('nisa')">NISA</button>
+                <button type="button" class="chip-btn" data-acct="specific" onclick="selectPurchaseAccount('specific')">特定</button>
+                <button type="button" class="chip-btn" data-acct="general" onclick="selectPurchaseAccount('general')">一般</button>
+              </div>
+            </div>
+          </div>
+          <div class="stock-calc-box">
+            <div>
+              <div class="stock-field-label" style="margin:0;">購入金額（自動計算）</div>
+              <div id="stockCalcFormula" class="calc-formula">株数 × 単価 ＋ 手数料</div>
+            </div>
+            <div id="stockCalcTotal" class="calc-total">¥0</div>
+          </div>
+          <div id="stockHoldingPreview" class="stock-holding-preview"></div>
         </div>
         <div class="input-row" style="grid-template-columns: 1fr 1fr;">
           <input id="dateInput" type="date" class="field" aria-label="日付" />
@@ -2515,7 +2806,7 @@
           </div>
         </div>
 
-        <div class="quick-amounts">
+        <div id="quickAmountsRow" class="quick-amounts">
           <button type="button" class="quick-btn" onclick="addQuickAmount(500)">+500円</button>
           <button type="button" class="quick-btn" onclick="addQuickAmount(1000)">+1,000円</button>
           <button type="button" class="quick-btn" onclick="addQuickAmount(3000)">+3,000円</button>
@@ -2616,6 +2907,49 @@
         submitLabel: '🪵 投資元本を記録して樹を育てる'
       }
     };
+
+    // ---- 個別株購入（投資元本に合算して管理。投信積立・配当とは purchase 情報の有無で区別） ----
+    const ACCOUNT_TYPES = {
+      nisa:     { key: 'nisa',     label: 'NISA',     short: 'NISA' },
+      specific: { key: 'specific', label: '特定口座', short: '特定' },
+      general:  { key: 'general',  label: '一般口座', short: '一般' }
+    };
+    const ACCOUNT_ORDER = ['nisa', 'specific', 'general'];
+
+    function normalizeAccountKey(raw) {
+      const k = String(raw || '').trim();
+      if (ACCOUNT_TYPES[k]) return k;
+      if (k.includes('NISA') || k.toLowerCase().includes('nisa')) return 'nisa';
+      if (k.includes('一般')) return 'general';
+      return 'specific';
+    }
+
+    function roundShares(n) {
+      const v = Number(n);
+      return Number.isFinite(v) ? Math.round(v * 1e6) / 1e6 : 0;
+    }
+
+    function calcPurchaseAmount(shares, unitPrice, fee) {
+      return Math.round(Number(shares) * Number(unitPrice) + Number(fee || 0));
+    }
+
+    function normalizePurchase(p) {
+      if (!p || typeof p !== 'object') return null;
+      const shares = roundShares(p.shares);
+      const unitPrice = Number(p.unitPrice);
+      const feeNum = Number(p.fee || 0);
+      const fee = Number.isFinite(feeNum) && feeNum > 0 ? feeNum : 0;
+      if (!(shares > 0) || !Number.isFinite(unitPrice) || !(unitPrice > 0)) return null;
+      return { shares, unitPrice, fee, account: normalizeAccountKey(p.account) };
+    }
+
+    function fmtShares(n) {
+      return Number(n).toLocaleString('ja-JP', { maximumFractionDigits: 6 });
+    }
+
+    function fmtYenDetail(n) {
+      return `¥${Number(n).toLocaleString('ja-JP', { maximumFractionDigits: 4 })}`;
+    }
 
     const STAGES = [
       { level: 1,  minPoints: 0,  ratio: 0.00, name: 'めばえの種',     icon: '🌱', elementId: 'tree-stage-1', visualScale: 0.92, creature: 'なし（静かな島）' },
@@ -2718,7 +3052,7 @@
 
     function normalizeRecordItem(rec) {
       if (!rec || typeof rec !== 'object') return null;
-      return {
+      const item = {
         type: normalizeRecordType(rec.type),
         stock: String(rec.stock || '配当金').trim() || '配当金',
         amount: Number(rec.amount || 0),
@@ -2727,6 +3061,14 @@
         recurringPlanId: rec.recurringPlanId ? String(rec.recurringPlanId) : null,
         scheduledMonth: rec.scheduledMonth ? String(rec.scheduledMonth) : null
       };
+      // 個別株購入：株数・単価・手数料・口座区分を保持。購入金額は常に再計算して整合させる。
+      const purchase = normalizePurchase(rec.purchase);
+      if (purchase) {
+        item.type = 'installment';
+        item.purchase = purchase;
+        item.amount = calcPurchaseAmount(purchase.shares, purchase.unitPrice, purchase.fee);
+      }
+      return item;
     }
 
     function getPresetColorMap() {
@@ -2801,14 +3143,14 @@
           const day = Math.min(31, Math.max(1, Math.floor(Number(plan.day || 1))));
           const startMonth = String(plan.startMonth || '').trim();
           const endMonth = String(plan.endMonth || '').trim();
-          if (!name || !Number.isFinite(amount) || amount <= 0 || !/^\\d{4}-\\d{2}$/.test(startMonth)) return null;
+          if (!name || !Number.isFinite(amount) || amount <= 0 || !/^\d{4}-\d{2}$/.test(startMonth)) return null;
           return {
             id: String(plan.id || `plan_${Date.now()}_${index}`),
             stock: name,
             amount,
             day,
             startMonth,
-            endMonth: /^\\d{4}-\\d{2}$/.test(endMonth) ? endMonth : '',
+            endMonth: /^\d{4}-\d{2}$/.test(endMonth) ? endMonth : '',
             active: plan.active !== false
           };
         })
@@ -2906,13 +3248,21 @@
       let cash = 0;
       let reinvest = 0;
       let installment = 0;
+      let stockPurchase = 0;
+      const accountTotals = { nisa: 0, specific: 0, general: 0 };
 
       (state.records || []).forEach(r => {
         const amt = Number(r.amount || 0);
         const t = normalizeRecordType(r.type);
         if (t === 'cash') cash += amt;
         else if (t === 'reinvest') reinvest += amt;
-        else if (t === 'installment') installment += amt;
+        else if (t === 'installment') {
+          installment += amt;
+          if (r.purchase) {
+            stockPurchase += amt;
+            accountTotals[normalizeAccountKey(r.purchase.account)] += amt;
+          }
+        }
       });
 
       const incomeTotal = cash + reinvest;
@@ -2925,8 +3275,42 @@
         installment,
         incomeTotal,
         principalTotal,
-        allCapitalTotal
+        allCapitalTotal,
+        stockPurchase,
+        fundInstallment: installment - stockPurchase,
+        accountTotals
       };
+    }
+
+    // 保有株数は購入履歴から毎回集計する（別カウンタを持たないので二重計上されない）
+    function getStockHoldings() {
+      const byName = {};
+      (state.records || []).forEach(r => {
+        if (!r.purchase) return;
+        const name = r.stock || 'その他';
+        const acct = normalizeAccountKey(r.purchase.account);
+        const h = byName[name] || (byName[name] = { name, shares: 0, cost: 0, accounts: {} });
+        const a = h.accounts[acct] || (h.accounts[acct] = { shares: 0, cost: 0, count: 0 });
+        const sh = Number(r.purchase.shares || 0);
+        const amt = Number(r.amount || 0);
+        a.shares += sh; a.cost += amt; a.count += 1;
+        h.shares += sh; h.cost += amt;
+      });
+      return Object.values(byName).map(h => {
+        h.shares = roundShares(h.shares);
+        Object.values(h.accounts).forEach(a => { a.shares = roundShares(a.shares); });
+        return h;
+      }).sort((a, b) => b.cost - a.cost);
+    }
+
+    function getHeldShares(name, accountKey) {
+      let total = 0;
+      (state.records || []).forEach(r => {
+        if (!r.purchase || r.stock !== name) return;
+        if (accountKey && normalizeAccountKey(r.purchase.account) !== accountKey) return;
+        total += Number(r.purchase.shares || 0);
+      });
+      return roundShares(total);
     }
 
     function getGrowthMetrics() {
@@ -3493,6 +3877,24 @@
       setItem('kpiReinvestAmount', 'kpiReinvestGoalSub', 'kpiReinvestContribSub', 'kpiReinvestBar', reinvest);
       setItem('kpiInstallmentAmount', 'kpiInstallmentGoalSub', 'kpiInstallmentContribSub', 'kpiInstallmentBar', installment);
 
+      const kpiBreakEl = document.getElementById('kpiInstallmentBreakdown');
+      const overallStockEl = document.getElementById('overallStockBreakdown');
+      if (totals.stockPurchase > 0) {
+        const parts = ACCOUNT_ORDER.filter(k => totals.accountTotals[k] > 0)
+          .map(k => `${ACCOUNT_TYPES[k].short} ¥${totals.accountTotals[k].toLocaleString()}`).join(' ／ ');
+        if (kpiBreakEl) {
+          kpiBreakEl.classList.remove('hidden');
+          kpiBreakEl.textContent = `うち個別株購入 ¥${totals.stockPurchase.toLocaleString()} ／ 投信積立など ¥${totals.fundInstallment.toLocaleString()}`;
+        }
+        if (overallStockEl) {
+          overallStockEl.classList.remove('hidden');
+          overallStockEl.textContent = `└ 個別株購入 ¥${totals.stockPurchase.toLocaleString()}（${parts}）`;
+        }
+      } else {
+        if (kpiBreakEl) kpiBreakEl.classList.add('hidden');
+        if (overallStockEl) overallStockEl.classList.add('hidden');
+      }
+
       const overallIncEl = document.getElementById('overallIncomeTotal');
       const overallPrinEl = document.getElementById('overallPrincipalTotal');
       const overallPtEl = document.getElementById('overallGrowthSummary');
@@ -3593,30 +3995,43 @@
       if (state.records.length > 0 && totals.allCapitalTotal > 0) {
         contribCard.classList.remove('hidden');
         const map = {};
+        const acctMap = {};
         state.records.forEach(r => {
           const name = r.stock || 'その他';
           map[name] = (map[name] || 0) + Number(r.amount);
+          if (r.purchase) {
+            const ak = normalizeAccountKey(r.purchase.account);
+            const am = acctMap[name] || (acctMap[name] = {});
+            am[ak] = (am[ak] || 0) + Number(r.amount);
+          }
         });
         const colorMap = getPresetColorMap();
         const sorted = Object.entries(map).sort((a, b) => b[1] - a[1]);
         contribList.innerHTML = sorted.map(([name, val]) => {
           const pct = Math.round((val / totals.allCapitalTotal) * 100);
           const barColor = colorMap[name] || '#38bdf8';
+          const acctRow = acctMap[name]
+            ? `<div class="contrib-acct-row">${ACCOUNT_ORDER.filter(k => acctMap[name][k] > 0).map(k =>
+                `<span class="type-badge acct">${ACCOUNT_TYPES[k].label} ¥${acctMap[name][k].toLocaleString()}</span>`).join('')}</div>`
+            : '';
           return `
             <div class="contrib-item">
               <div class="contrib-header">
-                <span style="display:inline-flex; align-items:center; gap:6px;"><span class="preset-color-dot" style="background:${barColor}; width:9px; height:9px; cursor:default;"></span>${name}</span>
+                <span style="display:inline-flex; align-items:center; gap:6px;"><span class="preset-color-dot" style="background:${barColor}; width:9px; height:9px; cursor:default;"></span>${escapeHtml(name)}</span>
                 <span>¥${val.toLocaleString()} (${pct}%)</span>
               </div>
               <div class="contrib-bar-bg">
                 <div class="contrib-bar-fill" style="width:${pct}%; background:${barColor};"></div>
               </div>
+              ${acctRow}
             </div>
           `;
         }).join('');
       } else {
         contribCard.classList.add('hidden');
       }
+
+      renderStockPortfolio(totals);
 
       const historyList = document.getElementById('historyList');
       document.getElementById('historyCount').textContent = `${state.records.length}件`;
@@ -3629,14 +4044,18 @@
           const origIdx = state.records.length - 1 - revIdx;
           const tInfo = RECORD_TYPES[normalizeRecordType(r.type)] || RECORD_TYPES.cash;
           const memoHtml = r.memo ? `<span class="history-memo">📝 ${escapeHtml(r.memo)}</span>` : '';
+          const badgeHtml = r.purchase
+            ? `<span class="type-badge stock">📈 個別株購入</span><span class="type-badge acct">${ACCOUNT_TYPES[normalizeAccountKey(r.purchase.account)].label}</span>`
+            : `<span class="type-badge ${tInfo.cssClass}">${tInfo.shortBadge}</span>`;
           return `
             <div class="history-item">
               <div class="history-meta">
                 <span class="history-stock">
                   <span>${escapeHtml(r.stock)}</span>
-                  <span class="type-badge ${tInfo.cssClass}">${tInfo.shortBadge}</span>
+                  ${badgeHtml}
                 </span>
                 <span class="history-date">${escapeHtml(r.date)}</span>
+                ${purchaseDetailHtml(r)}
                 ${memoHtml}
               </div>
               <div class="history-right">
@@ -3781,6 +4200,94 @@
           `;
         }).join('');
         attachPresetLongPressSort(presetListEl);
+      }
+    }
+
+    function purchaseDetailHtml(r) {
+      const p = r && r.purchase;
+      if (!p) return '';
+      return `<span class="history-memo" style="color:#ddd6fe;"><span style="white-space:nowrap;">${fmtShares(p.shares)}株 × ${fmtYenDetail(p.unitPrice)}</span> <span style="white-space:nowrap;">（手数料 ${fmtYenDetail(p.fee)}）</span> <span style="white-space:nowrap;">＝ ¥${Number(r.amount).toLocaleString()}</span></span>`;
+    }
+
+    let purchaseHistoryExpanded = false;
+
+    function togglePurchaseHistory() {
+      purchaseHistoryExpanded = !purchaseHistoryExpanded;
+      renderAll();
+    }
+
+    function renderStockPortfolio(totals) {
+      const card = document.getElementById('stockPortfolioCard');
+      if (!card) return;
+      const holdings = getStockHoldings();
+      if (!holdings.length) {
+        card.classList.add('hidden');
+        return;
+      }
+      card.classList.remove('hidden');
+
+      const accountSummary = document.getElementById('accountSummary');
+      accountSummary.innerHTML = `
+        <div class="acct-summary-grid">
+          ${ACCOUNT_ORDER.map(k => `
+            <div class="acct-summary-box">
+              <div class="acct-name">${ACCOUNT_TYPES[k].label}</div>
+              <div class="acct-val">¥${totals.accountTotals[k].toLocaleString()}</div>
+            </div>`).join('')}
+        </div>
+        <div class="acct-summary-note"><span>個別株購入の合計</span><strong style="color:#c4b5fd;">¥${totals.stockPurchase.toLocaleString()}</strong></div>
+        <div class="acct-summary-note"><span>投信積立など（口座区分なし）</span><strong style="color:#cbd5e1;">¥${totals.fundInstallment.toLocaleString()}</strong></div>
+        <div class="acct-summary-note" style="padding-top:4px; border-top:1px solid rgba(255,255,255,0.1);"><span>投資元本合計</span><strong style="color:#bae6fd;">¥${totals.principalTotal.toLocaleString()}</strong></div>
+      `;
+
+      const colorMap = getPresetColorMap();
+      document.getElementById('stockHoldingsList').innerHTML = holdings.map(h => {
+        const color = colorMap[h.name] || '#38bdf8';
+        const rows = ACCOUNT_ORDER.filter(k => h.accounts[k]).map(k => {
+          const a = h.accounts[k];
+          const avg = a.shares > 0 ? a.cost / a.shares : 0;
+          return `
+            <div class="holding-acct-row">
+              <span class="type-badge acct">${ACCOUNT_TYPES[k].label}</span>
+              <span>${fmtShares(a.shares)}株</span>
+              <span>購入 ¥${a.cost.toLocaleString()}</span>
+              <span style="color:#94a3b8;">平均 ${fmtYenDetail(Math.round(avg * 100) / 100)}</span>
+            </div>`;
+        }).join('');
+        return `
+          <div class="holding-item">
+            <div class="holding-head">
+              <span style="display:inline-flex; align-items:center; gap:6px; min-width:0;"><span class="preset-color-dot" style="background:${color}; width:9px; height:9px; cursor:default;"></span>${escapeHtml(h.name)}</span>
+              <span class="holding-shares">計 ${fmtShares(h.shares)}株</span>
+            </div>
+            ${rows}
+          </div>`;
+      }).join('');
+
+      const histEl = document.getElementById('stockPurchaseHistory');
+      const btn = document.getElementById('purchaseHistoryToggleBtn');
+      if (btn) btn.textContent = purchaseHistoryExpanded ? '購入履歴を閉じる' : '購入履歴を開く';
+      if (histEl) {
+        histEl.classList.toggle('hidden', !purchaseHistoryExpanded);
+        if (purchaseHistoryExpanded) {
+          histEl.innerHTML = state.records
+            .map((r, i) => ({ r, i }))
+            .filter(x => x.r.purchase)
+            .reverse()
+            .map(({ r, i }) => `
+              <div class="history-item">
+                <div class="history-meta">
+                  <span class="history-stock"><span>${escapeHtml(r.stock)}</span><span class="type-badge acct">${ACCOUNT_TYPES[normalizeAccountKey(r.purchase.account)].label}</span></span>
+                  <span class="history-date">${escapeHtml(r.date)}</span>
+                  ${purchaseDetailHtml(r)}
+                </div>
+                <div class="history-right">
+                  <span class="history-val" style="color:#c4b5fd;">¥${Number(r.amount).toLocaleString()}</span>
+                  <button type="button" class="edit-btn" onclick="openEditModal(${i})">修正</button>
+                  <button type="button" class="del-btn" onclick="deleteRecord(${i})">✕</button>
+                </div>
+              </div>`).join('');
+        }
       }
     }
 
@@ -4008,8 +4515,82 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    let selectedPurchaseAccount = 'nisa';
+
+    function isStockPurchaseMode() {
+      const chk = document.getElementById('stockPurchaseCheck');
+      return Boolean(chk && chk.checked) && currentRecordType === 'installment';
+    }
+
+    function selectPurchaseAccount(key) {
+      selectedPurchaseAccount = normalizeAccountKey(key);
+      document.querySelectorAll('#purchaseAccountButtons .chip-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.acct === selectedPurchaseAccount);
+      });
+      updateStockPurchasePreview();
+    }
+
+    function toggleStockPurchaseMode() {
+      const chk = document.getElementById('stockPurchaseCheck');
+      if (chk && chk.checked && currentRecordType !== 'installment') {
+        selectRecordType('installment');   // 個別株購入は投資元本として記録する
+      } else {
+        applyStockPurchaseModeUI();
+      }
+    }
+
+    function applyStockPurchaseModeUI() {
+      const on = isStockPurchaseMode();
+      const fieldsEl = document.getElementById('stockFields');
+      const amountEl = document.getElementById('amountInput');
+      const stockEl = document.getElementById('stockInput');
+      const quickEl = document.getElementById('quickAmountsRow');
+      const monthlyBox = document.getElementById('installmentMonthlyHelper');
+      if (fieldsEl) fieldsEl.classList.toggle('hidden', !on);
+      if (amountEl) amountEl.classList.toggle('hidden', on);
+      if (quickEl) quickEl.classList.toggle('hidden', on);
+      if (stockEl) stockEl.style.gridColumn = on ? '1 / -1' : '';
+      if (monthlyBox) monthlyBox.classList.toggle('hidden', on || currentRecordType !== 'installment');
+      if (on) {
+        const guideEl = document.getElementById('recordTypeGuideText');
+        if (guideEl) guideEl.textContent = '株数 × 購入単価 ＋ 手数料を購入金額として投資元本に加算します（配当・分配金・投信積立とは別管理。口座区分ごとに集計）。';
+        const submitEl = document.getElementById('submitRecordBtn');
+        if (submitEl) submitEl.textContent = '📈 個別株購入を記録して樹を育てる';
+      }
+      document.querySelectorAll('#purchaseAccountButtons .chip-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.acct === selectedPurchaseAccount);
+      });
+      updateStockPurchasePreview();
+    }
+
+    function updateStockPurchasePreview() {
+      const totalEl = document.getElementById('stockCalcTotal');
+      const formulaEl = document.getElementById('stockCalcFormula');
+      const holdEl = document.getElementById('stockHoldingPreview');
+      if (!totalEl || !formulaEl || !holdEl) return;
+      const shares = roundShares(document.getElementById('stockSharesInput').value);
+      const unit = Number(document.getElementById('stockUnitPriceInput').value) || 0;
+      const feeRaw = Number(document.getElementById('stockFeeInput').value);
+      const fee = Number.isFinite(feeRaw) && feeRaw > 0 ? feeRaw : 0;
+      const ready = shares > 0 && unit > 0;
+      const total = ready ? calcPurchaseAmount(shares, unit, fee) : 0;
+      totalEl.textContent = `¥${total.toLocaleString()}`;
+      formulaEl.textContent = ready
+        ? `${fmtShares(shares)}株 × ${fmtYenDetail(unit)} ＋ 手数料 ${fmtYenDetail(fee)}`
+        : '株数 × 単価 ＋ 手数料';
+      const name = document.getElementById('stockInput').value.trim();
+      if (name && shares > 0) {
+        const cur = getHeldShares(name, selectedPurchaseAccount);
+        holdEl.textContent = `「${name}」${ACCOUNT_TYPES[selectedPurchaseAccount].label}の保有株数：${fmtShares(cur)}株 → ${fmtShares(roundShares(cur + shares))}株`;
+      } else {
+        holdEl.textContent = '';
+      }
+    }
+
     function selectRecordType(typeKey) {
       currentRecordType = normalizeRecordType(typeKey);
+      const stockChk = document.getElementById('stockPurchaseCheck');
+      if (stockChk && currentRecordType !== 'installment') stockChk.checked = false;
       const tInfo = RECORD_TYPES[currentRecordType];
       ['cash', 'reinvest', 'installment'].forEach(k => {
         const btn = document.getElementById(`typeTab${k.charAt(0).toUpperCase() + k.slice(1)}`);
@@ -4021,10 +4602,12 @@
       if (submitEl) submitEl.textContent = tInfo.submitLabel;
       const monthlyBox = document.getElementById('installmentMonthlyHelper');
       if (monthlyBox) monthlyBox.classList.toggle('hidden', currentRecordType !== 'installment');
+      applyStockPurchaseModeUI();
     }
 
     function selectPreset(name) {
       document.getElementById('stockInput').value = name;
+      updateStockPurchasePreview();
     }
 
     let planPresetFilterColor = 'all';
@@ -4204,7 +4787,7 @@
 
     function deleteRecurringPlan(id) {
       const plan = state.recurringPlans.find(p => p.id === id);
-      if (!plan || !confirm(`「${plan.stock}」の積立予定を削除する？\\n過去の積立記録は残るぜ。`)) return;
+      if (!plan || !confirm(`「${plan.stock}」の積立予定を削除する？\n過去の積立記録は残るぜ。`)) return;
       state.recurringPlans = state.recurringPlans.filter(p => p.id !== id);
       saveState();
       renderRecurringPlans();
@@ -4219,7 +4802,7 @@
         showToast('積立予定日になってから確認できるぜ');
         return;
       }
-      if (!confirm(`${plan.stock} の ${monthKey} 分、¥${plan.amount.toLocaleString()} は証券会社で約定済み？\\n確認後に投資元本へ記録するぜ。`)) return;
+      if (!confirm(`${plan.stock} の ${monthKey} 分、¥${plan.amount.toLocaleString()} は証券会社で約定済み？\n確認後に投資元本へ記録するぜ。`)) return;
       state.records.push({
         type: 'installment',
         stock: plan.stock,
@@ -4298,7 +4881,76 @@
       dueList.innerHTML = monthInfo + '<div class="helper-text" style="font-weight:800;margin-bottom:6px;">未確認の積立予定</div>' + pendingHtml;
     }
 
+    function recordStockPurchase() {
+      const stock = document.getElementById('stockInput').value.trim();
+      const shares = roundShares(document.getElementById('stockSharesInput').value);
+      const unitPrice = Number(document.getElementById('stockUnitPriceInput').value);
+      const feeRaw = document.getElementById('stockFeeInput').value.trim();
+      const fee = feeRaw === '' ? 0 : Number(feeRaw);
+      const account = normalizeAccountKey(selectedPurchaseAccount);
+      const rawDate = document.getElementById('dateInput').value;
+      const memo = document.getElementById('memoInput').value.trim();
+
+      if (!stock) { showToast('⚠️ 銘柄名を入力してね！'); return; }
+      if (!(shares > 0)) { showToast('⚠️ 株数を入力してね！'); return; }
+      if (!Number.isFinite(unitPrice) || !(unitPrice > 0)) { showToast('⚠️ 1株あたりの購入単価を入力してね！'); return; }
+      if (!Number.isFinite(fee) || fee < 0) { showToast('⚠️ 手数料は0円以上で入力してね！'); return; }
+      const amount = calcPurchaseAmount(shares, unitPrice, fee);
+      if (!(amount > 0)) { showToast('⚠️ 購入金額が0円になってるぜ'); return; }
+
+      const now = new Date();
+      const fallbackDate = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')}`;
+      const dateStr = rawDate ? rawDate.replace(/-/g, '/') : fallbackDate;
+
+      const isDuplicate = state.records.some(r =>
+        r.purchase &&
+        String(r.stock || '').trim() === stock &&
+        String(r.date || '').trim() === dateStr &&
+        Number(r.purchase.shares) === shares &&
+        Number(r.purchase.unitPrice) === unitPrice &&
+        Number(r.purchase.fee || 0) === fee &&
+        normalizeAccountKey(r.purchase.account) === account
+      );
+      if (isDuplicate) {
+        const ok = confirm(`同じ日付（${dateStr}）・銘柄（${stock}）・${fmtShares(shares)}株・単価${fmtYenDetail(unitPrice)}・${ACCOUNT_TYPES[account].label}の購入記録がすでにあります。二重登録を防ぎますか？\n\n「OK」＝登録しない（中止） / 「キャンセル」＝あえて登録する`);
+        if (ok) {
+          showToast('🛡️ 二重登録を防止したぜ');
+          return;
+        }
+      }
+
+      state.records.push({
+        type: 'installment',
+        stock,
+        amount,
+        date: dateStr,
+        memo,
+        purchase: { shares, unitPrice, fee, account }
+      });
+      saveState();
+
+      document.getElementById('stockSharesInput').value = '';
+      document.getElementById('stockUnitPriceInput').value = '';
+      document.getElementById('stockFeeInput').value = '0';
+      document.getElementById('memoInput').value = '';
+      document.getElementById('stockPurchaseCheck').checked = false;
+      document.getElementById('dateInput').value = getTodayInputValue();
+      applyStockPurchaseModeUI();
+      closeWaterRecordModal();
+      renderAll();
+      playWaterAnimation();
+
+      if (state.androidOptimized && navigator.vibrate) {
+        try { navigator.vibrate(18); } catch (_) {}
+      }
+      showToast(`📈 [個別株購入] ${stock} ${fmtShares(shares)}株 +¥${amount.toLocaleString()}（${ACCOUNT_TYPES[account].label}）`);
+    }
+
     function recordDividend() {
+      if (isStockPurchaseMode()) {
+        recordStockPurchase();
+        return;
+      }
       const type = normalizeRecordType(currentRecordType);
       const tInfo = RECORD_TYPES[type];
       const stock = document.getElementById('stockInput').value.trim() || tInfo.label;
@@ -4380,10 +5032,41 @@
       if (modal) modal.classList.add('hidden');
     }
 
+    let editPurchaseAccount = 'specific';
+
+    function selectEditAccount(key) {
+      editPurchaseAccount = normalizeAccountKey(key);
+      document.querySelectorAll('#editAccountButtons .chip-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.acct === editPurchaseAccount);
+      });
+    }
+
+    function updateEditPurchasePreview() {
+      const shares = roundShares(document.getElementById('editSharesInput').value);
+      const unit = Number(document.getElementById('editUnitPriceInput').value) || 0;
+      const feeRaw = Number(document.getElementById('editFeeInput').value);
+      const fee = Number.isFinite(feeRaw) && feeRaw > 0 ? feeRaw : 0;
+      document.getElementById('editAmountInput').value = (shares > 0 && unit > 0) ? calcPurchaseAmount(shares, unit, fee) : 0;
+    }
+
     function openEditModal(index) {
       const rec = state.records[index];
       if (!rec) return;
       editingRecordIndex = index;
+      const isPurchase = Boolean(rec.purchase);
+      const purchaseBlock = document.getElementById('editPurchaseBlock');
+      const typeSel = document.getElementById('editTypeSelect');
+      const amountEl = document.getElementById('editAmountInput');
+      if (purchaseBlock) purchaseBlock.classList.toggle('hidden', !isPurchase);
+      typeSel.disabled = isPurchase;
+      amountEl.readOnly = isPurchase;
+      document.getElementById('editAmountLabel').textContent = isPurchase ? '購入金額（株数 × 単価 ＋ 手数料・自動計算）' : '金額 (円)';
+      if (isPurchase) {
+        document.getElementById('editSharesInput').value = rec.purchase.shares;
+        document.getElementById('editUnitPriceInput').value = rec.purchase.unitPrice;
+        document.getElementById('editFeeInput').value = rec.purchase.fee || 0;
+        selectEditAccount(rec.purchase.account);
+      }
       document.getElementById('editTypeSelect').value = normalizeRecordType(rec.type);
       document.getElementById('editStockInput').value = rec.stock || '';
       document.getElementById('editAmountInput').value = Number(rec.amount || 0);
@@ -4396,10 +5079,39 @@
     function closeEditModal() {
       editingRecordIndex = null;
       document.getElementById('editModal').classList.add('hidden');
+      document.getElementById('editTypeSelect').disabled = false;
+      document.getElementById('editAmountInput').readOnly = false;
     }
 
     function saveEditedRecord() {
       if (editingRecordIndex === null || !state.records[editingRecordIndex]) return;
+      const current = state.records[editingRecordIndex];
+      if (current.purchase) {
+        const stockName = document.getElementById('editStockInput').value.trim();
+        const shares = roundShares(document.getElementById('editSharesInput').value);
+        const unitPrice = Number(document.getElementById('editUnitPriceInput').value);
+        const feeRaw = document.getElementById('editFeeInput').value.trim();
+        const fee = feeRaw === '' ? 0 : Number(feeRaw);
+        if (!stockName) { showToast('⚠️ 銘柄名を入力してね！'); return; }
+        if (!(shares > 0)) { showToast('⚠️ 株数を入力してね！'); return; }
+        if (!Number.isFinite(unitPrice) || !(unitPrice > 0)) { showToast('⚠️ 購入単価を入力してね！'); return; }
+        if (!Number.isFinite(fee) || fee < 0) { showToast('⚠️ 手数料は0円以上で入力してね！'); return; }
+        const rawDateP = document.getElementById('editDateInput').value;
+        state.records[editingRecordIndex] = {
+          ...current,
+          type: 'installment',
+          stock: stockName,
+          amount: calcPurchaseAmount(shares, unitPrice, fee),
+          date: rawDateP ? rawDateP.replace(/-/g, '/') : current.date,
+          memo: document.getElementById('editMemoInput').value.trim(),
+          purchase: { shares, unitPrice, fee, account: normalizeAccountKey(editPurchaseAccount) }
+        };
+        saveState();
+        closeEditModal();
+        renderAll();
+        showToast('✏️ 個別株購入を修正したよ！');
+        return;
+      }
       const type = normalizeRecordType(document.getElementById('editTypeSelect').value);
       const stock = document.getElementById('editStockInput').value.trim() || RECORD_TYPES[type].label;
       const amount = Number(document.getElementById('editAmountInput').value);
