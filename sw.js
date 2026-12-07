@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dividend-forest-v1';
+const CACHE_NAME = 'dividend-forest-v2';
 const urlsToCache = [
   './',
   './index.html',
