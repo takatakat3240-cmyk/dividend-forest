@@ -2261,6 +2261,28 @@
     </div>
 
     <div id="tab-record" class="content-area">
+      <div id="periodSummaryCard" class="card hidden">
+        <h3 class="card-title">
+          <span>📅 月別・年別の集計</span>
+          <div class="summary-tabs">
+            <button type="button" id="summaryTabMonth" class="summary-tab-btn active" onclick="setSummaryPeriod('month')">月別</button>
+            <button type="button" id="summaryTabYear" class="summary-tab-btn" onclick="setSummaryPeriod('year')">年別</button>
+          </div>
+        </h3>
+        <div id="monthFilterRow" class="year-filter-row">
+          <span>表示する年</span>
+          <select id="summaryYearSelect" class="year-select" onchange="onChangeSummaryYear(this.value)"></select>
+        </div>
+        <div id="periodHighlightBox" class="period-highlight">
+          <div class="period-highlight-top">
+            <span id="periodHighlightLabel" class="period-highlight-label">合計</span>
+            <span id="periodHighlightVal" class="period-highlight-val">¥0</span>
+          </div>
+          <div id="periodConversionSub" class="period-conversion-sub"></div>
+        </div>
+        <div id="periodSummaryList" class="period-list"></div>
+      </div>
+
       <div class="card water-trigger-card" style="margin:0;" onclick="openWaterRecordModal()" role="button" tabindex="0" aria-label="記録して水やりする窓を開く" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWaterRecordModal();}">
         <div class="trigger-head">
           <span class="trigger-title">💧 記録して水やりする（配当・分配金・積立）</span>
@@ -2350,27 +2372,7 @@
         </div>
       </div>
 
-      <div id="periodSummaryCard" class="card hidden">
-        <h3 class="card-title">
-          <span>📅 月別・年別の集計</span>
-          <div class="summary-tabs">
-            <button type="button" id="summaryTabMonth" class="summary-tab-btn active" onclick="setSummaryPeriod('month')">月別</button>
-            <button type="button" id="summaryTabYear" class="summary-tab-btn" onclick="setSummaryPeriod('year')">年別</button>
-          </div>
-        </h3>
-        <div id="monthFilterRow" class="year-filter-row">
-          <span>表示する年</span>
-          <select id="summaryYearSelect" class="year-select" onchange="onChangeSummaryYear(this.value)"></select>
-        </div>
-        <div id="periodHighlightBox" class="period-highlight">
-          <div class="period-highlight-top">
-            <span id="periodHighlightLabel" class="period-highlight-label">合計</span>
-            <span id="periodHighlightVal" class="period-highlight-val">¥0</span>
-          </div>
-          <div id="periodConversionSub" class="period-conversion-sub"></div>
-        </div>
-        <div id="periodSummaryList" class="period-list"></div>
-      </div>
+      
 
       <div id="contribCard" class="card hidden">
         <h3 class="card-title">📊 銘柄別の貢献度（金額ベース）</h3>
@@ -4378,7 +4380,6 @@
           <div class="acct-summary-note"><span>${ACCOUNT_TYPES[k].label}</span><strong style="color:${a[k] > 0 ? '#e2e8f0' : '#64748b'};">${yen(a[k])}</strong></div>`).join('')}
         ${totals.accountUnset > 0 ? `<div class="acct-summary-note"><span>口座未設定（過去データなど）</span><strong style="color:#cbd5e1;">${yen(totals.accountUnset)}</strong></div>` : ''}
         ${totals.stockPurchase > 0 ? `<div class="acct-summary-note"><span>うち個別株購入</span><strong style="color:#c4b5fd;">${yen(totals.stockPurchase)}</strong></div>` : ''}
-        <div class="acct-summary-note" style="padding-top:4px; border-top:1px solid rgba(255,255,255,0.1);"><span>投資元本合計（全体）</span><strong style="color:#bae6fd;">${yen(totals.principalTotal)}</strong></div>
         ${g.ideco > 0 ? '<div class="helper-text" style="margin:6px 0 0;">※ iDeCoは掛金（拠出額）の累計です。運用評価額・損益は含みません。NISA・課税口座とは別に集計します。</div>' : ''}
       `;
 
