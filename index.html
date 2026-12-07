@@ -392,6 +392,11 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: #e2e8f0;
     }
+    .type-badge.acct.ideco {
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #fcd34d;
+    }
     .stock-toggle-row {
       display: flex;
       align-items: center;
@@ -663,16 +668,23 @@
       line-height: 1.55;
     }
 
-    .collapse-toggle-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #cbd5e1;
+    /* 「開く／閉じる」系の表示は、すべてこの青のピルに統一 */
+    .collapse-toggle-btn,
+    .trigger-open,
+    .trigger-open.is-green,
+    .trigger-open.is-blue,
+    #presetSummaryBadge {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
       border-radius: 999px;
-      padding: 3px 9px;
+      padding: 3px 10px;
       font-size: 11px;
       font-weight: 700;
-      cursor: pointer;
+      line-height: 1.4;
+      white-space: nowrap;
     }
+    .collapse-toggle-btn { cursor: pointer; }
 
     /* Period Summary (Yearly / Monthly) */
     .summary-tabs {
@@ -1573,21 +1585,6 @@
       align-items: center;
       justify-content: center;
       white-space: nowrap;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-    .trigger-open.is-green {
-      background: rgba(16, 185, 129, 0.18);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: #6ee7b7;
-    }
-    .trigger-open.is-blue {
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #7dd3fc;
     }
 
     .preset-tab-title-row {
@@ -2124,107 +2121,131 @@
 
             <g id="tree-group" class="tree-sway">
               <g id="tree-stage-1">
-                <ellipse cx="200" cy="234" rx="9" ry="4.5" fill="#785338" />
-                <path d="M 200 233 Q 200 226 202 223" stroke="#84cc16" stroke-width="2.6" stroke-linecap="round" fill="none" />
-                <path d="M 201 225 Q 209 220 210 226 Q 205 229 201 226 Z" fill="#a3e635" />
+                <ellipse cx="200" cy="236.2" rx="6" ry="1.6" fill="#1f2a1c" opacity="0.2" />
+                <path d="M 200 236 Q 199.4 230 200 224" stroke="#22c55e" stroke-width="3.2" stroke-linecap="round" fill="none" />
+                <path d="M 199.8 225 Q 193 218.5 187.5 221 Q 191 228 199.8 226.5 Z" fill="#4ade80" />
+                <path d="M 200.2 224 Q 207 217 213 219.5 Q 209.5 227 200.2 225.5 Z" fill="#22c55e" />
               </g>
 
               <g id="tree-stage-2" class="hidden">
-                <path d="M 198.5 235 L 199.5 205 L 200.5 205 L 201.5 235 Z" fill="#7c5338" />
-                <path d="M 200 214 Q 183 203 181 212 Q 190 218 200 215 Z" fill="#84cc16" />
-                <path d="M 200 214 Q 217 203 219 212 Q 210 218 200 215 Z" fill="#a3e635" />
-                <circle cx="200" cy="202" r="7.5" fill="url(#leafGradLight)" />
+                <ellipse cx="200" cy="236.2" rx="8" ry="2.2" fill="#1f2a1c" opacity="0.22" />
+                <path id="sprout2-stem" d="M 200 236 Q 198.8 224 200.4 206" stroke="#22c55e" stroke-width="3.8" stroke-linecap="round" fill="none" />
+                <path id="sprout2-leaf-l" d="M 200.2 207 Q 190 196 180.5 199.5 Q 186 210 200.2 209 Z" fill="#f1f5f9" />
+                <path id="sprout2-leaf-r" d="M 200.6 205.5 Q 211.5 193 221.5 196 Q 218 208 200.6 207.5 Z" fill="#94a3b8" />
               </g>
 
-              <g id="tree-stage-3" class="hidden">
-                <path d="M 196.5 235 L 198 188 L 202 188 L 203.5 235 Z" fill="#7c5338" />
-                <path d="M 199 206 L 185 195" stroke="#7c5338" stroke-width="3" stroke-linecap="round" />
-                <path d="M 201 202 L 215 192" stroke="#7c5338" stroke-width="3" stroke-linecap="round" />
-                <circle cx="200" cy="180" r="16" fill="url(#leafGradMain)" />
-                <circle cx="186" cy="188" r="11" fill="url(#leafGradLight)" />
-                <circle cx="214" cy="187" r="11" fill="url(#leafGradLight)" />
-                <path class="winter-tree-snow hidden" d="M 186 171 Q 200 162 214 171 Q 200 169 186 171 Z" fill="#f8fafc" />
+              <g id="tree-lv-3" class="hidden">
+                <ellipse cx="200" cy="237.30" rx="8.00" ry="2.32" fill="#1f2a1c" opacity="0.26" />
+                <path d="M 197.37 235.80 C 197.81 234.80, 198.05 232.53, 198.05 230.93 Q 198.14 213.96, 198.79 197.00 L 201.21 197.00 Q 201.86 213.96, 201.95 230.93 C 201.95 232.53, 202.19 234.80, 202.63 235.80 Q 200 237.60, 197.37 235.80 Z" fill="#7c5338" />
+                <path d="M 199.15 213.96 L 186.20 200.60" stroke="#7c5338" stroke-width="2.80" stroke-linecap="round" />
+                <path d="M 200.85 212.40 L 214.10 200.00" stroke="#7c5338" stroke-width="2.80" stroke-linecap="round" />
+                <circle cx="200" cy="193.10" r="15.00" fill="url(#leafGradMain)" />
+                <circle cx="186.05" cy="199.10" r="11.10" fill="url(#leafGradLight)" />
+                <circle cx="213.95" cy="198.50" r="11.10" fill="url(#leafGradLight)" />
+                <circle cx="192.05" cy="188.15" r="9.60" fill="url(#leafGradLight)" />
+                <circle cx="207.95" cy="188.75" r="9.60" fill="url(#leafGradMain)" />
+                <g class="winter-tree-snow hidden" fill="#f8fafc"><path d="M 187.32 183.80 Q 200.00 178.10 212.68 183.80 Q 200.00 182.00 187.32 183.80 Z" /><path d="M 177.95 194.99 Q 186.05 190.33 194.15 194.99 Q 186.05 193.66 177.95 194.99 Z" /><path d="M 205.85 194.39 Q 213.95 189.73 222.05 194.39 Q 213.95 193.06 205.85 194.39 Z" /></g>
               </g>
 
-              <g id="tree-stage-4" class="hidden">
-                <path d="M 192 236 Q 195 205 196 164 L 204 164 Q 205 205 208 236 Z" fill="#6d4730" />
-                <path d="M 198 195 L 170 174" stroke="#6d4730" stroke-width="5" stroke-linecap="round" />
-                <path d="M 202 190 L 230 171" stroke="#6d4730" stroke-width="5" stroke-linecap="round" />
-                <circle cx="200" cy="148" r="38" fill="url(#leafGradMain)" />
-                <circle cx="168" cy="165" r="27" fill="url(#leafGradLight)" />
-                <circle cx="232" cy="164" r="27" fill="url(#leafGradLight)" />
-                <circle cx="185" cy="136" r="25" fill="url(#leafGradLight)" />
-                <circle cx="216" cy="138" r="25" fill="url(#leafGradMain)" />
-                <g class="winter-tree-snow hidden" fill="#f8fafc">
-                  <path d="M 171 124 Q 200 108 229 124 Q 200 119 171 124 Z" />
-                  <path d="M 148 153 Q 168 143 187 153 Q 168 150 148 153 Z" />
-                  <path d="M 213 152 Q 232 142 252 152 Q 232 149 213 152 Z" />
-                </g>
+              <g id="tree-lv-4" class="hidden">
+                <ellipse cx="200" cy="237.73" rx="10.90" ry="3.16" fill="#1f2a1c" opacity="0.26" />
+                <path d="M 195.96 236.23 C 196.64 235.23, 197.01 231.88, 197.01 229.73 Q 197.15 206.87, 198.15 184.00 L 201.85 184.00 Q 202.85 206.87, 202.99 229.73 C 202.99 231.88, 203.36 235.23, 204.04 236.23 Q 200 238.03, 195.96 236.23 Z" fill="#754e34" />
+                <g class="accent-grass" fill="none" stroke-linecap="round"><path d="M 189.96 240.08 q -0.54 -2.16 -0.86 -3.38" stroke-width="1.2" /><path d="M 191.18 240.89 q 0.61 -2.16 0.97 -3.38" stroke-width="1.1" /><path d="M 196.71 244.54 q -0.41 -2.16 -0.65 -3.38" stroke-width="1.1" /><path d="M 210.04 240.08 q 0.54 -2.16 0.86 -3.38" stroke-width="1.2" /><path d="M 208.82 240.89 q -0.61 -2.16 -0.97 -3.38" stroke-width="1.1" /><path d="M 203.29 244.54 q 0.41 -2.16 0.65 -3.38" stroke-width="1.1" /></g>
+                <path d="M 198.70 207.11 L 178.84 189.52" stroke="#754e34" stroke-width="2.99" stroke-linecap="round" />
+                <path d="M 201.30 205.03 L 221.62 188.60" stroke="#754e34" stroke-width="2.99" stroke-linecap="round" />
+                <circle cx="200" cy="178.02" r="23.00" fill="url(#leafGradMain)" />
+                <circle cx="178.61" cy="187.22" r="17.02" fill="url(#leafGradLight)" />
+                <circle cx="221.39" cy="186.30" r="17.02" fill="url(#leafGradLight)" />
+                <circle cx="187.81" cy="170.43" r="14.72" fill="url(#leafGradLight)" />
+                <circle cx="212.19" cy="171.35" r="14.72" fill="url(#leafGradMain)" />
+                <g class="winter-tree-snow hidden" fill="#f8fafc"><path d="M 180.56 163.76 Q 200.00 155.02 219.44 163.76 Q 200.00 161.00 180.56 163.76 Z" /><path d="M 166.19 180.92 Q 178.61 173.77 191.03 180.92 Q 178.61 178.88 166.19 180.92 Z" /><path d="M 208.97 180.00 Q 221.39 172.85 233.81 180.00 Q 221.39 177.96 208.97 180.00 Z" /></g>
               </g>
 
-              <g id="tree-stage-5" class="hidden">
-                <path d="M 190 236 Q 194.5 202 195 154 L 205 154 Q 205.5 202 210 236 Z" fill="#633f28" />
-                <path d="M 197 190 L 164 166" stroke="#633f28" stroke-width="5.8" stroke-linecap="round" />
-                <path d="M 203 185 L 236 163" stroke="#633f28" stroke-width="5.8" stroke-linecap="round" />
-                <circle cx="200" cy="139" r="43" fill="url(#leafGradMain)" />
-                <circle cx="162" cy="158" r="31" fill="url(#leafGradLight)" />
-                <circle cx="238" cy="156" r="31" fill="url(#leafGradLight)" />
-                <circle cx="180" cy="126" r="28" fill="url(#leafGradLight)" />
-                <circle cx="220" cy="128" r="28" fill="url(#leafGradMain)" />
-                <g class="winter-tree-snow hidden" fill="#f8fafc">
-                  <path d="M 166 112 Q 200 95 234 112 Q 200 107 166 112 Z" />
-                  <path d="M 138 145 Q 162 132 185 145 Q 162 141 138 145 Z" />
-                  <path d="M 215 143 Q 238 130 262 143 Q 238 139 215 143 Z" />
-                </g>
+              <g id="tree-lv-5" class="hidden">
+                <ellipse cx="200" cy="238.16" rx="13.80" ry="4.00" fill="#1f2a1c" opacity="0.26" />
+                <path d="M 194.74 236.66 C 195.62 235.66, 196.10 231.47, 196.10 228.91 Q 196.28 201.46, 197.58 174.00 L 202.42 174.00 Q 203.72 201.46, 203.90 228.91 C 203.90 231.47, 204.38 235.66, 205.26 236.66 Q 200 238.46, 194.74 236.66 Z" fill="#6f4930" />
+                <g class="accent-grass" fill="none" stroke-linecap="round"><path d="M 186.34 241.30 q -0.65 -2.60 -1.04 -4.06" stroke-width="1.2" /><path d="M 187.80 242.27 q 0.73 -2.60 1.17 -4.06" stroke-width="1.1" /><path d="M 194.46 246.66 q -0.49 -2.60 -0.78 -4.06" stroke-width="1.1" /><path d="M 213.66 241.30 q 0.65 -2.60 1.04 -4.06" stroke-width="1.2" /><path d="M 212.20 242.27 q -0.73 -2.60 -1.17 -4.06" stroke-width="1.1" /><path d="M 205.54 246.66 q 0.49 -2.60 0.78 -4.06" stroke-width="1.1" /></g>
+                <path d="M 198.31 201.94 L 172.40 181.20" stroke="#6f4930" stroke-width="3.90" stroke-linecap="round" />
+                <path d="M 201.69 199.46 L 228.20 180.00" stroke="#6f4930" stroke-width="3.90" stroke-linecap="round" />
+                <circle cx="200" cy="166.20" r="30.00" fill="url(#leafGradMain)" />
+                <circle cx="172.10" cy="178.20" r="22.20" fill="url(#leafGradLight)" />
+                <circle cx="227.90" cy="177.00" r="22.20" fill="url(#leafGradLight)" />
+                <circle cx="184.10" cy="156.30" r="19.20" fill="url(#leafGradLight)" />
+                <circle cx="215.90" cy="157.50" r="19.20" fill="url(#leafGradMain)" />
+                <g class="winter-tree-snow hidden" fill="#f8fafc"><path d="M 174.65 147.60 Q 200.00 136.20 225.35 147.60 Q 200.00 144.00 174.65 147.60 Z" /><path d="M 155.89 169.99 Q 172.10 160.66 188.31 169.99 Q 172.10 167.32 155.89 169.99 Z" /><path d="M 211.69 168.79 Q 227.90 159.46 244.11 168.79 Q 227.90 166.12 211.69 168.79 Z" /></g>
               </g>
 
-              <g id="tree-stage-6" class="hidden">
-                <path d="M 188 237 Q 194 200 194 144 L 206 144 Q 206 200 212 237 Z" fill="#5c3a24" />
-                <path d="M 196 185 L 158 157" stroke="#5c3a24" stroke-width="6.5" stroke-linecap="round" />
-                <path d="M 204 180 L 242 154" stroke="#5c3a24" stroke-width="6.5" stroke-linecap="round" />
-                <circle cx="200" cy="130" r="48" fill="url(#leafGradMain)" />
-                <circle cx="156" cy="151" r="35" fill="url(#leafGradLight)" />
-                <circle cx="244" cy="149" r="35" fill="url(#leafGradLight)" />
-                <circle cx="175" cy="116" r="31" fill="url(#leafGradLight)" />
-                <circle cx="225" cy="118" r="31" fill="url(#leafGradMain)" />
-                <g class="tree-seasonal-dots" fill="#fbcfe8">
-                  <circle cx="172" cy="135" r="4" />
-                  <circle cx="225" cy="128" r="4.5" />
-                  <circle cx="198" cy="108" r="4" />
-                  <circle cx="150" cy="156" r="3.5" />
-                  <circle cx="248" cy="146" r="4" />
-                </g>
-                <g class="winter-tree-snow hidden" fill="#f8fafc">
-                  <path d="M 161 101 Q 200 82 239 101 Q 200 95 161 101 Z" />
-                  <path d="M 130 137 Q 156 123 181 137 Q 156 133 130 137 Z" />
-                  <path d="M 219 135 Q 244 121 270 135 Q 244 131 219 135 Z" />
-                </g>
+              <g id="tree-lv-6" class="hidden">
+                <ellipse cx="200" cy="238.59" rx="16.70" ry="4.84" fill="#1f2a1c" opacity="0.26" />
+                <path d="M 193.68 237.09 C 194.75 236.09, 195.32 231.06, 195.32 228.09 Q 195.53 196.05, 197.10 164.00 L 202.90 164.00 Q 204.47 196.05, 204.68 228.09 C 204.68 231.06, 205.25 236.09, 206.32 237.09 Q 200 238.89, 193.68 237.09 Z" fill="#68442c" />
+                <g class="accent-grass" fill="none" stroke-linecap="round"><path d="M 182.88 242.51 q -0.76 -3.04 -1.22 -4.75" stroke-width="1.2" /><path d="M 184.59 243.65 q 0.85 -3.04 1.37 -4.75" stroke-width="1.1" /><path d="M 192.38 248.78 q -0.57 -3.04 -0.91 -4.75" stroke-width="1.1" /><path d="M 217.12 242.51 q 0.76 -3.04 1.22 -4.75" stroke-width="1.2" /><path d="M 215.41 243.65 q -0.85 -3.04 -1.37 -4.75" stroke-width="1.1" /><path d="M 207.62 248.78 q 0.57 -3.04 0.91 -4.75" stroke-width="1.1" /></g>
+                <path d="M 197.97 196.77 L 166.88 172.64" stroke="#68442c" stroke-width="4.68" stroke-linecap="round" />
+                <path d="M 202.03 193.89 L 233.84 171.20" stroke="#68442c" stroke-width="4.68" stroke-linecap="round" />
+                <circle cx="200" cy="154.64" r="36.00" fill="url(#leafGradMain)" />
+                <circle cx="166.52" cy="169.04" r="26.64" fill="url(#leafGradLight)" />
+                <circle cx="233.48" cy="167.60" r="26.64" fill="url(#leafGradLight)" />
+                <circle cx="180.92" cy="142.76" r="23.04" fill="url(#leafGradLight)" />
+                <circle cx="219.08" cy="144.20" r="23.04" fill="url(#leafGradMain)" />
+                <g class="winter-tree-snow hidden" fill="#f8fafc"><path d="M 169.58 132.32 Q 200.00 118.64 230.42 132.32 Q 200.00 128.00 169.58 132.32 Z" /><path d="M 147.07 159.18 Q 166.52 147.99 185.97 159.18 Q 166.52 155.99 147.07 159.18 Z" /><path d="M 214.03 157.74 Q 233.48 146.55 252.93 157.74 Q 233.48 154.55 214.03 157.74 Z" /></g>
               </g>
 
-              <g id="tree-stage-7" class="hidden">
-                <path d="M 182 238 Q 192 195 192 128 L 208 128 Q 208 195 218 238 Z" fill="#4e301d" />
-                <path d="M 194 175 L 144 140" stroke="#4e301d" stroke-width="8.5" stroke-linecap="round" />
-                <path d="M 206 170 L 256 138" stroke="#4e301d" stroke-width="8.5" stroke-linecap="round" />
-                <circle cx="200" cy="114" r="58" fill="url(#leafGradMain)" />
-                <circle cx="146" cy="137" r="43" fill="url(#leafGradLight)" />
-                <circle cx="254" cy="135" r="43" fill="url(#leafGradLight)" />
-                <circle cx="169" cy="95" r="37" fill="url(#leafGradLight)" />
-                <circle cx="231" cy="97" r="37" fill="url(#leafGradMain)" />
-                <g class="winter-tree-snow hidden" fill="#f8fafc">
-                  <path d="M 151 78 Q 200 56 249 78 Q 200 71 151 78 Z" />
-                  <path d="M 114 121 Q 146 103 177 121 Q 146 116 114 121 Z" />
-                  <path d="M 223 119 Q 254 101 286 119 Q 254 114 223 119 Z" />
-                </g>
-                <g class="fruit-glow" fill="#fde047">
-                  <circle cx="165" cy="125" r="5.5" />
-                  <circle cx="235" cy="118" r="6" />
-                  <circle cx="200" cy="86" r="6" />
-                  <circle cx="138" cy="145" r="5.5" />
-                  <circle cx="260" cy="142" r="5.5" />
-                  <circle cx="205" cy="135" r="5.5" />
-                  <circle cx="182" cy="108" r="4.8" />
-                  <circle cx="218" cy="106" r="4.8" />
-                </g>
+              <g id="tree-lv-7" class="hidden">
+                <ellipse cx="200" cy="239.02" rx="19.60" ry="5.68" fill="#1f2a1c" opacity="0.26" />
+                <path d="M 192.63 237.52 C 193.87 236.52, 194.54 230.65, 194.54 227.27 Q 194.79 190.63, 196.61 154.00 L 203.39 154.00 Q 205.21 190.63, 205.46 227.27 C 205.46 230.65, 206.13 236.52, 207.37 237.52 Q 200 239.32, 192.63 237.52 Z" fill="#623f29" />
+                <g class="accent-grass" fill="none" stroke-linecap="round"><path d="M 179.43 243.73 q -0.87 -3.48 -1.39 -5.44" stroke-width="1.2" /><path d="M 181.39 245.03 q 0.98 -3.48 1.57 -5.44" stroke-width="1.1" /><path d="M 190.30 250.90 q -0.65 -3.48 -1.04 -5.44" stroke-width="1.1" /><path d="M 220.57 243.73 q 0.87 -3.48 1.39 -5.44" stroke-width="1.2" /><path d="M 218.61 245.03 q -0.98 -3.48 -1.57 -5.44" stroke-width="1.1" /><path d="M 209.70 250.90 q 0.65 -3.48 1.04 -5.44" stroke-width="1.1" /></g>
+                <path d="M 197.63 191.60 L 161.36 164.08" stroke="#623f29" stroke-width="5.46" stroke-linecap="round" />
+                <path d="M 202.37 188.32 L 239.48 162.40" stroke="#623f29" stroke-width="5.46" stroke-linecap="round" />
+                <circle cx="200" cy="143.08" r="42.00" fill="url(#leafGradMain)" />
+                <circle cx="160.94" cy="159.88" r="31.08" fill="url(#leafGradLight)" />
+                <circle cx="239.06" cy="158.20" r="31.08" fill="url(#leafGradLight)" />
+                <circle cx="177.74" cy="129.22" r="26.88" fill="url(#leafGradLight)" />
+                <circle cx="222.26" cy="130.90" r="26.88" fill="url(#leafGradMain)" />
+                <g class="winter-tree-snow hidden" fill="#f8fafc"><path d="M 164.51 117.04 Q 200.00 101.08 235.49 117.04 Q 200.00 112.00 164.51 117.04 Z" /><path d="M 138.25 148.38 Q 160.94 135.33 183.63 148.38 Q 160.94 144.65 138.25 148.38 Z" /><path d="M 216.37 146.70 Q 239.06 133.65 261.75 146.70 Q 239.06 142.97 216.37 146.70 Z" /></g>
+              </g>
+
+              <g id="tree-lv-8" class="hidden">
+                <ellipse cx="200" cy="239.45" rx="22.50" ry="6.52" fill="#1f2a1c" opacity="0.26" />
+                <path d="M 191.58 237.95 C 193.00 236.95, 193.76 230.33, 193.76 226.58 Q 194.04 185.79, 196.13 145.00 L 203.87 145.00 Q 205.96 185.79, 206.24 226.58 C 206.24 230.33, 207.00 236.95, 208.42 237.95 Q 200 239.75, 191.58 237.95 Z" fill="#5b3a25" />
+                <g class="accent-grass" fill="none" stroke-linecap="round"><path d="M 175.98 244.94 q -0.98 -3.92 -1.57 -6.12" stroke-width="1.2" /><path d="M 178.18 246.41 q 1.10 -3.92 1.76 -6.12" stroke-width="1.1" /><path d="M 188.23 253.03 q -0.73 -3.92 -1.18 -6.12" stroke-width="1.1" /><path d="M 224.02 244.94 q 0.98 -3.92 1.57 -6.12" stroke-width="1.2" /><path d="M 221.82 246.41 q -1.10 -3.92 -1.76 -6.12" stroke-width="1.1" /><path d="M 211.77 253.03 q 0.73 -3.92 1.18 -6.12" stroke-width="1.1" /></g>
+                <path d="M 197.29 186.99 L 155.84 156.52" stroke="#5b3a25" stroke-width="6.24" stroke-linecap="round" />
+                <path d="M 202.71 183.35 L 245.12 154.60" stroke="#5b3a25" stroke-width="6.24" stroke-linecap="round" />
+                <circle cx="200" cy="132.52" r="48.00" fill="url(#leafGradMain)" />
+                <circle cx="155.36" cy="151.72" r="35.52" fill="url(#leafGradLight)" />
+                <circle cx="244.64" cy="149.80" r="35.52" fill="url(#leafGradLight)" />
+                <circle cx="174.56" cy="116.68" r="30.72" fill="url(#leafGradLight)" />
+                <circle cx="225.44" cy="118.60" r="30.72" fill="url(#leafGradMain)" />
+                <g class="tree-seasonal-dots" fill="#fbcfe8"><circle cx="172.16" cy="137.32" r="4.00" /><circle cx="224.96" cy="130.60" r="4.50" /><circle cx="198.08" cy="110.44" r="4.00" /><circle cx="150.08" cy="158.44" r="3.50" /><circle cx="248.00" cy="148.36" r="4.00" /></g>
+                <g class="winter-tree-snow hidden" fill="#f8fafc"><path d="M 159.44 102.76 Q 200.00 84.52 240.56 102.76 Q 200.00 97.00 159.44 102.76 Z" /><path d="M 129.43 138.58 Q 155.36 123.66 181.29 138.58 Q 155.36 134.32 129.43 138.58 Z" /><path d="M 218.71 136.66 Q 244.64 121.74 270.57 136.66 Q 244.64 132.40 218.71 136.66 Z" /></g>
+              </g>
+
+              <g id="tree-lv-9" class="hidden">
+                <ellipse cx="200" cy="239.88" rx="25.40" ry="7.37" fill="#1f2a1c" opacity="0.26" />
+                <path d="M 190.52 238.38 C 192.12 237.38, 192.98 230.01, 192.98 225.88 Q 193.30 180.94, 195.65 136.00 L 204.35 136.00 Q 206.70 180.94, 207.02 225.88 C 207.02 230.01, 207.88 237.38, 209.48 238.38 Q 200 240.18, 190.52 238.38 Z" fill="#553521" />
+                <g class="accent-grass" fill="none" stroke-linecap="round"><path d="M 172.52 246.16 q -1.09 -4.36 -1.74 -6.81" stroke-width="1.2" /><path d="M 174.98 247.79 q 1.23 -4.36 1.96 -6.81" stroke-width="1.1" /><path d="M 186.15 255.15 q -0.82 -4.36 -1.31 -6.81" stroke-width="1.1" /><path d="M 227.48 246.16 q 1.09 -4.36 1.74 -6.81" stroke-width="1.2" /><path d="M 225.02 247.79 q -1.23 -4.36 -1.96 -6.81" stroke-width="1.1" /><path d="M 213.85 255.15 q 0.82 -4.36 1.31 -6.81" stroke-width="1.1" /></g>
+                <path d="M 196.95 182.38 L 150.32 148.96" stroke="#553521" stroke-width="7.02" stroke-linecap="round" />
+                <path d="M 203.05 178.38 L 250.76 146.80" stroke="#553521" stroke-width="7.02" stroke-linecap="round" />
+                <circle cx="200" cy="121.96" r="54.00" fill="url(#leafGradMain)" />
+                <circle cx="149.78" cy="143.56" r="39.96" fill="url(#leafGradLight)" />
+                <circle cx="250.22" cy="141.40" r="39.96" fill="url(#leafGradLight)" />
+                <circle cx="171.38" cy="104.14" r="34.56" fill="url(#leafGradLight)" />
+                <circle cx="228.62" cy="106.30" r="34.56" fill="url(#leafGradMain)" />
+                <g class="tree-seasonal-dots" fill="#fbcfe8"><circle cx="168.68" cy="127.36" r="4.50" /><circle cx="228.08" cy="119.80" r="5.06" /><circle cx="197.84" cy="97.12" r="4.50" /><circle cx="143.84" cy="151.12" r="3.94" /><circle cx="254.00" cy="139.78" r="4.50" /></g>
+                <g class="winter-tree-snow hidden" fill="#f8fafc"><path d="M 154.37 88.48 Q 200.00 67.96 245.63 88.48 Q 200.00 82.00 154.37 88.48 Z" /><path d="M 120.61 128.77 Q 149.78 111.99 178.95 128.77 Q 149.78 123.98 120.61 128.77 Z" /><path d="M 221.05 126.61 Q 250.22 109.83 279.39 126.61 Q 250.22 121.82 221.05 126.61 Z" /></g>
+              </g>
+
+              <g id="tree-lv-10" class="hidden">
+                <ellipse cx="200" cy="240.31" rx="28.30" ry="8.21" fill="#1f2a1c" opacity="0.26" />
+                <path d="M 189.47 238.81 C 191.24 237.81, 192.20 229.60, 192.20 225.06 Q 192.56 175.53, 195.16 126.00 L 204.84 126.00 Q 207.44 175.53, 207.80 225.06 C 207.80 229.60, 208.76 237.81, 210.53 238.81 Q 200 240.61, 189.47 238.81 Z" fill="#4e301d" />
+                <g class="accent-grass" fill="none" stroke-linecap="round"><path d="M 169.07 247.37 q -1.20 -4.80 -1.92 -7.50" stroke-width="1.2" /><path d="M 171.77 249.17 q 1.35 -4.80 2.16 -7.50" stroke-width="1.1" /><path d="M 184.07 257.27 q -0.90 -4.80 -1.44 -7.50" stroke-width="1.1" /><path d="M 230.93 247.37 q 1.20 -4.80 1.92 -7.50" stroke-width="1.2" /><path d="M 228.23 249.17 q -1.35 -4.80 -2.16 -7.50" stroke-width="1.1" /><path d="M 215.93 257.27 q 0.90 -4.80 1.44 -7.50" stroke-width="1.1" /></g>
+                <path d="M 196.61 177.21 L 144.80 140.40" stroke="#4e301d" stroke-width="7.80" stroke-linecap="round" />
+                <path d="M 203.39 172.81 L 256.40 138.00" stroke="#4e301d" stroke-width="7.80" stroke-linecap="round" />
+                <circle cx="200" cy="110.40" r="60.00" fill="url(#leafGradMain)" />
+                <circle cx="144.20" cy="134.40" r="44.40" fill="url(#leafGradLight)" />
+                <circle cx="255.80" cy="132.00" r="44.40" fill="url(#leafGradLight)" />
+                <circle cx="168.20" cy="90.60" r="38.40" fill="url(#leafGradLight)" />
+                <circle cx="231.80" cy="93.00" r="38.40" fill="url(#leafGradMain)" />
+                <g class="winter-tree-snow hidden" fill="#f8fafc"><path d="M 149.30 73.20 Q 200.00 50.40 250.70 73.20 Q 200.00 66.00 149.30 73.20 Z" /><path d="M 111.79 117.97 Q 144.20 99.32 176.61 117.97 Q 144.20 112.64 111.79 117.97 Z" /><path d="M 223.39 115.57 Q 255.80 96.92 288.21 115.57 Q 255.80 110.24 223.39 115.57 Z" /></g>
+                <g class="fruit-glow" fill="#fde047"><circle cx="164.00" cy="121.80" r="5.69" /><circle cx="236.00" cy="114.60" r="6.21" /><circle cx="200.00" cy="81.60" r="6.21" /><circle cx="135.80" cy="142.20" r="5.69" /><circle cx="261.80" cy="139.20" r="5.69" /><circle cx="205.40" cy="132.00" r="5.69" /><circle cx="181.40" cy="104.40" r="4.97" /><circle cx="218.60" cy="102.00" r="4.97" /></g>
               </g>
 
               <g id="creature-owl" class="hidden">
@@ -2294,14 +2315,14 @@
         </div>
         <div class="trigger-foot">
           <span class="trigger-hint">現金配当・再投資型分配金・投資元本・個別株購入を入力</span>
-          <span class="trigger-open is-green">開く ＋</span>
+          <span class="trigger-open is-green">開く</span>
         </div>
       </div>
 
       <div id="performanceSummaryCard" class="card" style="margin:0;">
         <h3 class="card-title" style="margin-bottom:8px;">
           <span>📈 成績・実績（収益と元本を区別）</span>
-          <button type="button" id="perfCollapseBtn" class="collapse-toggle-btn" onclick="togglePerformanceDetails()">詳細を開く</button>
+          <button type="button" id="perfCollapseBtn" class="collapse-toggle-btn" onclick="togglePerformanceDetails()">開く</button>
         </h3>
         <div id="performanceQuickRow" style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; color:#cbd5e1;">
           <span>投資収益: <strong id="quickIncomeTotal" style="color:#fde047;">¥0</strong></span>
@@ -2361,11 +2382,13 @@
               <span style="color:#fde047; font-weight:700;">🌿 投資収益合計（現金配当＋再投資分配金）</span>
               <strong id="overallIncomeTotal" style="color:#fef08a;">¥0</strong>
             </div>
+            <div id="principalViewTabs" class="preset-filter-tabs" style="margin:2px 0 6px;"></div>
             <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:4px;">
-              <span style="color:#7dd3fc; font-weight:700;">🌱 投資元本合計（配当・分配金とは別管理）</span>
+              <span id="overallPrincipalLabel" style="color:#7dd3fc; font-weight:700;">🌱 投資元本合計（全体・iDeCo掛金を含む）</span>
               <strong id="overallPrincipalTotal" style="color:#bae6fd;">¥0</strong>
             </div>
-            <div id="overallStockBreakdown" class="hidden" style="font-size:11px; color:#c4b5fd; margin:-2px 0 6px 18px; line-height:1.5;"></div>
+            <div id="overallStockBreakdown" class="hidden" style="font-size:11px; color:#c4b5fd; margin:-2px 0 4px 18px; line-height:1.5;"></div>
+            <div id="overallPrincipalNote" class="hidden" style="font-size:10px; color:#94a3b8; margin:0 0 6px 18px; line-height:1.5;"></div>
             <div style="display:flex; justify-content:space-between; gap:8px; padding-top:4px; border-top:1px solid rgba(255,255,255,0.1);">
               <span style="color:#cbd5e1; font-weight:700;">🌳 樹の総合成長ポイント</span>
               <strong id="overallGrowthSummary" style="color:#34d399;">0.0 / 100.0pt</strong>
@@ -2402,13 +2425,9 @@
       </div>
 
       <div id="stockPortfolioCard" class="card hidden">
-        <h3 class="card-title">
-          <span>📈 個別株の保有・口座別元本</span>
-          <button type="button" id="purchaseHistoryToggleBtn" class="collapse-toggle-btn" onclick="togglePurchaseHistory()">購入履歴を開く</button>
-        </h3>
+        <h3 class="card-title">📈 口座別元本・個別株</h3>
         <div id="accountSummary"></div>
         <div id="stockHoldingsList"></div>
-        <div id="stockPurchaseHistory" class="history-list hidden" style="margin-top:10px;"></div>
       </div>
 
       <div class="card water-trigger-card" style="margin:0;" onclick="openHistoryModal()" role="button" tabindex="0" aria-label="記録履歴の窓を開く" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openHistoryModal();}">
@@ -2418,7 +2437,7 @@
         </div>
         <div class="trigger-foot">
           <span class="trigger-hint">タップで履歴窓を開く（種別・メモ確認・修正・削除）</span>
-          <span class="trigger-open is-blue">開く ＋</span>
+          <span class="trigger-open is-blue">開く</span>
         </div>
       </div>
     </div>
@@ -2566,13 +2585,17 @@
         <div class="preset-tab-title-row" style="margin-bottom:0;">
           <span id="settingsColorTitleTrigger" class="preset-trigger-row" style="flex:1;" role="button" tabindex="0" onclick="openPresetManagerModal('all')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPresetManagerModal('all');}">
             <span style="font-size:12px; font-weight:700; color:#e2e8f0;">🎨 色タイトル（タップで窓を開く）</span>
-            <span id="presetSummaryBadge" class="badge-pill" style="opacity:1; background:rgba(56,189,248,0.16); border-color:rgba(56,189,248,0.4); color:#7dd3fc;">開く ＋</span>
+            <span id="presetSummaryBadge" class="badge-pill" style="opacity:1; background:rgba(56,189,248,0.16); border-color:rgba(56,189,248,0.4); color:#7dd3fc;">開く</span>
           </span>
         </div>
       </div>
 
       <div class="card" id="recurringPlanCard">
-        <h3 class="card-title">🗓️ 定期積立スケジュール</h3>
+        <h3 class="card-title">
+          <span>🗓️ 定期積立スケジュール</span>
+          <button type="button" id="recurringPlanToggleBtn" class="collapse-toggle-btn" onclick="toggleRecurringPlanForm()">開く</button>
+        </h3>
+        <div id="recurringPlanForm" class="hidden">
         <p class="helper-text" style="margin-top:0;">毎月の積立予定を登録できます。予定日を過ぎたら、証券会社で約定を確認してから「積立済み」を押してください。アプリが自動で投資記録を作ることはありません。</p>
         <div class="helper-text" style="margin:0 0 4px;">🏷️ マイ銘柄プリセットから選ぶ</div>
         <div id="planPresetColorTabs" class="preset-filter-tabs"></div>
@@ -2621,6 +2644,16 @@
             <input id="planStartInput" type="month" class="field" />
           </label>
         </div>
+        <label class="helper-text" style="display:block; margin-bottom:8px;">口座区分（任意）
+          <select id="planAccountInput" class="field">
+            <option value="">未設定</option>
+            <option value="nisa_tsumitate">NISA（つみたて投資枠）</option>
+            <option value="nisa_growth">NISA（成長投資枠）</option>
+            <option value="specific">特定口座</option>
+            <option value="general">一般口座</option>
+            <option value="ideco">iDeCo（毎月の掛金）</option>
+          </select>
+        </label>
         <div class="input-row" style="grid-template-columns:1fr 1fr;">
           <label class="helper-text">終了月（任意）
             <input id="planEndInput" type="month" class="field" />
@@ -2628,6 +2661,7 @@
           <div style="display:flex;align-items:end;">
             <button type="button" id="planSaveBtn" class="primary-btn" style="margin:0;" onclick="saveRecurringPlan()">＋ 積立予定を追加</button>
           </div>
+        </div>
         </div>
         <div id="recurringPlanSummary" class="helper-text" style="margin:8px 0 10px;"></div>
         <div id="recurringPlanList"></div>
@@ -2677,7 +2711,7 @@
           <button type="button" class="del-btn" onclick="closeEditModal()">✕</button>
         </h3>
         <div style="font-size:11px; color:#94a3b8; margin-bottom:4px;">記録の種類</div>
-        <select id="editTypeSelect" class="field" style="margin-bottom:8px;">
+        <select id="editTypeSelect" class="field" style="margin-bottom:8px;" onchange="updateEditFundAccountVisibility()">
           <option value="cash">🍎 現金配当（実り）</option>
           <option value="reinvest">🍃 再投資型分配金（枝葉）</option>
           <option value="installment">🪵 投資元本（幹・根・元本）</option>
@@ -2700,9 +2734,20 @@
           <input id="editFeeInput" type="number" inputmode="decimal" step="any" min="0" class="field" style="margin-bottom:8px;" oninput="updateEditPurchasePreview()" />
           <div class="stock-field-label">口座区分</div>
           <div id="editAccountButtons" class="acct-btn-row" style="margin-bottom:0;">
-            <button type="button" class="chip-btn" data-acct="nisa" onclick="selectEditAccount('nisa')">NISA</button>
+            <button type="button" class="chip-btn" data-acct="nisa_growth" onclick="selectEditAccount('nisa_growth')">NISA成長</button>
             <button type="button" class="chip-btn" data-acct="specific" onclick="selectEditAccount('specific')">特定口座</button>
             <button type="button" class="chip-btn" data-acct="general" onclick="selectEditAccount('general')">一般口座</button>
+          </div>
+        </div>
+        <div id="editFundAccountBlock" class="hidden" style="margin-bottom:8px;">
+          <div class="stock-field-label" style="font-size:11px; color:#94a3b8;">口座区分（投資元本）</div>
+          <div id="editFundAccountButtons" class="acct-btn-row" style="margin-bottom:0;">
+            <button type="button" class="chip-btn" data-acct="" onclick="selectEditFundAccount('')">未設定</button>
+            <button type="button" class="chip-btn" data-acct="nisa_tsumitate" onclick="selectEditFundAccount('nisa_tsumitate')">NISAつみたて</button>
+            <button type="button" class="chip-btn" data-acct="nisa_growth" onclick="selectEditFundAccount('nisa_growth')">NISA成長</button>
+            <button type="button" class="chip-btn" data-acct="specific" onclick="selectEditFundAccount('specific')">特定口座</button>
+            <button type="button" class="chip-btn" data-acct="general" onclick="selectEditFundAccount('general')">一般口座</button>
+            <button type="button" class="chip-btn" data-acct="ideco" onclick="selectEditFundAccount('ideco')">iDeCo</button>
           </div>
         </div>
         <div id="editAmountLabel" style="font-size:11px; color:#94a3b8; margin-bottom:4px;">金額 (円)</div>
@@ -2776,7 +2821,7 @@
             <div>
               <div class="stock-field-label">口座区分</div>
               <div id="purchaseAccountButtons" class="acct-btn-row" style="grid-template-columns: repeat(3, 1fr); margin-bottom:0;">
-                <button type="button" class="chip-btn active" data-acct="nisa" onclick="selectPurchaseAccount('nisa')">NISA</button>
+                <button type="button" class="chip-btn active" data-acct="nisa_growth" onclick="selectPurchaseAccount('nisa_growth')">NISA成長</button>
                 <button type="button" class="chip-btn" data-acct="specific" onclick="selectPurchaseAccount('specific')">特定</button>
                 <button type="button" class="chip-btn" data-acct="general" onclick="selectPurchaseAccount('general')">一般</button>
               </div>
@@ -2790,6 +2835,18 @@
             <div id="stockCalcTotal" class="calc-total">¥0</div>
           </div>
           <div id="stockHoldingPreview" class="stock-holding-preview"></div>
+        </div>
+
+        <div id="fundAccountRow" class="stock-fields hidden">
+          <div class="stock-field-label">口座区分（投資信託・iDeCoなど／任意）</div>
+          <div id="fundAccountButtons" class="acct-btn-row" style="margin-bottom:6px;">
+            <button type="button" class="chip-btn" data-acct="nisa_tsumitate" onclick="selectFundAccount('nisa_tsumitate')">NISAつみたて</button>
+            <button type="button" class="chip-btn" data-acct="nisa_growth" onclick="selectFundAccount('nisa_growth')">NISA成長</button>
+            <button type="button" class="chip-btn" data-acct="specific" onclick="selectFundAccount('specific')">特定口座</button>
+            <button type="button" class="chip-btn" data-acct="general" onclick="selectFundAccount('general')">一般口座</button>
+            <button type="button" class="chip-btn" data-acct="ideco" onclick="selectFundAccount('ideco')">iDeCo</button>
+          </div>
+          <div id="fundAccountNote" class="helper-text" style="margin:0; font-size:10px;"></div>
         </div>
         <div class="input-row" style="grid-template-columns: 1fr 1fr;">
           <input id="dateInput" type="date" class="field" aria-label="日付" />
@@ -2909,19 +2966,49 @@
     };
 
     // ---- 個別株購入（投資元本に合算して管理。投信積立・配当とは purchase 情報の有無で区別） ----
+    // 口座区分：NISA（つみたて／成長）は「NISA」に合算、特定・一般は「課税口座」に合算、iDeCoは独立して集計する。
     const ACCOUNT_TYPES = {
-      nisa:     { key: 'nisa',     label: 'NISA',     short: 'NISA' },
-      specific: { key: 'specific', label: '特定口座', short: '特定' },
-      general:  { key: 'general',  label: '一般口座', short: '一般' }
+      nisa_tsumitate: { key: 'nisa_tsumitate', label: 'NISA（つみたて投資枠）', short: 'NISAつみたて', group: 'nisa' },
+      nisa_growth:    { key: 'nisa_growth',    label: 'NISA（成長投資枠）',     short: 'NISA成長',     group: 'nisa' },
+      specific:       { key: 'specific',       label: '特定口座',               short: '特定',         group: 'taxable' },
+      general:        { key: 'general',        label: '一般口座',               short: '一般',         group: 'taxable' },
+      ideco:          { key: 'ideco',          label: 'iDeCo',                  short: 'iDeCo',        group: 'ideco' }
     };
-    const ACCOUNT_ORDER = ['nisa', 'specific', 'general'];
+    const ACCOUNT_ORDER = ['nisa_tsumitate', 'nisa_growth', 'specific', 'general', 'ideco'];
+    const PRINCIPAL_VIEWS = { all: '全体', nisa: 'NISA', taxable: '課税口座', ideco: 'iDeCo' };
 
-    function normalizeAccountKey(raw) {
+    // 文字列から口座区分キーを返す。未設定・不明なら null（過去データ用）。
+    function lookupAccountKey(raw) {
       const k = String(raw || '').trim();
+      if (!k) return null;
       if (ACCOUNT_TYPES[k]) return k;
-      if (k.includes('NISA') || k.toLowerCase().includes('nisa')) return 'nisa';
+      if (k === 'nisa') return 'nisa_growth';          // 旧データ：個別株のNISAは成長投資枠
+      const l = k.toLowerCase();
+      if (l.includes('ideco')) return 'ideco';
+      if (k.includes('つみたて')) return 'nisa_tsumitate';
+      if (k.includes('成長') || l.includes('nisa')) return 'nisa_growth';
+      if (k.includes('特定')) return 'specific';
       if (k.includes('一般')) return 'general';
-      return 'specific';
+      return null;
+    }
+
+    // 個別株購入用（必ず口座を持つ）。不明なら特定口座。
+    function normalizeAccountKey(raw) {
+      return lookupAccountKey(raw) || 'specific';
+    }
+
+    // 記録の口座区分：個別株は purchase.account、投資元本（投信・iDeCoなど）は account。未設定は null。
+    function getRecordAccount(r) {
+      if (!r) return null;
+      if (r.purchase) return normalizeAccountKey(r.purchase.account);
+      if (normalizeRecordType(r.type) === 'installment') return lookupAccountKey(r.account);
+      return null;
+    }
+
+    function accountBadgeHtml(key) {
+      if (!ACCOUNT_TYPES[key]) return '';
+      const text = key === 'ideco' ? 'iDeCo掛金' : ACCOUNT_TYPES[key].short;
+      return `<span class="type-badge acct${key === 'ideco' ? ' ideco' : ''}">${text}</span>`;
     }
 
     function roundShares(n) {
@@ -2952,16 +3039,16 @@
     }
 
     const STAGES = [
-      { level: 1,  minPoints: 0,  ratio: 0.00, name: 'めばえの種',     icon: '🌱', elementId: 'tree-stage-1', visualScale: 0.92, creature: 'なし（静かな島）' },
-      { level: 2,  minPoints: 10, ratio: 0.10, name: 'ふたばの苗木',   icon: '🌿', elementId: 'tree-stage-2', visualScale: 0.90, creature: 'ふたばの苗木（まだ仲間なし）' },
-      { level: 3,  minPoints: 20, ratio: 0.20, name: 'わかばの小さな木', icon: '🪴', elementId: 'tree-stage-3', visualScale: 0.86, creature: 'わかばの小さな木（まだ仲間なし）' },
-      { level: 4,  minPoints: 30, ratio: 0.30, name: '枝葉の中木',     icon: '🕊️', elementId: 'tree-stage-4', visualScale: 0.88, creature: '🕊️ 海鳥たち（昼間）' },
-      { level: 5,  minPoints: 40, ratio: 0.40, name: '青葉の中木',     icon: '🌸', elementId: 'tree-stage-4', visualScale: 1.10, creature: '🕊️ 海鳥たち ＋ 島の草花' },
-      { level: 6,  minPoints: 50, ratio: 0.50, name: '育ち盛りの木',   icon: '🐿️', elementId: 'tree-stage-5', visualScale: 0.98, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス' },
-      { level: 7,  minPoints: 60, ratio: 0.60, name: '木陰のしっかり木', icon: '🌳', elementId: 'tree-stage-5', visualScale: 1.06, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🌿 島の草花がふえる' },
-      { level: 8,  minPoints: 70, ratio: 0.70, name: '堂々たる大木',   icon: '🦉', elementId: 'tree-stage-6', visualScale: 1.00, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 フクロウ親子' },
-      { level: 9,  minPoints: 80, ratio: 0.80, name: '実りの大木',     icon: '✨', elementId: 'tree-stage-6', visualScale: 1.08, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 フクロウ親子 ＋ 🌸 草花が満開' },
-      { level: 10, minPoints: 90, ratio: 0.90, name: '伝説の黄金樹',   icon: '🐳', elementId: 'tree-stage-7', visualScale: 1.12, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 フクロウ親子 ＋ 🐳 クジラ' }
+      { level: 1,  minPoints: 0,  ratio: 0.00, name: 'めばえの種',     icon: '🌱', elementId: 'tree-stage-1', visualScale: 1.00, creature: 'なし（静かな島）' },
+      { level: 2,  minPoints: 10, ratio: 0.10, name: 'ふたばの苗木',   icon: '🌿', elementId: 'tree-stage-2', visualScale: 1.00, creature: 'ふたばの苗木（まだ仲間なし）' },
+      { level: 3,  minPoints: 20, ratio: 0.20, name: 'わかばの小さな木', icon: '🪴', elementId: 'tree-lv-3', visualScale: 1.00, creature: 'わかばの小さな木（まだ仲間なし）' },
+      { level: 4,  minPoints: 30, ratio: 0.30, name: '枝葉の中木',     icon: '🕊️', elementId: 'tree-lv-4', visualScale: 1.00, creature: '🕊️ 海鳥たち（昼間）' },
+      { level: 5,  minPoints: 40, ratio: 0.40, name: '青葉の中木',     icon: '🌸', elementId: 'tree-lv-5', visualScale: 1.00, creature: '🕊️ 海鳥たち ＋ 島の草花' },
+      { level: 6,  minPoints: 50, ratio: 0.50, name: '育ち盛りの木',   icon: '🐿️', elementId: 'tree-lv-6', visualScale: 1.00, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス' },
+      { level: 7,  minPoints: 60, ratio: 0.60, name: '木陰のしっかり木', icon: '🌳', elementId: 'tree-lv-7', visualScale: 1.00, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🌿 島の草花がふえる' },
+      { level: 8,  minPoints: 70, ratio: 0.70, name: '堂々たる大木',   icon: '🦉', elementId: 'tree-lv-8', visualScale: 1.00, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 フクロウ親子' },
+      { level: 9,  minPoints: 80, ratio: 0.80, name: '実りの大木',     icon: '✨', elementId: 'tree-lv-9', visualScale: 1.00, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 フクロウ親子 ＋ 🌸 草花が満開' },
+      { level: 10, minPoints: 90, ratio: 0.90, name: '伝説の黄金樹',   icon: '🐳', elementId: 'tree-lv-10', visualScale: 1.00, creature: '🕊️ 海鳥 ＋ 🐿️ エゾリス ＋ 🦉 フクロウ親子 ＋ 🐳 クジラ' }
     ];
 
     const SEASON_THEMES = {
@@ -2975,7 +3062,8 @@
         ground2: '#4ade80',
         accents: ['#fbcfe8', '#f9a8d4', '#ffffff', '#fce7f3'],
         grass: '#4ade80',
-        treeDots: '#ffffff'
+        treeDots: '#ffffff',
+        sprout: { stem: '#4ade80', leafL: '#d9f99d', leafR: '#a3e635' }
       },
       summer: {
         name: '夏',
@@ -2987,7 +3075,8 @@
         ground2: '#365314',
         accents: ['#fde047', '#fb923c', '#38bdf8', '#fde047'],
         grass: '#3f6212',
-        treeDots: '#fef08a'
+        treeDots: '#fef08a',
+        sprout: { stem: '#16a34a', leafL: '#4ade80', leafR: '#16a34a' }
       },
       autumn: {
         name: '秋',
@@ -2999,7 +3088,8 @@
         ground2: '#78350f',
         accents: ['#ef4444', '#f59e0b', '#d97706', '#fde047'],
         grass: '#92400e',
-        treeDots: '#fef08a'
+        treeDots: '#fef08a',
+        sprout: { stem: '#a3a52a', leafL: '#fbbf24', leafR: '#ea580c' }
       },
       winter: {
         name: '冬',
@@ -3011,7 +3101,8 @@
         ground2: '#64748b',
         accents: ['#e0f2fe', '#ffffff', '#bae6fd', '#f8fafc'],
         grass: '#64748b',
-        treeDots: '#e0f2fe'
+        treeDots: '#e0f2fe',
+        sprout: { stem: '#22c55e', leafL: '#f1f5f9', leafR: '#94a3b8' }
       }
     };
 
@@ -3067,6 +3158,9 @@
         item.type = 'installment';
         item.purchase = purchase;
         item.amount = calcPurchaseAmount(purchase.shares, purchase.unitPrice, purchase.fee);
+      } else if (item.type === 'installment') {
+        const acct = lookupAccountKey(rec.account);   // 未設定の過去データは account なしのまま
+        if (acct) item.account = acct;
       }
       return item;
     }
@@ -3080,6 +3174,7 @@
     }
 
     let state = {
+      principalView: 'all',
       goal: 120000,
       goals: {
         cash: 120000,
@@ -3151,10 +3246,13 @@
             day,
             startMonth,
             endMonth: /^\d{4}-\d{2}$/.test(endMonth) ? endMonth : '',
-            active: plan.active !== false
+            active: plan.active !== false,
+            ...(lookupAccountKey(plan.account) ? { account: lookupAccountKey(plan.account) } : {})
           };
         })
         .filter(Boolean);
+
+      merged.principalView = Object.prototype.hasOwnProperty.call(PRINCIPAL_VIEWS, merged.principalView) ? merged.principalView : 'all';
 
       const baseGoal = Number(merged.goal || 120000);
       merged.goals = {
@@ -3249,7 +3347,9 @@
       let reinvest = 0;
       let installment = 0;
       let stockPurchase = 0;
-      const accountTotals = { nisa: 0, specific: 0, general: 0 };
+      let accountUnset = 0;
+      let idecoCount = 0;
+      const accountTotals = { nisa_tsumitate: 0, nisa_growth: 0, specific: 0, general: 0, ideco: 0 };
 
       (state.records || []).forEach(r => {
         const amt = Number(r.amount || 0);
@@ -3258,9 +3358,13 @@
         else if (t === 'reinvest') reinvest += amt;
         else if (t === 'installment') {
           installment += amt;
-          if (r.purchase) {
-            stockPurchase += amt;
-            accountTotals[normalizeAccountKey(r.purchase.account)] += amt;
+          if (r.purchase) stockPurchase += amt;
+          const ak = getRecordAccount(r);
+          if (ak) {
+            accountTotals[ak] += amt;
+            if (ak === 'ideco') idecoCount += 1;
+          } else {
+            accountUnset += amt;   // 口座未設定（過去データなど）は「全体」にのみ含める
           }
         }
       });
@@ -3278,7 +3382,15 @@
         allCapitalTotal,
         stockPurchase,
         fundInstallment: installment - stockPurchase,
-        accountTotals
+        accountTotals,
+        accountUnset,
+        idecoCount,
+        groupTotals: {
+          all: installment,
+          nisa: accountTotals.nisa_tsumitate + accountTotals.nisa_growth,
+          taxable: accountTotals.specific + accountTotals.general,
+          ideco: accountTotals.ideco
+        }
       };
     }
 
@@ -3477,6 +3589,14 @@
       document.querySelectorAll('.tree-seasonal-dots').forEach((g) => {
         g.setAttribute('fill', sInfo.treeDots);
       });
+      if (sInfo.sprout) {
+        const spStem = document.getElementById('sprout2-stem');
+        const spL = document.getElementById('sprout2-leaf-l');
+        const spR = document.getElementById('sprout2-leaf-r');
+        if (spStem) spStem.setAttribute('stroke', sInfo.sprout.stem);
+        if (spL) spL.setAttribute('fill', sInfo.sprout.leafL);
+        if (spR) spR.setAttribute('fill', sInfo.sprout.leafR);
+      }
 
       const isWinter = season === 'winter';
       if (document.getElementById('winter-island-snow')) {
@@ -3657,7 +3777,7 @@
       const lv = stageDef.level;
       renderParticles(time, season, lv);
 
-      ['tree-stage-1', 'tree-stage-2', 'tree-stage-3', 'tree-stage-4', 'tree-stage-5', 'tree-stage-6', 'tree-stage-7'].forEach((id) => {
+      ['tree-stage-1', 'tree-stage-2', 'tree-lv-3', 'tree-lv-4', 'tree-lv-5', 'tree-lv-6', 'tree-lv-7', 'tree-lv-8', 'tree-lv-9', 'tree-lv-10'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) {
           el.classList.toggle('hidden', id !== stageDef.elementId);
@@ -3838,7 +3958,7 @@
       const bodyEl = document.getElementById('performanceDetailsBody');
       const btnEl = document.getElementById('perfCollapseBtn');
       if (bodyEl) bodyEl.classList.toggle('hidden', !performanceDetailsExpanded);
-      if (btnEl) btnEl.textContent = performanceDetailsExpanded ? '閉じる' : '詳細を開く';
+      if (btnEl) btnEl.textContent = performanceDetailsExpanded ? '閉じる' : '開く';
     }
 
     function renderPerformanceSummary(metrics) {
@@ -3878,29 +3998,78 @@
       setItem('kpiInstallmentAmount', 'kpiInstallmentGoalSub', 'kpiInstallmentContribSub', 'kpiInstallmentBar', installment);
 
       const kpiBreakEl = document.getElementById('kpiInstallmentBreakdown');
-      const overallStockEl = document.getElementById('overallStockBreakdown');
-      if (totals.stockPurchase > 0) {
-        const parts = ACCOUNT_ORDER.filter(k => totals.accountTotals[k] > 0)
-          .map(k => `${ACCOUNT_TYPES[k].short} ¥${totals.accountTotals[k].toLocaleString()}`).join(' ／ ');
-        if (kpiBreakEl) {
-          kpiBreakEl.classList.remove('hidden');
-          kpiBreakEl.textContent = `うち個別株購入 ¥${totals.stockPurchase.toLocaleString()} ／ 投信積立など ¥${totals.fundInstallment.toLocaleString()}`;
-        }
-        if (overallStockEl) {
-          overallStockEl.classList.remove('hidden');
-          overallStockEl.textContent = `└ 個別株購入 ¥${totals.stockPurchase.toLocaleString()}（${parts}）`;
-        }
-      } else {
-        if (kpiBreakEl) kpiBreakEl.classList.add('hidden');
-        if (overallStockEl) overallStockEl.classList.add('hidden');
+      if (kpiBreakEl) {
+        const g = totals.groupTotals;
+        const kp = [];
+        if (g.nisa > 0) kp.push(`NISA ¥${g.nisa.toLocaleString()}`);
+        if (g.taxable > 0) kp.push(`課税口座 ¥${g.taxable.toLocaleString()}`);
+        if (g.ideco > 0) kp.push(`iDeCo ¥${g.ideco.toLocaleString()}`);
+        if (kp.length && totals.accountUnset > 0) kp.push(`未設定 ¥${totals.accountUnset.toLocaleString()}`);
+        if (totals.stockPurchase > 0) kp.push(`うち個別株 ¥${totals.stockPurchase.toLocaleString()}`);
+        kpiBreakEl.classList.toggle('hidden', !kp.length);
+        kpiBreakEl.textContent = kp.length ? `内訳：${kp.join(' ／ ')}` : '';
       }
 
       const overallIncEl = document.getElementById('overallIncomeTotal');
       const overallPrinEl = document.getElementById('overallPrincipalTotal');
       const overallPtEl = document.getElementById('overallGrowthSummary');
       if (overallIncEl) overallIncEl.textContent = `¥${totals.incomeTotal.toLocaleString()}`;
-      if (overallPrinEl) overallPrinEl.textContent = `¥${totals.principalTotal.toLocaleString()}`;
+      renderPrincipalView(totals);
       if (overallPtEl) overallPtEl.textContent = `${totalGrowthPoints.toFixed(1)} / ${maxBasePoints.toFixed(1)}pt`;
+    }
+
+    function setPrincipalView(key) {
+      state.principalView = Object.prototype.hasOwnProperty.call(PRINCIPAL_VIEWS, key) ? key : 'all';
+      saveState();
+      renderAll();
+    }
+
+    function renderPrincipalView(totals) {
+      const view = Object.prototype.hasOwnProperty.call(PRINCIPAL_VIEWS, state.principalView) ? state.principalView : 'all';
+      const yen = n => `¥${Number(n).toLocaleString()}`;
+      const g = totals.groupTotals;
+      const a = totals.accountTotals;
+      let value = totals.principalTotal;
+      let label = '🌱 投資元本合計（全体・iDeCo掛金を含む）';
+      let detail = '';
+      let note = '';
+      if (view === 'all') {
+        const parts = [];
+        if (g.nisa > 0) parts.push(`NISA ${yen(g.nisa)}`);
+        if (g.taxable > 0) parts.push(`課税口座 ${yen(g.taxable)}`);
+        if (g.ideco > 0) parts.push(`iDeCo ${yen(g.ideco)}`);
+        if (parts.length && totals.accountUnset > 0) parts.push(`口座未設定 ${yen(totals.accountUnset)}`);
+        if (parts.length) detail = `└ ${parts.join(' ／ ')}`;
+        if (g.ideco > 0) note = '※ iDeCoは掛金（拠出額）の累計です。運用評価額・損益は含みません。';
+      } else if (view === 'nisa') {
+        value = g.nisa;
+        label = '🌱 投資元本（NISA：つみたて＋成長）';
+        detail = `└ つみたて投資枠 ${yen(a.nisa_tsumitate)} ／ 成長投資枠 ${yen(a.nisa_growth)}`;
+      } else if (view === 'taxable') {
+        value = g.taxable;
+        label = '🌱 投資元本（課税口座：特定＋一般）';
+        detail = `└ 特定口座 ${yen(a.specific)} ／ 一般口座 ${yen(a.general)}`;
+      } else if (view === 'ideco') {
+        value = g.ideco;
+        label = '🌱 iDeCo掛金累計（運用評価額ではありません）';
+        detail = totals.idecoCount > 0 ? `└ 掛金の記録 ${totals.idecoCount}件（拠出した元本の合計）` : '└ iDeCoの掛金記録はまだありません';
+      }
+      if (view !== 'all' && totals.accountUnset > 0) {
+        note = `※ 口座未設定の ${yen(totals.accountUnset)} は「全体」にのみ含まれます。`;
+      }
+      const tabs = document.getElementById('principalViewTabs');
+      if (tabs) {
+        tabs.innerHTML = Object.entries(PRINCIPAL_VIEWS).map(([k, l]) =>
+          `<button type="button" class="preset-filter-tab ${k === view ? 'active' : ''}" onclick="setPrincipalView('${k}')">${l}</button>`).join('');
+      }
+      const labelEl = document.getElementById('overallPrincipalLabel');
+      const valEl = document.getElementById('overallPrincipalTotal');
+      const detailEl = document.getElementById('overallStockBreakdown');
+      const noteEl = document.getElementById('overallPrincipalNote');
+      if (labelEl) labelEl.textContent = label;
+      if (valEl) valEl.textContent = yen(value);
+      if (detailEl) { detailEl.textContent = detail; detailEl.classList.toggle('hidden', !detail); }
+      if (noteEl) { noteEl.textContent = note; noteEl.classList.toggle('hidden', !note); }
     }
 
     function renderAll() {
@@ -3999,8 +4168,8 @@
         state.records.forEach(r => {
           const name = r.stock || 'その他';
           map[name] = (map[name] || 0) + Number(r.amount);
-          if (r.purchase) {
-            const ak = normalizeAccountKey(r.purchase.account);
+          const ak = getRecordAccount(r);
+          if (ak) {
             const am = acctMap[name] || (acctMap[name] = {});
             am[ak] = (am[ak] || 0) + Number(r.amount);
           }
@@ -4012,7 +4181,7 @@
           const barColor = colorMap[name] || '#38bdf8';
           const acctRow = acctMap[name]
             ? `<div class="contrib-acct-row">${ACCOUNT_ORDER.filter(k => acctMap[name][k] > 0).map(k =>
-                `<span class="type-badge acct">${ACCOUNT_TYPES[k].label} ¥${acctMap[name][k].toLocaleString()}</span>`).join('')}</div>`
+                `<span class="type-badge acct${k === 'ideco' ? ' ideco' : ''}">${ACCOUNT_TYPES[k].short} ¥${acctMap[name][k].toLocaleString()}</span>`).join('')}</div>`
             : '';
           return `
             <div class="contrib-item">
@@ -4044,9 +4213,10 @@
           const origIdx = state.records.length - 1 - revIdx;
           const tInfo = RECORD_TYPES[normalizeRecordType(r.type)] || RECORD_TYPES.cash;
           const memoHtml = r.memo ? `<span class="history-memo">📝 ${escapeHtml(r.memo)}</span>` : '';
-          const badgeHtml = r.purchase
-            ? `<span class="type-badge stock">📈 個別株購入</span><span class="type-badge acct">${ACCOUNT_TYPES[normalizeAccountKey(r.purchase.account)].label}</span>`
-            : `<span class="type-badge ${tInfo.cssClass}">${tInfo.shortBadge}</span>`;
+          const recAcct = getRecordAccount(r);
+          const badgeHtml = (r.purchase
+            ? `<span class="type-badge stock">📈 個別株購入</span>`
+            : `<span class="type-badge ${tInfo.cssClass}">${tInfo.shortBadge}</span>`) + (recAcct ? accountBadgeHtml(recAcct) : '');
           return `
             <div class="history-item">
               <div class="history-meta">
@@ -4163,7 +4333,7 @@
         const namedColors = PRESET_COLOR_PALETTE.filter(c => getColorTabDisplayTitle(c.hex, '')).map(c => getColorTabDisplayTitle(c.hex, ''));
         presetSummaryBadge.textContent = namedColors.length > 0
           ? `${namedColors.join('・')} (${state.presets.length}件)`
-          : `${state.presets.length}件・開く ＋`;
+          : `${state.presets.length}件・開く`;
       }
       const swatchesEl = document.getElementById('newPresetColorSwatches');
       if (swatchesEl) {
@@ -4209,48 +4379,51 @@
       return `<span class="history-memo" style="color:#ddd6fe;"><span style="white-space:nowrap;">${fmtShares(p.shares)}株 × ${fmtYenDetail(p.unitPrice)}</span> <span style="white-space:nowrap;">（手数料 ${fmtYenDetail(p.fee)}）</span> <span style="white-space:nowrap;">＝ ¥${Number(r.amount).toLocaleString()}</span></span>`;
     }
 
-    let purchaseHistoryExpanded = false;
-
-    function togglePurchaseHistory() {
-      purchaseHistoryExpanded = !purchaseHistoryExpanded;
-      renderAll();
-    }
-
     function renderStockPortfolio(totals) {
       const card = document.getElementById('stockPortfolioCard');
       if (!card) return;
       const holdings = getStockHoldings();
-      if (!holdings.length) {
+      const taggedTotal = ACCOUNT_ORDER.reduce((n, k) => n + totals.accountTotals[k], 0);
+      if (!holdings.length && taggedTotal <= 0) {
         card.classList.add('hidden');
         return;
       }
       card.classList.remove('hidden');
 
-      const accountSummary = document.getElementById('accountSummary');
-      accountSummary.innerHTML = `
+      const yen = n => `¥${Number(n).toLocaleString()}`;
+      const g = totals.groupTotals;
+      const a = totals.accountTotals;
+      document.getElementById('accountSummary').innerHTML = `
         <div class="acct-summary-grid">
-          ${ACCOUNT_ORDER.map(k => `
-            <div class="acct-summary-box">
-              <div class="acct-name">${ACCOUNT_TYPES[k].label}</div>
-              <div class="acct-val">¥${totals.accountTotals[k].toLocaleString()}</div>
-            </div>`).join('')}
+          <div class="acct-summary-box"><div class="acct-name">NISA（合算）</div><div class="acct-val">${yen(g.nisa)}</div></div>
+          <div class="acct-summary-box"><div class="acct-name">課税口座（合算）</div><div class="acct-val">${yen(g.taxable)}</div></div>
+          <div class="acct-summary-box"><div class="acct-name">iDeCo（掛金）</div><div class="acct-val" style="color:#fcd34d;">${yen(g.ideco)}</div></div>
         </div>
-        <div class="acct-summary-note"><span>個別株購入の合計</span><strong style="color:#c4b5fd;">¥${totals.stockPurchase.toLocaleString()}</strong></div>
-        <div class="acct-summary-note"><span>投信積立など（口座区分なし）</span><strong style="color:#cbd5e1;">¥${totals.fundInstallment.toLocaleString()}</strong></div>
-        <div class="acct-summary-note" style="padding-top:4px; border-top:1px solid rgba(255,255,255,0.1);"><span>投資元本合計</span><strong style="color:#bae6fd;">¥${totals.principalTotal.toLocaleString()}</strong></div>
+        ${ACCOUNT_ORDER.map(k => `
+          <div class="acct-summary-note"><span>${ACCOUNT_TYPES[k].label}</span><strong style="color:${a[k] > 0 ? '#e2e8f0' : '#64748b'};">${yen(a[k])}</strong></div>`).join('')}
+        ${totals.accountUnset > 0 ? `<div class="acct-summary-note"><span>口座未設定（過去データなど）</span><strong style="color:#cbd5e1;">${yen(totals.accountUnset)}</strong></div>` : ''}
+        ${totals.stockPurchase > 0 ? `<div class="acct-summary-note"><span>うち個別株購入</span><strong style="color:#c4b5fd;">${yen(totals.stockPurchase)}</strong></div>` : ''}
+        <div class="acct-summary-note" style="padding-top:4px; border-top:1px solid rgba(255,255,255,0.1);"><span>投資元本合計（全体）</span><strong style="color:#bae6fd;">${yen(totals.principalTotal)}</strong></div>
+        ${g.ideco > 0 ? '<div class="helper-text" style="margin:6px 0 0;">※ iDeCoは掛金（拠出額）の累計です。運用評価額・損益は含みません。NISA・課税口座とは別に集計します。</div>' : ''}
       `;
 
+      const holdEl = document.getElementById('stockHoldingsList');
+      if (!holdings.length) {
+        holdEl.innerHTML = '';
+        return;
+      }
+
       const colorMap = getPresetColorMap();
-      document.getElementById('stockHoldingsList').innerHTML = holdings.map(h => {
+      holdEl.innerHTML = holdings.map(h => {
         const color = colorMap[h.name] || '#38bdf8';
         const rows = ACCOUNT_ORDER.filter(k => h.accounts[k]).map(k => {
-          const a = h.accounts[k];
-          const avg = a.shares > 0 ? a.cost / a.shares : 0;
+          const ac = h.accounts[k];
+          const avg = ac.shares > 0 ? ac.cost / ac.shares : 0;
           return `
             <div class="holding-acct-row">
               <span class="type-badge acct">${ACCOUNT_TYPES[k].label}</span>
-              <span>${fmtShares(a.shares)}株</span>
-              <span>購入 ¥${a.cost.toLocaleString()}</span>
+              <span>${fmtShares(ac.shares)}株</span>
+              <span>購入 ${yen(ac.cost)}</span>
               <span style="color:#94a3b8;">平均 ${fmtYenDetail(Math.round(avg * 100) / 100)}</span>
             </div>`;
         }).join('');
@@ -4263,32 +4436,6 @@
             ${rows}
           </div>`;
       }).join('');
-
-      const histEl = document.getElementById('stockPurchaseHistory');
-      const btn = document.getElementById('purchaseHistoryToggleBtn');
-      if (btn) btn.textContent = purchaseHistoryExpanded ? '購入履歴を閉じる' : '購入履歴を開く';
-      if (histEl) {
-        histEl.classList.toggle('hidden', !purchaseHistoryExpanded);
-        if (purchaseHistoryExpanded) {
-          histEl.innerHTML = state.records
-            .map((r, i) => ({ r, i }))
-            .filter(x => x.r.purchase)
-            .reverse()
-            .map(({ r, i }) => `
-              <div class="history-item">
-                <div class="history-meta">
-                  <span class="history-stock"><span>${escapeHtml(r.stock)}</span><span class="type-badge acct">${ACCOUNT_TYPES[normalizeAccountKey(r.purchase.account)].label}</span></span>
-                  <span class="history-date">${escapeHtml(r.date)}</span>
-                  ${purchaseDetailHtml(r)}
-                </div>
-                <div class="history-right">
-                  <span class="history-val" style="color:#c4b5fd;">¥${Number(r.amount).toLocaleString()}</span>
-                  <button type="button" class="edit-btn" onclick="openEditModal(${i})">修正</button>
-                  <button type="button" class="del-btn" onclick="deleteRecord(${i})">✕</button>
-                </div>
-              </div>`).join('');
-        }
-      }
     }
 
     function escapeHtml(str) {
@@ -4515,7 +4662,8 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    let selectedPurchaseAccount = 'nisa';
+    let selectedPurchaseAccount = 'nisa_growth';
+    let selectedFundAccount = '';
 
     function isStockPurchaseMode() {
       const chk = document.getElementById('stockPurchaseCheck');
@@ -4528,6 +4676,24 @@
         b.classList.toggle('active', b.dataset.acct === selectedPurchaseAccount);
       });
       updateStockPurchasePreview();
+    }
+
+    function selectFundAccount(key) {
+      const k = lookupAccountKey(key) || '';
+      selectedFundAccount = selectedFundAccount === k ? '' : k;   // もう一度押すと未設定に戻る
+      renderFundAccountButtons();
+    }
+
+    function renderFundAccountButtons() {
+      document.querySelectorAll('#fundAccountButtons .chip-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.acct === selectedFundAccount);
+      });
+      const noteEl = document.getElementById('fundAccountNote');
+      if (!noteEl) return;
+      if (!selectedFundAccount) noteEl.textContent = '未選択のときは「口座未設定」として、投資元本の「全体」にだけ集計されます。';
+      else if (selectedFundAccount === 'ideco') noteEl.textContent = 'iDeCoの毎月の掛金を投資元本として記録します（掛金の累計であり、運用評価額ではありません）。銘柄名が空なら「iDeCo掛金」で記録します。';
+      else if (ACCOUNT_TYPES[selectedFundAccount].group === 'nisa') noteEl.textContent = 'NISA（つみたて投資枠＋成長投資枠）に合算して集計します。';
+      else noteEl.textContent = '課税口座（特定口座＋一般口座）に合算して集計します。';
     }
 
     function toggleStockPurchaseMode() {
@@ -4550,6 +4716,9 @@
       if (amountEl) amountEl.classList.toggle('hidden', on);
       if (quickEl) quickEl.classList.toggle('hidden', on);
       if (stockEl) stockEl.style.gridColumn = on ? '1 / -1' : '';
+      const fundRow = document.getElementById('fundAccountRow');
+      if (fundRow) fundRow.classList.toggle('hidden', on || currentRecordType !== 'installment');
+      renderFundAccountButtons();
       if (monthlyBox) monthlyBox.classList.toggle('hidden', on || currentRecordType !== 'installment');
       if (on) {
         const guideEl = document.getElementById('recordTypeGuideText');
@@ -4727,12 +4896,27 @@
       return state.records.find(r => r.recurringPlanId === planId && r.scheduledMonth === monthKey);
     }
 
+    let recurringPlanFormExpanded = false;
+
+    function setRecurringPlanFormOpen(open) {
+      recurringPlanFormExpanded = Boolean(open);
+      const formEl = document.getElementById('recurringPlanForm');
+      const btnEl = document.getElementById('recurringPlanToggleBtn');
+      if (formEl) formEl.classList.toggle('hidden', !recurringPlanFormExpanded);
+      if (btnEl) btnEl.textContent = recurringPlanFormExpanded ? '閉じる' : '開く';
+    }
+
+    function toggleRecurringPlanForm() {
+      setRecurringPlanFormOpen(!recurringPlanFormExpanded);
+    }
+
     function saveRecurringPlan() {
       const stock = document.getElementById('planStockInput').value.trim();
       const amount = Number(document.getElementById('planAmountInput').value);
       const day = Number(document.getElementById('planDayInput').value);
       const startMonth = document.getElementById('planStartInput').value;
       const endMonth = document.getElementById('planEndInput').value;
+      const planAccount = lookupAccountKey(document.getElementById('planAccountInput').value) || '';
       if (!stock || !Number.isFinite(amount) || amount <= 0 || !startMonth) {
         showToast('銘柄名・金額・開始月を入力してね');
         return;
@@ -4743,11 +4927,15 @@
       }
       if (editingRecurringPlanId) {
         const plan = state.recurringPlans.find(p => p.id === editingRecurringPlanId);
-        if (plan) Object.assign(plan, { stock, amount, day, startMonth, endMonth });
+        if (plan) {
+          Object.assign(plan, { stock, amount, day, startMonth, endMonth });
+          if (planAccount) plan.account = planAccount; else delete plan.account;
+        }
       } else {
         state.recurringPlans.push({
           id: `plan_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
-          stock, amount, day, startMonth, endMonth, active: true
+          stock, amount, day, startMonth, endMonth, active: true,
+          ...(planAccount ? { account: planAccount } : {})
         });
       }
       editingRecurringPlanId = null;
@@ -4756,10 +4944,12 @@
       document.getElementById('planDayInput').value = '1';
       document.getElementById('planStartInput').value = currentMonthKey();
       document.getElementById('planEndInput').value = '';
+      document.getElementById('planAccountInput').value = '';
       document.getElementById('planSaveBtn').textContent = '＋ 積立予定を追加';
       saveState();
       renderRecurringPlans();
       renderPlanPresetPicker();
+      setRecurringPlanFormOpen(false);
       showToast('🗓️ 積立予定を保存したぜ');
     }
 
@@ -4772,7 +4962,9 @@
       document.getElementById('planDayInput').value = String(plan.day);
       document.getElementById('planStartInput').value = plan.startMonth;
       document.getElementById('planEndInput').value = plan.endMonth || '';
+      document.getElementById('planAccountInput').value = plan.account || '';
       document.getElementById('planSaveBtn').textContent = '変更を保存';
+      setRecurringPlanFormOpen(true);
       renderPlanPresetPicker();
       document.getElementById('recurringPlanCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -4810,7 +5002,8 @@
         date: dueDate,
         memo: `定期積立（${monthKey}）`,
         recurringPlanId: plan.id,
-        scheduledMonth: monthKey
+        scheduledMonth: monthKey,
+        ...(plan.account ? { account: plan.account } : {})
       });
       saveState();
       renderAll();
@@ -4831,7 +5024,7 @@
         list.innerHTML = state.recurringPlans.map(plan => `
           <div class="history-item" style="align-items:center;">
             <div class="history-meta" style="flex:1;">
-              <span class="history-stock">${escapeHtml(plan.stock)} <span class="type-badge installment">${plan.active ? '稼働中' : '停止中'}</span></span>
+              <span class="history-stock">${escapeHtml(plan.stock)} <span class="type-badge installment">${plan.active ? '稼働中' : '停止中'}</span>${plan.account ? accountBadgeHtml(lookupAccountKey(plan.account)) : ''}</span>
               <span class="history-date">毎月${plan.day}日・¥${Number(plan.amount).toLocaleString()} ／ ${escapeHtml(plan.startMonth)}${plan.endMonth ? `〜${escapeHtml(plan.endMonth)}` : '〜'}</span>
             </div>
             <div class="history-right">
@@ -4953,7 +5146,7 @@
       }
       const type = normalizeRecordType(currentRecordType);
       const tInfo = RECORD_TYPES[type];
-      const stock = document.getElementById('stockInput').value.trim() || tInfo.label;
+      const stock = document.getElementById('stockInput').value.trim() || (type === 'installment' && selectedFundAccount === 'ideco' ? 'iDeCo掛金' : tInfo.label);
       const amount = Number(document.getElementById('amountInput').value);
       const rawDate = document.getElementById('dateInput').value;
       let memo = document.getElementById('memoInput').value.trim();
@@ -4978,7 +5171,8 @@
         normalizeRecordType(r.type) === type &&
         String(r.stock || '').trim() === stock &&
         String(r.date || '').trim() === dateStr &&
-        Number(r.amount || 0) === amount
+        Number(r.amount || 0) === amount &&
+        (type !== 'installment' || (getRecordAccount(r) || '') === (selectedFundAccount || ''))
       );
       if (isDuplicate) {
         const ok = confirm(`同じ日付（${dateStr}）・銘柄（${stock}）・種別（${tInfo.label}）・金額（¥${amount.toLocaleString()}）の記録がすでにあります。二重登録を防ぎますか？\n\n「OK」＝登録しない（中止） / 「キャンセル」＝あえて登録する`);
@@ -4988,7 +5182,9 @@
         }
       }
 
-      state.records.push({ type, stock, amount, date: dateStr, memo });
+      const newRec = { type, stock, amount, date: dateStr, memo };
+      if (type === 'installment' && selectedFundAccount) newRec.account = selectedFundAccount;
+      state.records.push(newRec);
       saveState();
 
       document.getElementById('amountInput').value = '';
@@ -5033,6 +5229,23 @@
     }
 
     let editPurchaseAccount = 'specific';
+    let editFundAccount = '';
+
+    function selectEditFundAccount(key) {
+      editFundAccount = lookupAccountKey(key) || '';
+      document.querySelectorAll('#editFundAccountButtons .chip-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.acct === editFundAccount);
+      });
+    }
+
+    function updateEditFundAccountVisibility() {
+      const rec = state.records[editingRecordIndex];
+      const block = document.getElementById('editFundAccountBlock');
+      if (!block) return;
+      const isPurchase = Boolean(rec && rec.purchase);
+      const t = normalizeRecordType(document.getElementById('editTypeSelect').value);
+      block.classList.toggle('hidden', isPurchase || t !== 'installment');
+    }
 
     function selectEditAccount(key) {
       editPurchaseAccount = normalizeAccountKey(key);
@@ -5068,6 +5281,8 @@
         selectEditAccount(rec.purchase.account);
       }
       document.getElementById('editTypeSelect').value = normalizeRecordType(rec.type);
+      selectEditFundAccount(rec.purchase ? '' : (lookupAccountKey(rec.account) || ''));
+      updateEditFundAccountVisibility();
       document.getElementById('editStockInput').value = rec.stock || '';
       document.getElementById('editAmountInput').value = Number(rec.amount || 0);
       document.getElementById('editDateInput').value = toDateInputValue(rec.date);
@@ -5122,7 +5337,7 @@
         return;
       }
       const dateStr = rawDate ? rawDate.replace(/-/g, '/') : state.records[editingRecordIndex].date;
-      state.records[editingRecordIndex] = {
+      const updatedRec = {
         ...state.records[editingRecordIndex],
         type,
         stock,
@@ -5130,6 +5345,9 @@
         date: dateStr,
         memo
       };
+      if (type === 'installment' && editFundAccount) updatedRec.account = editFundAccount;
+      else delete updatedRec.account;   // 未設定、または投資元本以外の種別には口座区分を持たせない
+      state.records[editingRecordIndex] = updatedRec;
       saveState();
       closeEditModal();
       renderAll();
