@@ -1,4 +1,6 @@
-const CACHE_NAME = 'dividend-forest-v3';
+
+const CACHE_NAME = 'dividend-forest-v4';
+
 const urlsToCache = [
   './',
   './index.html',
@@ -22,16 +24,25 @@ self.addEventListener('activate', (event) => {
           .filter((name) => name !== CACHE_NAME)
           .map((name) => caches.delete(name))
       );
-    })
+    }).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
   if (event.request.mode === 'navigate') {
     event.respondWith(
-      caches.match('./index.html')
-        .then((response) => response || fetch(event.request))
+      fetch(event.request)
+        .then((response) => {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, copy);
+          });
+          return response;
+        })
+        .catch(async () => {
+          return await caches.match(event.request)
+            || await caches.match('./index.html');
+        })
     );
   } else {
     event.respondWith(
