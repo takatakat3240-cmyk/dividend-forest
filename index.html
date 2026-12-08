@@ -1787,9 +1787,9 @@
             <mask id="whaleFadeMask" maskUnits="userSpaceOnUse" x="-2" y="-2" width="50" height="41.26"><rect x="-2" y="-2" width="50" height="41.26" fill="url(#whaleFadeGrad)" /></mask>
             <linearGradient id="leafGradOwl" href="#leafGradLight" xlink:href="#leafGradLight" gradientUnits="userSpaceOnUse" x1="0" y1="-20" x2="0" y2="66" />
             <linearGradient id="snowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#ffffff" />
-              <stop offset="62%" stop-color="#f4f8fc" />
-              <stop offset="100%" stop-color="#dae7f5" />
+              <stop offset="0%" stop-color="#f5f9fb" />
+              <stop offset="45%" stop-color="#e8f4f8" />
+              <stop offset="100%" stop-color="#d4e8f0" />
             </linearGradient>
             <radialGradient id="bubbleGlow" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
@@ -2021,14 +2021,14 @@
                        Q 202 235.2 186 236.2 Q 170 237.4 154 238.6
                        Q 138 239.8 122 242 Z"
                     fill="url(#snowGrad)" opacity="0.97" />
-              <ellipse cx="163" cy="236.4" rx="14" ry="2.6" fill="#ffffff" opacity="0.55" filter="url(#snowSoft)" />
-              <ellipse cx="228" cy="235.4" rx="15" ry="2.6" fill="#ffffff" opacity="0.5" filter="url(#snowSoft)" />
-              <ellipse cx="197" cy="234.2" rx="11" ry="2.2" fill="#ffffff" opacity="0.72" filter="url(#snowSoft)" />
-              <ellipse cx="141" cy="239.4" rx="7" ry="1.7" fill="#ffffff" opacity="0.42" filter="url(#snowSoft)" />
-              <ellipse cx="258" cy="239" rx="8" ry="1.8" fill="#ffffff" opacity="0.42" filter="url(#snowSoft)" />
-              <path d="M 124 241.6 Q 133 238.6 143 239.2 Q 134 241.4 126 243.6 Z" fill="#ffffff" opacity="0.72" filter="url(#snowSoft)" />
-              <path d="M 276 241.8 Q 266 238.4 256 239 Q 265 241.6 273 243.8 Z" fill="#ffffff" opacity="0.68" filter="url(#snowSoft)" />
-              <g fill="#ffffff" opacity="0.8">
+              <ellipse cx="163" cy="236.4" rx="14" ry="2.6" fill="#f5f9fb" opacity="0.78" filter="url(#snowSoft)" />
+              <ellipse cx="228" cy="235.4" rx="15" ry="2.6" fill="#f5f9fb" opacity="0.72" filter="url(#snowSoft)" />
+              <ellipse cx="197" cy="234.2" rx="11" ry="2.2" fill="#f0f7fa" opacity="0.88" filter="url(#snowSoft)" />
+              <ellipse cx="141" cy="239.4" rx="7" ry="1.7" fill="#e8f4f8" opacity="0.68" filter="url(#snowSoft)" />
+              <ellipse cx="258" cy="239" rx="8" ry="1.8" fill="#e8f4f8" opacity="0.68" filter="url(#snowSoft)" />
+              <path d="M 124 241.6 Q 133 238.6 143 239.2 Q 134 241.4 126 243.6 Z" fill="#f0f7fa" opacity="0.88" filter="url(#snowSoft)" />
+              <path d="M 276 241.8 Q 266 238.4 256 239 Q 265 241.6 273 243.8 Z" fill="#f0f7fa" opacity="0.82" filter="url(#snowSoft)" />
+              <g fill="#f0f6fa" opacity="0.92">
                 <circle cx="152" cy="232.4" r="0.85" />
                 <circle cx="176" cy="230.2" r="0.75" />
                 <circle cx="205" cy="231.6" r="0.95" />
@@ -2041,10 +2041,9 @@
 
             <g id="island-ground-accents" class="hidden">
               <g class="accent-grass" fill="none" stroke-linecap="round">
-                <path d="M 141 244 q -1.8 -3.4 -0.6 -5.6" stroke-width="1.3" />
-                <path d="M 143.2 244.4 q 0.6 -3.6 2.4 -5.2" stroke-width="1.2" />
-                <path d="M 257 243 q 1.8 -3.2 0.4 -5.4" stroke-width="1.3" />
-                <path d="M 254.6 243.6 q -0.6 -3.4 -2.2 -5" stroke-width="1.2" />
+                <!-- 左側の花 -->
+                <circle cx="141" cy="239" r="2.2" fill="#f9a8d4" opacity="0.9" />
+                <circle cx="143" cy="241" r="1.8" fill="#f472b6" opacity="0.85" />
               </g>
               <g id="accents-tier-1">
                 <circle id="accent-1" cx="145" cy="239" r="2.6" fill="#fbcfe8" />
@@ -2053,10 +2052,7 @@
                 <circle id="accent-4" cx="243" cy="243" r="2.1" fill="#ffffff" />
               </g>
               <g id="accents-tier-2" class="hidden">
-                <g class="accent-grass" fill="none" stroke-linecap="round">
-                  <path d="M 158 246.6 q -1.6 -3.2 -0.4 -5.4" stroke-width="1.2" />
-                  <path d="M 229 245.6 q 1.6 -3 0.2 -5" stroke-width="1.2" />
-                </g>
+                
                 <circle id="accent-5" cx="136" cy="242" r="2.2" fill="#ffffff" />
                 <circle id="accent-6" cx="163" cy="245" r="2.5" fill="#fbcfe8" />
                 <circle id="accent-7" cx="175" cy="241" r="1.9" fill="#f9a8d4" />
@@ -2065,12 +2061,6 @@
                 <circle id="accent-10" cx="263" cy="244" r="2.3" fill="#fbcfe8" />
               </g>
               <g id="accents-tier-3" class="hidden">
-                <g class="accent-grass" fill="none" stroke-linecap="round">
-                  <path d="M 148.5 248 q -1.4 -3.4 -0.2 -5.6" stroke-width="1.2" />
-                  <path d="M 207 248.4 q 1.2 -3.2 2.6 -4.8" stroke-width="1.2" />
-                  <path d="M 218 248 q -1.4 -3 -0.4 -5" stroke-width="1.2" />
-                  <path d="M 250 246.4 q 1.4 -3.2 0 -5.2" stroke-width="1.2" />
-                </g>
                 <circle id="accent-11" cx="139" cy="237.5" r="2" fill="#ffffff" />
                 <circle id="accent-12" cx="156.5" cy="237" r="2.3" fill="#f9a8d4" />
                 <circle id="accent-13" cx="180" cy="246" r="2.5" fill="#fbcfe8" />
@@ -2115,7 +2105,7 @@
               <g id="tree-lv-4" class="hidden">
                 <ellipse cx="200" cy="237.73" rx="10.90" ry="3.16" fill="#1f2a1c" opacity="0.26" />
                 <path d="M 195.96 236.23 C 196.64 235.23, 197.01 231.88, 197.01 229.73 Q 197.15 206.87, 198.15 184.00 L 201.85 184.00 Q 202.85 206.87, 202.99 229.73 C 202.99 231.88, 203.36 235.23, 204.04 236.23 Q 200 238.03, 195.96 236.23 Z" fill="#754e34" />
-                <g class="accent-grass" fill="none" stroke-linecap="round"><path d="M 189.96 240.08 q -0.54 -2.16 -0.86 -3.38" stroke-width="1.2" /><path d="M 191.18 240.89 q 0.61 -2.16 0.97 -3.38" stroke-width="1.1" /><path d="M 196.71 244.54 q -0.41 -2.16 -0.65 -3.38" stroke-width="1.1" /><path d="M 210.04 240.08 q 0.54 -2.16 0.86 -3.38" stroke-width="1.2" /><path d="M 208.82 240.89 q -0.61 -2.16 -0.97 -3.38" stroke-width="1.1" /><path d="M 203.29 244.54 q 0.41 -2.16 0.65 -3.38" stroke-width="1.1" /></g>
+                
                 <path d="M 198.70 207.11 L 178.84 189.52" stroke="#754e34" stroke-width="2.99" stroke-linecap="round" />
                 <path d="M 201.30 205.03 L 221.62 188.60" stroke="#754e34" stroke-width="2.99" stroke-linecap="round" />
                 <circle cx="200" cy="178.02" r="23.00" fill="url(#leafGradMain)" />
@@ -2129,7 +2119,7 @@
               <g id="tree-lv-5" class="hidden">
                 <ellipse cx="200" cy="238.16" rx="13.80" ry="4.00" fill="#1f2a1c" opacity="0.26" />
                 <path d="M 194.74 236.66 C 195.62 235.66, 196.10 231.47, 196.10 228.91 Q 196.28 201.46, 197.58 174.00 L 202.42 174.00 Q 203.72 201.46, 203.90 228.91 C 203.90 231.47, 204.38 235.66, 205.26 236.66 Q 200 238.46, 194.74 236.66 Z" fill="#6f4930" />
-                <g class="accent-grass" fill="none" stroke-linecap="round"><path d="M 186.34 241.30 q -0.65 -2.60 -1.04 -4.06" stroke-width="1.2" /><path d="M 187.80 242.27 q 0.73 -2.60 1.17 -4.06" stroke-width="1.1" /><path d="M 194.46 246.66 q -0.49 -2.60 -0.78 -4.06" stroke-width="1.1" /><path d="M 213.66 241.30 q 0.65 -2.60 1.04 -4.06" stroke-width="1.2" /><path d="M 212.20 242.27 q -0.73 -2.60 -1.17 -4.06" stroke-width="1.1" /><path d="M 205.54 246.66 q 0.49 -2.60 0.78 -4.06" stroke-width="1.1" /></g>
+                
                 <path d="M 198.31 201.94 L 172.40 181.20" stroke="#6f4930" stroke-width="3.90" stroke-linecap="round" />
                 <path d="M 201.69 199.46 L 228.20 180.00" stroke="#6f4930" stroke-width="3.90" stroke-linecap="round" />
                 <circle cx="200" cy="166.20" r="30.00" fill="url(#leafGradMain)" />
@@ -3118,14 +3108,15 @@
       },
       winter: {
         name: '冬',
-        leafMain1: '#94a3b8',
-        leafMain2: '#475569',
-        leafLight1: '#cbd5e1',
-        leafLight2: '#64748b',
-        ground1: '#cbd5e1',
-        ground2: '#64748b',
+        leafMain1: '#b8c5d4',
+        leafMain2: '#8a9bad',
+        leafLight1: '#e8eef4',
+        leafLight2: '#a8bac8',
+        ground1: '#ffffff',
+        ground2: '#f8fafc',
+        grass: '#e2e8f0',
         accents: ['#e0f2fe', '#ffffff', '#bae6fd', '#f8fafc'],
-        grass: '#64748b',
+
         treeDots: '#e0f2fe',
         sprout: { stem: '#22c55e', leafL: '#f1f5f9', leafR: '#94a3b8' }
       }
