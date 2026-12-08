@@ -1862,15 +1862,19 @@
           </g>
 
           <g id="sky-clouds" class="cloud-drift" fill="#ffffff" opacity="0.3">
-            <rect x="22" y="106" width="68" height="8.5" rx="4.25" />
-            <rect x="38" y="99" width="42" height="8.5" rx="4.25" />
-            <rect x="258" y="96" width="82" height="8" rx="4" />
-            <rect x="276" y="89" width="46" height="8" rx="4" />
-            <g id="summer-cumulus" class="hidden">
-              <circle cx="52" cy="154" r="21" />
-              <circle cx="74" cy="143" r="25" />
-              <circle cx="96" cy="154" r="20" />
-              <circle cx="74" cy="125" r="18" />
+            <g id="seasonal-clouds">
+              <rect x="22" y="106" width="68" height="8.5" rx="4.25" />
+              <rect x="38" y="99" width="42" height="8.5" rx="4.25" />
+              <rect x="258" y="96" width="82" height="8" rx="4" />
+              <rect x="276" y="89" width="46" height="8" rx="4" />
+            </g>
+            <g id="summer-cumulus" class="hidden" fill="#ffffff" opacity="0.96">
+              <!-- Tall summer cumulonimbus with a broad anvil top -->
+              <path d="M 24 174 C 27 163 38 157 50 157 C 49 145 58 135 72 134 C 74 116 89 102 108 103 C 121 86 143 86 157 101 C 171 102 181 112 183 126 C 198 129 207 140 205 153 C 217 158 222 166 221 174 Z" />
+              <path d="M 236 174 C 239 164 249 159 260 159 C 258 147 268 138 280 137 C 281 122 294 111 309 112 C 321 99 340 101 350 114 C 364 115 373 125 373 138 C 385 142 390 152 387 162 C 394 166 397 170 397 174 Z" opacity="0.86" />
+              <!-- Soft cool-gray undersides give the towers volume -->
+              <path d="M 43 173 C 56 165 69 167 80 171 C 94 160 111 160 124 170 C 139 160 159 163 172 173 Z" fill="#dbeafe" opacity="0.72" />
+              <path d="M 254 173 C 268 166 282 167 294 172 C 309 162 326 163 338 172 C 350 166 365 168 377 174 Z" fill="#dbeafe" opacity="0.62" />
             </g>
           </g>
 
@@ -3589,10 +3593,11 @@
         el.classList.toggle('hidden', !isWinter);
       });
 
-      const isSummerDay = season === 'summer' && (time === 'day' || time === 'morning');
-      if (document.getElementById('summer-cumulus')) {
-        document.getElementById('summer-cumulus').classList.toggle('hidden', !isSummerDay);
-      }
+      const isSummer = season === 'summer';
+      const seasonalClouds = document.getElementById('seasonal-clouds');
+      const summerCumulus = document.getElementById('summer-cumulus');
+      if (seasonalClouds) seasonalClouds.classList.toggle('hidden', isSummer);
+      if (summerCumulus) summerCumulus.classList.toggle('hidden', !isSummer);
 
       const skyRect = document.getElementById('svg-sky-rect');
       const seaRect = document.getElementById('svg-sea-rect');
@@ -3635,6 +3640,11 @@
         if (moon) moon.classList.remove('hidden');
         if (clouds) { clouds.setAttribute('fill', '#334155'); clouds.setAttribute('opacity', '0.25'); }
         if (reflection) { reflection.setAttribute('fill', '#fef08a'); reflection.setAttribute('opacity', '0.28'); }
+      }
+
+      if (season === 'summer' && summerCumulus) {
+        summerCumulus.setAttribute('fill', '#ffffff');
+        summerCumulus.setAttribute('opacity', '0.96');
       }
 
       const metricsNow = getGrowthMetrics();
