@@ -2060,11 +2060,13 @@
                 <circle id="accent-9" cx="233" cy="238" r="1.9" fill="#ffffff" />
                 <circle id="accent-10" cx="263" cy="244" r="2.3" fill="#fbcfe8" />
               </g>
-              <g id="accents-tier-3" class="hidden">
+              <g id="accents-tier-3a" class="hidden">
                 <circle id="accent-11" cx="139" cy="237.5" r="2" fill="#ffffff" />
                 <circle id="accent-12" cx="156.5" cy="237" r="2.3" fill="#f9a8d4" />
                 <circle id="accent-13" cx="180" cy="246" r="2.5" fill="#fbcfe8" />
                 <circle id="accent-14" cx="190" cy="248.5" r="1.8" fill="#ffffff" />
+              </g>
+              <g id="accents-tier-3b" class="hidden">
                 <circle id="accent-15" cx="212" cy="248.5" r="2.2" fill="#fce7f3" />
                 <circle id="accent-16" cx="247" cy="236" r="2" fill="#f9a8d4" />
                 <circle id="accent-17" cx="269" cy="239" r="2.4" fill="#ffffff" />
@@ -3834,9 +3836,11 @@
       const accentsEl = document.getElementById('island-ground-accents');
       if (accentsEl) accentsEl.classList.toggle('hidden', lv < 5);
       const tier2El = document.getElementById('accents-tier-2');
-      if (tier2El) tier2El.classList.toggle('hidden', lv < 7);
-      const tier3El = document.getElementById('accents-tier-3');
-      if (tier3El) tier3El.classList.toggle('hidden', lv < 9);
+      if (tier2El) tier2El.classList.toggle('hidden', lv < 8);
+      const tier3aEl = document.getElementById('accents-tier-3a');
+      if (tier3aEl) tier3aEl.classList.toggle('hidden', lv < 9);
+      const tier3bEl = document.getElementById('accents-tier-3b');
+      if (tier3bEl) tier3bEl.classList.toggle('hidden', lv < 10);
 
       const auraEl = document.getElementById('legend-aura-circle');
       if (auraEl) auraEl.classList.toggle('hidden', lv < 10);
